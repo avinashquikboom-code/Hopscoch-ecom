@@ -28,20 +28,20 @@ function getTrackingLink(courier?: string, awb?: string, directUrl?: string): st
 }
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string; border: string; Icon: any }> = {
-  pending:           { label: 'Pending',           color: 'text-amber-700 dark:text-amber-400',   bg: 'bg-amber-50 dark:bg-amber-950/40',   border: 'border-amber-200 dark:border-amber-800',   Icon: Clock },
+  pending:           { label: 'Pending',           color: 'text-amber-700 dark:text-amber-400',   bg: 'bg-amber-50 dark:bg-gray-900',   border: 'border-amber-200 dark:border-amber-800',   Icon: Clock },
   payment_pending:   { label: 'Payment Pending',   color: 'text-orange-700 dark:text-orange-400',  bg: 'bg-orange-50 dark:bg-orange-950/40',  border: 'border-orange-200 dark:border-orange-800',  Icon: Clock },
-  confirmed:         { label: 'Confirmed',         color: 'text-teal-700 dark:text-teal-400',    bg: 'bg-teal-50 dark:bg-teal-950/40',    border: 'border-teal-200 dark:border-teal-800',    Icon: CheckCircle },
+  confirmed:         { label: 'Confirmed',         color: 'text-brand-700 dark:text-brand-400',    bg: 'bg-brand-50 dark:bg-brand-950/40',    border: 'border-brand-200 dark:border-brand-800',    Icon: CheckCircle },
   processing:        { label: 'Processing',        color: 'text-blue-700 dark:text-blue-400',    bg: 'bg-blue-50 dark:bg-blue-950/40',    border: 'border-blue-200 dark:border-blue-800',    Icon: Package },
   packed:            { label: 'Packed',            color: 'text-violet-700 dark:text-violet-400',  bg: 'bg-violet-50 dark:bg-violet-950/40',  border: 'border-violet-200 dark:border-violet-800',  Icon: Package },
-  shipped:           { label: 'Shipped',           color: 'text-cyan-700 dark:text-cyan-400',    bg: 'bg-cyan-50 dark:bg-cyan-950/40',    border: 'border-cyan-200 dark:border-cyan-800',    Icon: Truck },
-  in_transit:        { label: 'In Transit',        color: 'text-cyan-700 dark:text-cyan-400',    bg: 'bg-cyan-50 dark:bg-cyan-950/40',    border: 'border-cyan-200 dark:border-cyan-800',    Icon: Truck },
+  shipped:           { label: 'Shipped',           color: 'text-brand-700 dark:text-brand-400',    bg: 'bg-brand-50 dark:bg-brand-950/40',    border: 'border-brand-200 dark:border-brand-800',    Icon: Truck },
+  in_transit:        { label: 'In Transit',        color: 'text-brand-700 dark:text-brand-400',    bg: 'bg-brand-50 dark:bg-brand-950/40',    border: 'border-brand-200 dark:border-brand-800',    Icon: Truck },
   out_for_delivery:  { label: 'Out for Delivery',  color: 'text-sky-700 dark:text-sky-400',     bg: 'bg-sky-50 dark:bg-sky-950/40',     border: 'border-sky-200 dark:border-sky-800',     Icon: Truck },
-  delivered:         { label: 'Delivered',         color: 'text-emerald-700 dark:text-emerald-400', bg: 'bg-emerald-50 dark:bg-emerald-950/40', border: 'border-emerald-200 dark:border-emerald-800', Icon: CheckCircle },
+  delivered:         { label: 'Delivered',         color: 'text-emerald-700 dark:text-emerald-400', bg: 'bg-emerald-50 dark:bg-gray-900', border: 'border-emerald-200 dark:border-emerald-800', Icon: CheckCircle },
   cancelled:         { label: 'Cancelled',         color: 'text-red-700 dark:text-red-400',     bg: 'bg-red-50 dark:bg-red-950/40',     border: 'border-red-200 dark:border-red-800',     Icon: XCircle },
-  return_requested:  { label: 'Return Requested',  color: 'text-rose-700 dark:text-rose-400',    bg: 'bg-rose-50 dark:bg-rose-950/40',    border: 'border-rose-200 dark:border-rose-800',    Icon: RotateCcw },
-  returned:          { label: 'Returned',          color: 'text-slate-700 dark:text-slate-400',    bg: 'bg-slate-50 dark:bg-slate-900',    border: 'border-slate-200 dark:border-slate-800',    Icon: RotateCcw },
+  return_requested:  { label: 'Return Requested',  color: 'text-rose-700 dark:text-rose-400',    bg: 'bg-rose-50 dark:bg-gray-900',    border: 'border-rose-200 dark:border-rose-800',    Icon: RotateCcw },
+  returned:          { label: 'Returned',          color: 'text-slate-700 dark:text-slate-400',    bg: 'bg-slate-50 dark:bg-gray-800',    border: 'border-slate-200 dark:border-slate-800',    Icon: RotateCcw },
   refund_processing: { label: 'Refund Processing', color: 'text-purple-700 dark:text-purple-400',  bg: 'bg-purple-50 dark:bg-purple-950/40',  border: 'border-purple-200 dark:border-purple-800',  Icon: RefreshCw },
-  refund_completed:  { label: 'Refund Completed',  color: 'text-emerald-700 dark:text-emerald-400',   bg: 'bg-emerald-50 dark:bg-emerald-950/40',   border: 'border-emerald-200 dark:border-emerald-800',   Icon: CheckCircle },
+  refund_completed:  { label: 'Refund Completed',  color: 'text-emerald-700 dark:text-emerald-400',   bg: 'bg-emerald-50 dark:bg-gray-900',   border: 'border-emerald-200 dark:border-emerald-800',   Icon: CheckCircle },
 };
 
 function getStatusCfg(status: string) {
@@ -86,24 +86,24 @@ export default function OrderDetailPage() {
 
   if (!isMounted || isLoading) {
     return (
-      <div className="min-h-screen bg-slate-50/80 dark:bg-slate-950 flex items-center justify-center">
-        <Loader2 className="w-8 h-8 text-teal-600 animate-spin" />
+      <div className="min-h-screen flex items-center justify-center">
+        <Loader2 className="w-8 h-8 text-brand-600 animate-spin" />
       </div>
     );
   }
 
   if (isError || !order) {
     return (
-      <div className="min-h-[80vh] bg-slate-50/80 dark:bg-slate-950 flex flex-col items-center justify-center gap-4 px-4">
-        <XCircle className="w-12 h-12 text-rose-500" />
+      <div className="min-h-[80vh] flex flex-col items-center justify-center gap-4 px-4">
+        <XCircle className="w-12 h-12 text-brand-500" />
         <p className="text-slate-800 dark:text-slate-200 font-semibold">Order details not found</p>
         <div className="flex gap-3">
-          <Link href="/orders" className="px-5 py-2.5 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 rounded-xl text-xs font-semibold hover:bg-slate-100 transition-colors">
+          <Link href="/orders" className="px-5 py-2.5 border-2 border-gray-100 dark:border-gray-700 text-slate-600 dark:text-slate-300 rounded-full text-sm font-extrabold hover:bg-slate-100 transition-colors">
             Back to Orders
           </Link>
           <button
             onClick={() => refetch()}
-            className="px-5 py-2.5 bg-teal-600 text-white rounded-xl text-xs font-semibold hover:bg-teal-700 transition-colors"
+            className="px-5 py-2.5 bg-brand-600 text-white rounded-full text-sm font-extrabold hover:bg-brand-700 transition-colors"
           >
             Retry
           </button>
@@ -165,18 +165,18 @@ export default function OrderDetailPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50/80 dark:bg-slate-950 pb-16">
+    <div className="min-h-screen pb-16">
       
       {/* Header Sticky Banner */}
-      <div className="bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 sticky top-0 z-30 shadow-xs">
+      <div className="bg-transparent">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <Link href="/orders" className="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+            <Link href="/orders" className="w-11 h-11 shrink-0 rounded-full bg-white dark:bg-gray-800 border-2 border-gray-100 dark:border-gray-700 text-gray-600 dark:text-gray-200 hover:border-brand-200 flex items-center justify-center transition-colors" aria-label="Back">
               <ArrowLeft className="w-5 h-5" />
             </Link>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-lg font-bold font-mono text-slate-900 dark:text-white">{displayId}</h1>
+                <h1 className="font-heading font-semibold text-3xl text-slate-900 dark:text-white">{displayId}</h1>
                 <span className={`inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${statusCfg.color} ${statusCfg.bg} ${statusCfg.border}`}>
                   <StatusIcon className="w-3 h-3" />
                   {statusCfg.label}
@@ -190,7 +190,7 @@ export default function OrderDetailPage() {
             {canCancel && (
               <button
                 onClick={() => setCancelModalOpen(true)}
-                className="px-3.5 py-2 bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800 rounded-xl text-xs font-semibold hover:bg-rose-100 transition-colors"
+                className="px-3.5 py-2 bg-brand-50 dark:bg-gray-900 text-brand-600 dark:text-rose-400 border border-rose-200 dark:border-rose-800 rounded-full text-sm font-extrabold hover:bg-brand-100 transition-colors"
               >
                 Cancel Order
               </button>
@@ -198,7 +198,7 @@ export default function OrderDetailPage() {
             {canReturn && (
               <button
                 onClick={() => setReturnModalOpen(true)}
-                className="px-3.5 py-2 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800 rounded-xl text-xs font-semibold hover:bg-amber-100 transition-colors"
+                className="px-3.5 py-2 bg-sunshine-50 dark:bg-gray-900 text-sunshine-600 dark:text-sunshine-400 border border-sunshine-200 dark:border-gray-800 rounded-full text-sm font-extrabold hover:bg-sunshine-100 transition-colors"
               >
                 Request Return
               </button>
@@ -210,39 +210,39 @@ export default function OrderDetailPage() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
         
         {/* ── TRACKING STEPPER CARD ───────────────────────────────────────── */}
-        <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
+        <div className="bg-white dark:bg-gray-800 rounded-[2rem] p-6 border-2 border-gray-100 dark:border-gray-700 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b-2 border-dashed border-gray-100 dark:border-gray-700">
             <div>
-              <h2 className="text-base font-bold text-slate-900 dark:text-white">Delivery Tracker</h2>
+              <h2 className="font-heading font-semibold text-xl text-slate-900 dark:text-white">Delivery Tracker</h2>
               <p className="text-xs text-slate-500">Live order status and fulfillment progress</p>
             </div>
             {trackingNumber ? (
               <div className="flex flex-wrap items-center gap-2">
-                <div className="flex items-center gap-2 bg-slate-50 dark:bg-slate-800/60 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
-                  <Truck className="w-4 h-4 text-teal-600" />
+                <div className="flex items-center gap-2 bg-gray-50 dark:bg-gray-900 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
+                  <Truck className="w-4 h-4 text-brand-600" />
                   <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 break-all">
                     {courierName ? `${courierName} • ` : ''}AWB: <span className="font-mono font-bold">{trackingNumber}</span>
                   </span>
                   <button
                     onClick={copyTracking}
                     title="Copy AWB"
-                    className="p-1 text-slate-400 hover:text-teal-600 transition-colors cursor-pointer"
+                    className="p-1 text-slate-400 hover:text-brand-600 transition-colors cursor-pointer"
                   >
-                    {copiedTracking ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copiedTracking ? <Check className="w-3.5 h-3.5 text-mint-500" /> : <Copy className="w-3.5 h-3.5" />}
                   </button>
                 </div>
                 <a
                   href={getTrackingLink(courierName, trackingNumber, trackingUrl)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-semibold transition-colors shadow-xs"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-brand-600 hover:bg-brand-700 text-white rounded-full text-sm font-extrabold transition-colors"
                 >
                   Track Shipment
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
             ) : (
-              <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/60 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
+              <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 bg-gray-50 dark:bg-gray-900 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700">
                 <Info className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                 <span>Tracking information will be available after shipment.</span>
               </div>
@@ -260,9 +260,9 @@ export default function OrderDetailPage() {
                   <div
                     className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
                       isPassed
-                        ? 'bg-teal-600 text-white shadow-md shadow-teal-600/20'
+                        ? 'bg-brand-600 text-white '
                         : isCurrent
-                        ? 'bg-amber-500 text-white ring-4 ring-amber-500/20'
+                        ? 'bg-sunshine-500 text-white ring-4 ring-sunshine-500/20'
                         : 'bg-slate-100 dark:bg-slate-800 text-slate-400 border border-slate-200 dark:border-slate-700'
                     }`}
                   >
@@ -278,9 +278,9 @@ export default function OrderDetailPage() {
         </div>
 
         {/* ── ORDER ITEMS LIST ────────────────────────────────────────────── */}
-        <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs">
-          <div className="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-            <h2 className="text-base font-bold text-slate-900 dark:text-white">Items in Order</h2>
+        <div className="bg-white dark:bg-gray-800 rounded-[2rem] border-2 border-gray-100 dark:border-gray-700 overflow-hidden">
+          <div className="px-6 py-4 border-b-2 border-dashed border-gray-100 dark:border-gray-700 flex items-center justify-between">
+            <h2 className="font-heading font-semibold text-xl text-slate-900 dark:text-white">Items in Order</h2>
             <span className="text-xs font-semibold text-slate-500">{items.length} product(s)</span>
           </div>
 
@@ -301,7 +301,7 @@ export default function OrderDetailPage() {
                       <img
                         src={imgUrl}
                         alt={name}
-                        className="w-16 h-20 object-cover rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs flex-shrink-0"
+                        className="w-16 h-20 object-cover rounded-2xl border-2 border-gray-100 dark:border-gray-700 flex-shrink-0"
                         onError={(e) => {
                           (e.currentTarget as HTMLImageElement).src = 'https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=600';
                         }}
@@ -312,7 +312,7 @@ export default function OrderDetailPage() {
                       </div>
                     )}
                     <div className="space-y-1">
-                      <h3 className="text-sm font-bold text-slate-900 dark:text-white">{name}</h3>
+                      <h3 className="font-heading font-semibold text-base text-slate-900 dark:text-white">{name}</h3>
                       <p className="text-xs text-slate-500">
                         Quantity: <span className="font-semibold text-slate-700 dark:text-slate-300">{qty}</span> • Unit Price: ₹{unitPrice.toLocaleString('en-IN')}
                       </p>
@@ -332,10 +332,10 @@ export default function OrderDetailPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           
           {/* Delivery Address */}
-          <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3">
-            <div className="flex items-center gap-2 text-teal-600 pb-2 border-b border-slate-100 dark:border-slate-800">
+          <div className="bg-white dark:bg-gray-800 rounded-[2rem] p-6 border-2 border-gray-100 dark:border-gray-700 space-y-3">
+            <div className="flex items-center gap-2 text-brand-600 pb-2 border-b-2 border-dashed border-gray-100 dark:border-gray-700">
               <MapPin className="w-4 h-4" />
-              <h3 className="text-sm font-bold text-slate-900 dark:text-white">Delivery Address</h3>
+              <h3 className="font-heading font-semibold text-base text-slate-900 dark:text-white">Delivery Address</h3>
             </div>
             <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               {addressStr || 'Address details registered with order'}
@@ -343,11 +343,11 @@ export default function OrderDetailPage() {
           </div>
 
           {/* Payment Summary */}
-          <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
-              <div className="flex items-center gap-2 text-teal-600">
+          <div className="bg-white dark:bg-gray-800 rounded-[2rem] p-6 border-2 border-gray-100 dark:border-gray-700 space-y-3">
+            <div className="flex items-center justify-between pb-2 border-b-2 border-dashed border-gray-100 dark:border-gray-700">
+              <div className="flex items-center gap-2 text-brand-600">
                 <CreditCard className="w-4 h-4" />
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white">Payment Summary</h3>
+                <h3 className="font-heading font-semibold text-base text-slate-900 dark:text-white">Payment Summary</h3>
               </div>
               <span className="text-xs font-semibold px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-full">
                 {paymentMethod}
@@ -360,7 +360,7 @@ export default function OrderDetailPage() {
                 <span className="font-semibold text-slate-800 dark:text-slate-200">₹{subtotal.toLocaleString('en-IN')}</span>
               </div>
               {discount > 0 && (
-                <div className="flex justify-between text-emerald-600">
+                <div className="flex justify-between text-mint-600">
                   <span>Discount</span>
                   <span className="font-semibold">- ₹{discount.toLocaleString('en-IN')}</span>
                 </div>
@@ -377,9 +377,9 @@ export default function OrderDetailPage() {
                   <span className="font-semibold text-slate-800 dark:text-slate-200">₹{tax.toLocaleString('en-IN')}</span>
                 </div>
               )}
-              <div className="flex justify-between text-sm font-bold text-slate-900 dark:text-white pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex justify-between text-sm font-bold text-slate-900 dark:text-white pt-2 border-t-2 border-dashed border-gray-100 dark:border-gray-700">
                 <span>Total Paid</span>
-                <span className="text-teal-600 dark:text-teal-400">₹{total.toLocaleString('en-IN')}</span>
+                <span className="text-brand-600 dark:text-brand-400">₹{total.toLocaleString('en-IN')}</span>
               </div>
             </div>
           </div>
@@ -389,9 +389,9 @@ export default function OrderDetailPage() {
         {/* ── DOWNLOAD TAX INVOICE BUTTON ─────────────────────────────────── */}
         <button
           onClick={() => orderService.downloadInvoice(cleanId)}
-          className="w-full flex items-center justify-center gap-2 h-12 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-teal-500 hover:text-teal-600 hover:bg-teal-50/40 dark:hover:bg-teal-950/20 transition-all shadow-xs"
+          className="w-full flex items-center justify-center gap-2 h-12 bg-white dark:bg-gray-800 border-2 border-gray-100 dark:border-gray-700 rounded-2xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-brand-500 hover:text-brand-600 hover:bg-brand-50/40 dark:hover:bg-brand-950/20 transition-all"
         >
-          <Download className="w-4 h-4 text-teal-600" />
+          <Download className="w-4 h-4 text-brand-600" />
           Download / Print Tax Invoice
         </button>
 
@@ -400,14 +400,14 @@ export default function OrderDetailPage() {
       {/* ── CANCEL ORDER MODAL ───────────────────────────────────────────── */}
       {cancelModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 max-w-md w-full space-y-5 border border-slate-200 dark:border-slate-800 shadow-2xl relative">
+          <div className="bg-white dark:bg-gray-800 rounded-[2rem] p-6 sm:p-8 max-w-md w-full space-y-5 border-2 border-gray-100 dark:border-gray-700 shadow-2xl relative">
             <button onClick={() => setCancelModalOpen(false)} className="absolute top-6 right-6 text-slate-400 hover:text-slate-600">
               <X className="w-5 h-5" />
             </button>
 
-            <div className="flex items-center gap-3 text-rose-600">
+            <div className="flex items-center gap-3 text-brand-600">
               <AlertTriangle className="w-6 h-6" />
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">Cancel Order {displayId}?</h3>
+              <h3 className="font-heading font-semibold text-lg text-slate-900 dark:text-white">Cancel Order {displayId}?</h3>
             </div>
 
             <p className="text-xs text-slate-500">Are you sure you want to cancel this order? This action cannot be undone.</p>
@@ -426,7 +426,7 @@ export default function OrderDetailPage() {
               </select>
             </div>
 
-            <div className="flex justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex justify-end gap-3 pt-4 border-t-2 border-dashed border-gray-100 dark:border-gray-700">
               <button
                 onClick={() => setCancelModalOpen(false)}
                 className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl"
@@ -436,7 +436,7 @@ export default function OrderDetailPage() {
               <button
                 onClick={handleConfirmCancel}
                 disabled={cancelOrderMutation.isPending}
-                className="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-xl flex items-center gap-2"
+                className="px-5 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-xl flex items-center gap-2"
               >
                 {cancelOrderMutation.isPending && <Loader2 className="w-4 h-4 animate-spin" />}
                 Confirm Cancellation
@@ -449,14 +449,14 @@ export default function OrderDetailPage() {
       {/* ── RETURN ORDER MODAL ───────────────────────────────────────────── */}
       {returnModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 max-w-md w-full space-y-5 border border-slate-200 dark:border-slate-800 shadow-2xl relative">
+          <div className="bg-white dark:bg-gray-800 rounded-[2rem] p-6 sm:p-8 max-w-md w-full space-y-5 border-2 border-gray-100 dark:border-gray-700 shadow-2xl relative">
             <button onClick={() => setReturnModalOpen(false)} className="absolute top-6 right-6 text-slate-400 hover:text-slate-600">
               <X className="w-5 h-5" />
             </button>
 
-            <div className="flex items-center gap-3 text-amber-600">
+            <div className="flex items-center gap-3 text-sunshine-600">
               <RotateCcw className="w-6 h-6" />
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">Request Return for {displayId}</h3>
+              <h3 className="font-heading font-semibold text-lg text-slate-900 dark:text-white">Request Return for {displayId}</h3>
             </div>
 
             <div className="space-y-3">
@@ -475,7 +475,7 @@ export default function OrderDetailPage() {
               </div>
             </div>
 
-            <div className="flex justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <div className="flex justify-end gap-3 pt-4 border-t-2 border-dashed border-gray-100 dark:border-gray-700">
               <button
                 onClick={() => setReturnModalOpen(false)}
                 className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl"
@@ -485,7 +485,7 @@ export default function OrderDetailPage() {
               <button
                 onClick={handleConfirmReturn}
                 disabled={returnOrderMutation.isPending}
-                className="px-5 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-xl flex items-center gap-2"
+                className="px-5 py-2 bg-sunshine-600 hover:bg-sunshine-600 text-white text-xs font-semibold rounded-xl flex items-center gap-2"
               >
                 {returnOrderMutation.isPending && <Loader2 className="w-4 h-4 animate-spin" />}
                 Submit Return Request

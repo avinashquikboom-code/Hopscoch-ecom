@@ -1,28 +1,25 @@
 'use client';
+
 import { useProducts } from '@/hooks/use-products';
+import { CategoryLanding } from '@/components/common/CategoryLanding';
+import { AGE_GROUPS } from '@/constants/kids';
 
-
-import { Button } from '@/components/ui/button';
-import { ProductCard } from '@/components/product/ProductCard';
+const SECTION = AGE_GROUPS.find((s) => s.href === '/age/0-2-years')!;
 
 export default function Age02YearsPage() {
-  const { data: productsData } = useProducts({ search: 'Infant' });
-  const products = productsData?.data || [];
+  const { data, isLoading } = useProducts({ search: 'Infant' });
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8 px-4">
-      <div className="container mx-auto">
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold mb-2 text-gray-900 dark:text-white">0-2 Years (Infant)</h1>
-          <p className="text-gray-600 dark:text-gray-400">Comfortable clothes for growing babies</p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      </div>
-    </div>
+    <CategoryLanding
+      title="0–2 years"
+      kicker="Shop by age"
+      blurb={SECTION.blurb}
+      emoji={SECTION.emoji}
+      swatch={SECTION.swatch}
+      products={data?.data || []}
+      isLoading={isLoading}
+      related={AGE_GROUPS}
+      currentHref="/age/0-2-years"
+    />
   );
 }

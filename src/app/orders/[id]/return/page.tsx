@@ -75,25 +75,25 @@ export default function ReturnPage() {
 
   if (step === 'success') {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] flex flex-col items-center justify-center px-4 py-12">
-        <div className="bg-white rounded-[24px] border border-[#E2E8F0] shadow-[0_24px_48px_-8px_rgb(0_0_0/0.08)] p-8 max-w-md w-full text-center">
-          <div className="w-16 h-16 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-4">
-            <CheckCircle className="w-8 h-8 text-emerald-600" strokeWidth={1.5} />
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center px-4 py-12">
+        <div className="bg-white rounded-[24px] border border-border shadow-[0_24px_48px_-8px_rgb(0_0_0/0.08)] p-8 max-w-md w-full text-center dark:bg-gray-800">
+          <div className="w-16 h-16 bg-mint-50 rounded-full flex items-center justify-center mx-auto mb-4">
+            <CheckCircle className="w-8 h-8 text-mint-600" strokeWidth={1.5} />
           </div>
-          <h2 className="text-xl font-bold text-[#0F172A] mb-2">Return Requested!</h2>
-          <p className="text-sm text-[#64748B] mb-6">
-            Your return for order <span className="font-semibold text-[#0F172A]">#{cleanId}</span> has been initiated. Our pickup agent will arrive at your chosen slot.
+          <h2 className="font-heading font-semibold text-xl text-foreground mb-2">Return Requested!</h2>
+          <p className="text-sm text-muted-foreground mb-6">
+            Your return for order <span className="font-semibold text-foreground">#{cleanId}</span> has been initiated. Our pickup agent will arrive at your chosen slot.
           </p>
-          <div className="bg-[#F0FDFA] border border-[#99F6E4] rounded-2xl p-4 mb-6 text-left">
-            <p className="text-xs font-semibold text-[#64748B] uppercase tracking-wider mb-1">Return Reference</p>
-            <p className="text-base font-bold text-[#0F766E]">RET-{cleanId.slice(-4)}-{Math.floor(1000 + Math.random() * 9000)}</p>
-            <p className="text-xs text-[#64748B] mt-1">Refund will be processed within 5–7 business days</p>
+          <div className="bg-brand-50 border border-brand-200 rounded-2xl p-4 mb-6 text-left">
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1">Return Reference</p>
+            <p className="text-base font-bold text-brand-600">RET-{cleanId.slice(-4)}-{Math.floor(1000 + Math.random() * 9000)}</p>
+            <p className="text-xs text-muted-foreground mt-1">Refund will be processed within 5–7 business days</p>
           </div>
           <div className="space-y-2">
-            <Link href={`/orders/${cleanId}`} className="flex items-center justify-center w-full h-11 bg-[#0F766E] hover:bg-[#115E59] text-white font-semibold rounded-xl text-sm transition-colors">
+            <Link href={`/orders/${cleanId}`} className="flex items-center justify-center w-full h-11 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl text-sm transition-colors">
               Back to Order
             </Link>
-            <Link href="/orders" className="flex items-center justify-center w-full h-11 border border-[#E2E8F0] text-[#334155] font-semibold rounded-xl text-sm hover:bg-[#F8FAFC] transition-colors">
+            <Link href="/orders" className="flex items-center justify-center w-full h-11 border border-border text-gray-700 dark:text-gray-200 font-semibold rounded-xl text-sm hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
               All Orders
             </Link>
           </div>
@@ -103,25 +103,26 @@ export default function ReturnPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC]">
+    <div className="min-h-screen pb-12 font-sans">
       {/* Header */}
-      <div className="bg-white border-b border-[#E2E8F0] sticky top-0 z-30">
-        <div className="max-w-2xl mx-auto px-4 py-4 flex items-center gap-3">
+      <div>
+        <div className="max-w-2xl mx-auto px-4 pt-6 sm:pt-10 pb-2 flex items-center gap-3">
           <button
             onClick={() => step === 'reason' ? router.push(`/orders/${cleanId}`) : setStep(step === 'details' ? 'reason' : 'details')}
-            className="p-2 rounded-xl hover:bg-[#F0FDFA] text-[#64748B] hover:text-[#0F766E] transition-colors"
+            aria-label="Back"
+            className="w-11 h-11 shrink-0 rounded-full bg-white dark:bg-gray-800 border-2 border-gray-100 dark:border-gray-700 text-gray-600 dark:text-gray-200 hover:border-brand-200 flex items-center justify-center transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
           <div>
-            <h1 className="text-base font-bold text-[#0F172A]">Return / Exchange</h1>
-            <p className="text-xs text-[#64748B]">Order #{cleanId}</p>
+            <h1 className="font-heading font-semibold text-3xl text-foreground">Return / Exchange</h1>
+            <p className="text-sm font-semibold text-muted-foreground">Order #{cleanId}</p>
           </div>
           <div className="ml-auto flex items-center gap-1">
             {['reason', 'details', 'confirm'].map((s, i) => (
-              <div key={s} className={`w-6 h-1.5 rounded-full transition-colors ${
+              <div key={s} className={`w-8 h-2 rounded-full transition-colors ${
                 s === step || (s === 'reason' && step === 'details') || (s !== 'confirm' && step === 'confirm')
-                  ? 'bg-[#0F766E]' : 'bg-[#E2E8F0]'
+                  ? 'bg-brand-600' : 'bg-gray-200 dark:bg-gray-700'
               }`} />
             ))}
           </div>
@@ -134,8 +135,8 @@ export default function ReturnPage() {
         {step === 'reason' && (
           <div className="space-y-4">
             <div>
-              <h2 className="text-lg font-bold text-[#0F172A] mb-1">Why are you returning?</h2>
-              <p className="text-sm text-[#64748B]">Select the reason that best describes your issue</p>
+              <h2 className="font-heading font-semibold text-xl text-foreground mb-1">Why are you returning?</h2>
+              <p className="text-sm text-muted-foreground">Select the reason that best describes your issue</p>
             </div>
             <div className="space-y-2">
               {RETURN_REASONS.map((reason) => (
@@ -144,19 +145,19 @@ export default function ReturnPage() {
                   onClick={() => setSelectedReason(reason.id)}
                   className={`w-full flex items-center gap-3 p-4 rounded-2xl border text-left transition-all
                     ${selectedReason === reason.id
-                      ? 'border-[#0F766E] bg-[#F0FDFA] ring-2 ring-[#0F766E]/20'
-                      : 'border-[#E2E8F0] bg-white hover:border-[#0F766E]/40'}`}
+                      ? 'border-brand-600 bg-brand-50 ring-2 ring-brand-600/20'
+                      : 'border-border bg-white hover:border-brand-600/40'}`}
                 >
                   <span className="text-xl">{reason.emoji}</span>
-                  <span className="text-sm font-semibold text-[#0F172A]">{reason.label}</span>
-                  {selectedReason === reason.id && <CheckCircle className="w-4 h-4 text-[#0F766E] ml-auto flex-shrink-0" />}
+                  <span className="text-sm font-semibold text-foreground">{reason.label}</span>
+                  {selectedReason === reason.id && <CheckCircle className="w-4 h-4 text-brand-600 ml-auto flex-shrink-0" />}
                 </button>
               ))}
             </div>
             <button
               disabled={!selectedReason}
               onClick={() => setStep('details')}
-              className="w-full h-12 bg-[#0F766E] disabled:bg-[#94A3B8] hover:bg-[#115E59] text-white font-semibold rounded-xl text-sm transition-colors flex items-center justify-center gap-2"
+              className="w-full h-12 bg-brand-600 disabled:bg-gray-400 hover:bg-brand-700 text-white font-semibold rounded-xl text-sm transition-colors flex items-center justify-center gap-2"
             >
               Continue <ChevronRight className="w-4 h-4" />
             </button>
@@ -167,13 +168,13 @@ export default function ReturnPage() {
         {step === 'details' && (
           <div className="space-y-5">
             <div>
-              <h2 className="text-lg font-bold text-[#0F172A] mb-1">Return Details</h2>
-              <p className="text-sm text-[#64748B]">Choose your preferred options</p>
+              <h2 className="font-heading font-semibold text-xl text-foreground mb-1">Return Details</h2>
+              <p className="text-sm text-muted-foreground">Choose your preferred options</p>
             </div>
 
             {/* Refund method */}
             <div>
-              <p className="text-xs font-semibold text-[#64748B] uppercase tracking-wider mb-3">Refund Method</p>
+              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">Refund Method</p>
               <div className="space-y-2">
                 {REFUND_METHODS.map((method) => (
                   <button
@@ -181,13 +182,13 @@ export default function ReturnPage() {
                     onClick={() => setSelectedRefund(method.id)}
                     className={`w-full flex items-center gap-3 p-4 rounded-2xl border text-left transition-all
                       ${selectedRefund === method.id
-                        ? 'border-[#0F766E] bg-[#F0FDFA] ring-2 ring-[#0F766E]/20'
-                        : 'border-[#E2E8F0] bg-white hover:border-[#0F766E]/40'}`}
+                        ? 'border-brand-600 bg-brand-50 ring-2 ring-brand-600/20'
+                        : 'border-border bg-white hover:border-brand-600/40'}`}
                   >
-                    <div className={`w-4 h-4 rounded-full border-2 flex-shrink-0 ${selectedRefund === method.id ? 'border-[#0F766E] bg-[#0F766E]' : 'border-[#E2E8F0]'}`} />
+                    <div className={`w-4 h-4 rounded-full border-2 flex-shrink-0 ${selectedRefund === method.id ? 'border-brand-600 bg-brand-600' : 'border-border'}`} />
                     <div>
-                      <p className="text-sm font-semibold text-[#0F172A]">{method.label}</p>
-                      <p className="text-xs text-[#64748B]">{method.sub}</p>
+                      <p className="text-sm font-semibold text-foreground">{method.label}</p>
+                      <p className="text-xs text-muted-foreground">{method.sub}</p>
                     </div>
                   </button>
                 ))}
@@ -196,7 +197,7 @@ export default function ReturnPage() {
 
             {/* Pickup slot */}
             <div>
-              <p className="text-xs font-semibold text-[#64748B] uppercase tracking-wider mb-3">Pickup Slot</p>
+              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">Pickup Slot</p>
               <div className="grid grid-cols-2 gap-2">
                 {PICKUP_SLOTS.map((slot) => (
                   <button
@@ -204,11 +205,11 @@ export default function ReturnPage() {
                     onClick={() => setSelectedPickup(slot.id)}
                     className={`p-3 rounded-2xl border text-center transition-all
                       ${selectedPickup === slot.id
-                        ? 'border-[#0F766E] bg-[#F0FDFA] ring-2 ring-[#0F766E]/20'
-                        : 'border-[#E2E8F0] bg-white hover:border-[#0F766E]/40'}`}
+                        ? 'border-brand-600 bg-brand-50 ring-2 ring-brand-600/20'
+                        : 'border-border bg-white hover:border-brand-600/40'}`}
                   >
-                    <p className="text-sm font-semibold text-[#0F172A]">{slot.label}</p>
-                    <p className="text-xs text-[#64748B]">{slot.time}</p>
+                    <p className="text-sm font-semibold text-foreground">{slot.label}</p>
+                    <p className="text-xs text-muted-foreground">{slot.time}</p>
                   </button>
                 ))}
               </div>
@@ -216,19 +217,19 @@ export default function ReturnPage() {
 
             {/* Additional info */}
             <div>
-              <p className="text-xs font-semibold text-[#64748B] uppercase tracking-wider mb-2">Additional Details (Optional)</p>
+              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Additional Details (Optional)</p>
               <textarea
                 value={additionalInfo}
                 onChange={(e) => setAdditionalInfo(e.target.value)}
                 placeholder="Describe the issue in more detail..."
                 rows={3}
-                className="w-full px-4 py-3 bg-white border border-[#E2E8F0] rounded-xl text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 resize-none transition-all"
+                className="w-full px-4 py-3 bg-white border border-border rounded-xl text-sm text-foreground placeholder:text-gray-400 focus:outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 resize-none transition-all dark:bg-gray-800"
               />
             </div>
 
             <button
               onClick={() => setStep('confirm')}
-              className="w-full h-12 bg-[#0F766E] hover:bg-[#115E59] text-white font-semibold rounded-xl text-sm transition-colors flex items-center justify-center gap-2"
+              className="w-full h-12 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl text-sm transition-colors flex items-center justify-center gap-2"
             >
               Review & Confirm <ChevronRight className="w-4 h-4" />
             </button>
@@ -239,11 +240,11 @@ export default function ReturnPage() {
         {step === 'confirm' && (
           <div className="space-y-4">
             <div>
-              <h2 className="text-lg font-bold text-[#0F172A] mb-1">Confirm Return</h2>
-              <p className="text-sm text-[#64748B]">Review your return request before submitting</p>
+              <h2 className="font-heading font-semibold text-xl text-foreground mb-1">Confirm Return</h2>
+              <p className="text-sm text-muted-foreground">Review your return request before submitting</p>
             </div>
 
-            <div className="bg-white rounded-2xl border border-[#E2E8F0] divide-y divide-[#E2E8F0]">
+            <div className="bg-white dark:bg-gray-800 rounded-[2rem] border-2 border-gray-100 dark:border-gray-700 divide-y divide-[#E2E8F0]">
               {[
                 { label: 'Return Reason', value: RETURN_REASONS.find(r => r.id === selectedReason)?.label || '' },
                 { label: 'Refund Method', value: REFUND_METHODS.find(r => r.id === selectedRefund)?.label || '' },
@@ -251,13 +252,13 @@ export default function ReturnPage() {
                 { label: 'Pickup Address', value: pickupAddress },
               ].map(({ label, value }) => (
                 <div key={label} className="flex items-start justify-between gap-4 px-5 py-4">
-                  <span className="text-xs font-semibold text-[#64748B] uppercase tracking-wider flex-shrink-0">{label}</span>
-                  <span className="text-sm font-semibold text-[#0F172A] text-right">{value}</span>
+                  <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider flex-shrink-0">{label}</span>
+                  <span className="text-sm font-semibold text-foreground text-right">{value}</span>
                 </div>
               ))}
             </div>
 
-            <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-sm text-amber-800">
+            <div className="bg-sunshine-50 border border-sunshine-200 rounded-2xl p-4 text-sm text-gray-800">
               <p className="font-semibold mb-1">⚠️ Before the pickup</p>
               <p className="text-xs leading-relaxed">Please keep the item in its original packaging with all tags intact. Our pickup agent will verify the item before accepting the return.</p>
             </div>
@@ -265,7 +266,7 @@ export default function ReturnPage() {
             <button
               onClick={handleSubmit}
               disabled={submitting}
-              className="w-full h-12 bg-[#0F766E] disabled:bg-[#94A3B8] hover:bg-[#115E59] text-white font-semibold rounded-xl text-sm transition-colors flex items-center justify-center gap-2"
+              className="w-full h-12 bg-brand-600 disabled:bg-gray-400 hover:bg-brand-700 text-white font-semibold rounded-xl text-sm transition-colors flex items-center justify-center gap-2"
             >
               {submitting ? <><Loader2 className="w-4 h-4 animate-spin" /> Submitting...</> : 'Submit Return Request'}
             </button>

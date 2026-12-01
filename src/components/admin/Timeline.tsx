@@ -45,7 +45,7 @@ export function Timeline({ items, className }: TimelineProps) {
       confirmed: 'text-blue-500 bg-blue-50',
       processing: 'text-purple-500 bg-purple-50',
       packed: 'text-indigo-500 bg-indigo-50',
-      shipped: 'text-cyan-500 bg-cyan-50',
+      shipped: 'text-brand-500 bg-brand-50',
       out_for_delivery: 'text-orange-500 bg-orange-50',
       delivered: 'text-green-500 bg-green-50',
       completed: 'text-emerald-500 bg-emerald-50',

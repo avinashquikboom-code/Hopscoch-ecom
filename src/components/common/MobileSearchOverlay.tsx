@@ -117,7 +117,7 @@ export function MobileSearchOverlay({ isOpen, onClose }: MobileSearchOverlayProp
                 <button
                   key={index}
                   onClick={() => handleQuickSearch(suggestion)}
-                  className="w-full text-left px-4 py-3 rounded-lg hover:bg-muted/50 transition-colors active:scale-95 flex items-center gap-3"
+                  className="w-full text-left px-4 py-3 rounded-2xl hover:bg-muted/50 transition-colors active:scale-95 flex items-center gap-3"
                 >
                   <Search className="h-4 w-4 text-muted-foreground" />
                   <span className="text-sm">{suggestion}</span>
@@ -129,7 +129,7 @@ export function MobileSearchOverlay({ isOpen, onClose }: MobileSearchOverlayProp
               {/* Skeleton loading state */}
               {loading && (
                 <div className="space-y-4 py-2">
-                  <div className="h-4 w-28 bg-muted animate-pulse rounded" />
+                  <div className="h-4 w-28 bg-muted animate-pulse rounded-xl" />
                   <div className="flex flex-wrap gap-2">
                     <div className="h-8 w-24 bg-muted animate-pulse rounded-full" />
                     <div className="h-8 w-32 bg-muted animate-pulse rounded-full" />
@@ -147,7 +147,7 @@ export function MobileSearchOverlay({ isOpen, onClose }: MobileSearchOverlayProp
                       <button
                         key={item.id}
                         onClick={() => handleQuickSearch(item.keyword)}
-                        className="px-4 py-2 rounded-full bg-muted/60 hover:bg-teal-500/10 hover:text-teal-600 border border-border text-sm font-semibold transition-all active:scale-95"
+                        className="px-4 py-2 rounded-full bg-muted/60 hover:bg-brand-500/10 hover:text-brand-600 border border-border text-sm font-semibold transition-all active:scale-95"
                       >
                         {item.keyword}
                       </button>
@@ -160,7 +160,7 @@ export function MobileSearchOverlay({ isOpen, onClose }: MobileSearchOverlayProp
               {!loading && trendingKeywords.length > 0 && (
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3 flex items-center gap-1.5">
-                    <TrendingUp className="h-4 w-4 text-amber-500" />
+                    <TrendingUp className="h-4 w-4 text-sunshine-500" />
                     <span>Trending Searches</span>
                   </p>
                   <div className="space-y-1.5">
@@ -170,7 +170,7 @@ export function MobileSearchOverlay({ isOpen, onClose }: MobileSearchOverlayProp
                         onClick={() => handleQuickSearch(item.keyword)}
                         className="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-muted/60 transition-colors active:scale-95 flex items-center gap-3"
                       >
-                        <Sparkles className="h-4 w-4 text-amber-500 fill-amber-400" />
+                        <Sparkles className="h-4 w-4 text-sunshine-500 fill-sunshine-400" />
                         <span className="text-sm font-semibold text-foreground">{item.keyword}</span>
                       </button>
                     ))}

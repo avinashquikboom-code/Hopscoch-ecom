@@ -129,17 +129,17 @@ export function VisualSearchModal({ isOpen, onClose, onResultsReady }: Props) {
       />
 
       {/* Modal Card */}
-      <div className="relative z-10 w-full max-w-md bg-white dark:bg-gray-900 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+      <div className="relative z-10 w-full max-w-md bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         
         {/* Header */}
-        <div className="bg-gradient-to-r from-[#0d9488] to-teal-600 px-5 py-4 flex items-center justify-between">
+        <div className="bg-gradient-to-r from-brand-600 to-brand-600 px-5 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
               <Sparkles className="w-4 h-4 text-white" />
             </div>
             <div>
-              <h2 className="text-white font-black text-sm tracking-tight">AI Image Search</h2>
-              <p className="text-teal-100 text-[10px] font-medium">Upload a photo — Gemini finds matching styles</p>
+              <h2 className="font-heading font-semibold text-white text-lg tracking-tight">AI Image Search</h2>
+              <p className="text-brand-100 text-xs font-medium">Upload a photo — Gemini finds matching styles</p>
             </div>
           </div>
           <button
@@ -162,12 +162,12 @@ export function VisualSearchModal({ isOpen, onClose, onResultsReady }: Props) {
                 onClick={() => fileInputRef.current?.click()}
                 className={`border-2 border-dashed rounded-xl p-8 flex flex-col items-center gap-3 cursor-pointer transition-all select-none
                   ${isDragging
-                    ? 'border-teal-500 bg-teal-50 dark:bg-teal-900/20'
-                    : 'border-gray-200 dark:border-gray-700 hover:border-teal-400 hover:bg-gray-50 dark:hover:bg-gray-800/50'
+                    ? 'border-brand-500 bg-brand-50 dark:bg-brand-900/20'
+                    : 'border-gray-200 dark:border-gray-700 hover:border-brand-400 hover:bg-gray-50 dark:hover:bg-gray-800/50'
                   }`}
               >
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-teal-50 to-teal-100 dark:from-teal-900/30 dark:to-teal-800/20 flex items-center justify-center">
-                  <Camera className="w-7 h-7 text-teal-600 dark:text-teal-400" />
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-50 to-brand-100 dark:from-brand-900/30 dark:to-brand-800/20 flex items-center justify-center">
+                  <Camera className="w-7 h-7 text-brand-600 dark:text-brand-400" />
                 </div>
                 <div className="text-center">
                   <p className="text-sm font-bold text-gray-800 dark:text-gray-200">Drag & drop or click to upload</p>
@@ -180,9 +180,9 @@ export function VisualSearchModal({ isOpen, onClose, onResultsReady }: Props) {
               </div>
 
               {phase === 'error' && (
-                <div className="flex items-start gap-2 bg-red-50 dark:bg-red-950/20 border border-red-200 dark:border-red-800 rounded-lg p-3">
-                  <AlertCircle className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
-                  <p className="text-xs text-red-700 dark:text-red-400 font-medium">{errorMsg}</p>
+                <div className="flex items-start gap-2 bg-brand-50 dark:bg-red-950/20 border border-brand-200 dark:border-red-800 rounded-2xl p-3">
+                  <AlertCircle className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" />
+                  <p className="text-xs text-brand-800 dark:text-red-400 font-medium">{errorMsg}</p>
                 </div>
               )}
 
@@ -200,9 +200,9 @@ export function VisualSearchModal({ isOpen, onClose, onResultsReady }: Props) {
               />
 
               {/* Tips */}
-              <div className="bg-amber-50 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-800/40 rounded-xl p-3.5 space-y-1.5">
-                <p className="text-[10px] font-black text-amber-800 dark:text-amber-300 uppercase tracking-wider">💡 Tips for best results</p>
-                <ul className="text-[10px] text-amber-700 dark:text-amber-400 space-y-0.5 font-medium">
+              <div className="bg-sunshine-50 dark:bg-amber-950/20 border border-sunshine-200/60 dark:border-gray-800/40 rounded-xl p-3.5 space-y-1.5">
+                <p className="text-xs font-extrabold text-gray-800 dark:text-amber-300 uppercase tracking-wider">💡 Tips for best results</p>
+                <ul className="text-xs text-sunshine-600 dark:text-sunshine-400 space-y-0.5 font-medium">
                   <li>• Use a clear, well-lit photo of the clothing item</li>
                   <li>• Single item works better than a full outfit</li>
                   <li>• Screenshots from other shopping apps work great!</li>
@@ -224,7 +224,7 @@ export function VisualSearchModal({ isOpen, onClose, onResultsReady }: Props) {
                 </button>
               </div>
 
-              <div className="flex items-center gap-2.5 text-xs text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-800 rounded-lg px-3 py-2">
+              <div className="flex items-center gap-2.5 text-xs text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-800 rounded-2xl px-3 py-2">
                 <ImageIcon className="w-4 h-4 shrink-0 text-gray-400" />
                 <span className="truncate font-medium">{file?.name}</span>
                 <span className="ml-auto shrink-0 text-gray-400">
@@ -234,7 +234,7 @@ export function VisualSearchModal({ isOpen, onClose, onResultsReady }: Props) {
 
               <button
                 onClick={handleSearch}
-                className="w-full h-11 rounded-xl bg-gradient-to-r from-[#0d9488] to-teal-600 hover:from-teal-600 hover:to-[#0d9488] text-white font-bold text-sm tracking-wide transition-all flex items-center justify-center gap-2 cursor-pointer border-none shadow-sm shadow-teal-300 dark:shadow-teal-900"
+                className="w-full h-11 rounded-xl bg-gradient-to-r from-brand-600 to-brand-600 hover:from-brand-600 hover:to-brand-600 text-white font-bold text-sm tracking-wide transition-all flex items-center justify-center gap-2 cursor-pointer border-none shadow-brand-300 dark:shadow-brand-900"
               >
                 <Sparkles className="w-4 h-4" />
                 Search with AI
@@ -253,22 +253,22 @@ export function VisualSearchModal({ isOpen, onClose, onResultsReady }: Props) {
           {phase === 'loading' && (
             <div className="py-10 flex flex-col items-center gap-5">
               {preview && (
-                <div className="relative w-24 h-24 rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-800 ring-4 ring-teal-200 dark:ring-teal-800">
+                <div className="relative w-24 h-24 rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-800 ring-4 ring-brand-200 dark:ring-brand-800">
                   <img src={preview} alt="Analyzing" className="w-full h-full object-contain" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-teal-900/60 to-transparent flex items-end justify-center pb-2">
-                    <Loader2 className="w-5 h-5 text-teal-300 animate-spin" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-brand-900/60 to-transparent flex items-end justify-center pb-2">
+                    <Loader2 className="w-5 h-5 text-brand-300 animate-spin" />
                   </div>
                 </div>
               )}
               <div className="text-center space-y-1.5">
                 <p className="text-sm font-bold text-gray-800 dark:text-gray-200 flex items-center gap-1.5 justify-center">
-                  <Sparkles className="w-4 h-4 text-teal-500 animate-pulse" />
+                  <Sparkles className="w-4 h-4 text-brand-500 animate-pulse" />
                   Gemini Vision is analysing…
                 </p>
                 <p className="text-xs text-gray-500 dark:text-gray-400">Identifying style, color, material & pattern</p>
               </div>
               <div className="w-full bg-gray-100 dark:bg-gray-800 rounded-full h-1.5 overflow-hidden">
-                <div className="h-full bg-gradient-to-r from-teal-400 to-teal-600 rounded-full animate-pulse" style={{ width: '70%' }} />
+                <div className="h-full bg-gradient-to-r from-brand-400 to-brand-600 rounded-full animate-pulse" style={{ width: '70%' }} />
               </div>
             </div>
           )}
@@ -276,31 +276,31 @@ export function VisualSearchModal({ isOpen, onClose, onResultsReady }: Props) {
           {/* === DONE / RESULTS === */}
           {phase === 'done' && result && (
             <>
-              <div className="flex items-center gap-2 bg-teal-50 dark:bg-teal-950/20 border border-teal-200 dark:border-teal-800 rounded-xl p-3">
-                <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0" />
-                <p className="text-xs font-bold text-teal-800 dark:text-teal-300">
-                  Found <span className="text-teal-600">{totalResults}</span> matching styles
+              <div className="flex items-center gap-2 bg-brand-50 dark:bg-brand-950/20 border border-brand-200 dark:border-brand-800 rounded-xl p-3">
+                <CheckCircle2 className="w-4 h-4 text-brand-600 shrink-0" />
+                <p className="text-xs font-bold text-brand-800 dark:text-brand-300">
+                  Found <span className="text-brand-600">{totalResults}</span> matching styles
                   {result.wasFallback ? ' (similar)' : ''}
                 </p>
               </div>
 
               {/* Extracted attribute pills */}
               <div>
-                <p className="text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-2">AI Detected Attributes</p>
+                <p className="text-xs font-extrabold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-2">AI Detected Attributes</p>
                 <div className="flex flex-wrap gap-1.5">
                   {Object.entries(result.extractedAttributes)
                     .filter(([k, v]) => v && k !== 'confidence')
                     .map(([key, val]) => (
                       <span
                         key={key}
-                        className="px-2.5 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-[11px] font-semibold text-gray-700 dark:text-gray-300 capitalize border border-gray-200 dark:border-gray-700"
+                        className="px-2.5 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-[11px] font-semibold text-gray-700 dark:text-gray-300 capitalize border-2 border-gray-100 dark:border-gray-700"
                       >
                         <span className="text-gray-400 mr-1">{key}:</span>{String(val)}
                       </span>
                     ))
                   }
                   {result.extractedAttributes.confidence !== undefined && (
-                    <span className="px-2.5 py-1 rounded-full bg-teal-50 dark:bg-teal-900/30 text-[11px] font-bold text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800">
+                    <span className="px-2.5 py-1 rounded-full bg-brand-50 dark:bg-brand-900/30 text-[11px] font-bold text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800">
                       {Math.round(Number(result.extractedAttributes.confidence) * 100)}% confidence
                     </span>
                   )}
@@ -309,7 +309,7 @@ export function VisualSearchModal({ isOpen, onClose, onResultsReady }: Props) {
 
               <button
                 onClick={onClose}
-                className="w-full h-11 rounded-xl bg-gradient-to-r from-[#0d9488] to-teal-600 text-white font-bold text-sm tracking-wide flex items-center justify-center gap-2 cursor-pointer border-none shadow-sm shadow-teal-300 dark:shadow-teal-900 hover:opacity-90 transition-opacity"
+                className="w-full h-11 rounded-xl bg-gradient-to-r from-brand-600 to-brand-600 text-white font-bold text-sm tracking-wide flex items-center justify-center gap-2 cursor-pointer border-none shadow-brand-300 dark:shadow-brand-900 hover:opacity-90 transition-opacity"
               >
                 <Search className="w-4 h-4" />
                 View {totalResults} Results

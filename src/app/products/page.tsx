@@ -8,14 +8,14 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import { ProductCard } from '@/components/product/ProductCard';
 import { Button } from '@/components/ui/button';
 import {
-  SlidersHorizontal, X, ChevronDown, ChevronUp,
+  SlidersHorizontal, X, ChevronDown,
   Search, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight,
   LayoutGrid, List, Star, Sparkles, Camera
 } from 'lucide-react';
 
 const SORT_OPTIONS = [
-  { value: 'newest',     label: 'Newest First' },
-  { value: 'popular',   label: 'Popularity' },
+  { value: 'newest',     label: 'Newest' },
+  { value: 'popular',   label: 'Popular' },
   { value: 'price_asc', label: 'Price: Low to High' },
   { value: 'price_desc',label: 'Price: High to Low' },
 ];
@@ -51,43 +51,13 @@ const DISCOUNTS = [
 ];
 
 // === CATEGORY HERO BANNERS CONFIG =========================================
-const CATEGORY_BANNERS: Record<string, { title: string; subtitle: string; bg: string; badge: string }> = {
-  Women: {
-    title: "Women's Couture & Ethnic Collection",
-    subtitle: "Explore handcrafted sarees, lehengas, kurtis, & western wear — Up to 70% Off",
-    bg: "from-rose-950 via-pink-900 to-purple-950",
-    badge: "WOMEN'S SPECIAL",
-  },
-  Men: {
-    title: "Men's Modern & Ethnic Wardrobe",
-    subtitle: "Premium suits, sherwanis, casual shirts, & jeans — Flat 50% Off",
-    bg: "from-slate-950 via-gray-900 to-zinc-900",
-    badge: "MEN'S EDITION",
-  },
-  Kids: {
-    title: "Kids' Fashion & Celebration Wear",
-    subtitle: "Vibrant, comfortable, & durable outfits for all age groups — Min 40% Off",
-    bg: "from-amber-950 via-orange-900 to-red-950",
-    badge: "KIDS' ZONE",
-  },
-  Accessories: {
-    title: "Designer Handbags, Jewelry & Accessories",
-    subtitle: "Complete your look with luxury handcrafted pieces — Extra 10% on Bank Cards",
-    bg: "from-violet-950 via-purple-900 to-indigo-950",
-    badge: "CRAFTED ACCESSORIES",
-  },
-  Footwear: {
-    title: "Luxury Footwear Collection",
-    subtitle: "Juttis, heels, formal shoes & sneakers — Buy 2 Get 1 Free",
-    bg: "from-teal-950 via-emerald-900 to-cyan-950",
-    badge: "FOOTWEAR SPOTLIGHT",
-  },
-  Collections: {
-    title: "GenZ & Runway Drops",
-    subtitle: "Fresh street style & avant-garde drops updated weekly",
-    bg: "from-blue-950 via-indigo-900 to-slate-950",
-    badge: "NEW DROPS",
-  },
+const CATEGORY_BANNERS: Record<string, { title: string; subtitle: string; bg: string; badge: string; emoji: string }> = {
+  Women: { title: "Women's couture & ethnic", subtitle: 'Sarees, lehengas, kurtis and western wear', bg: 'bg-brand-100 dark:bg-brand-950/40', badge: "Women's special", emoji: '👗' },
+  Men: { title: "Men's modern & ethnic wardrobe", subtitle: 'Suits, sherwanis, casual shirts and jeans', bg: 'bg-sky-100 dark:bg-sky-600/15', badge: "Men's edition", emoji: '👔' },
+  Kids: { title: "Kids' fashion & celebration wear", subtitle: 'Vibrant, comfortable outfits for all age groups', bg: 'bg-sunshine-100 dark:bg-sunshine-600/15', badge: "Kids' zone", emoji: '🧒' },
+  Accessories: { title: 'Handbags, jewellery & accessories', subtitle: 'Complete your look with handcrafted pieces', bg: 'bg-grape-100 dark:bg-grape-700/20', badge: 'Crafted accessories', emoji: '👜' },
+  Footwear: { title: 'Footwear collection', subtitle: 'Juttis, heels, formal shoes and sneakers', bg: 'bg-mint-100 dark:bg-mint-700/15', badge: 'Footwear spotlight', emoji: '👟' },
+  Collections: { title: 'GenZ & runway drops', subtitle: 'Fresh street style and runway drops updated weekly', bg: 'bg-grape-100 dark:bg-grape-700/20', badge: 'New drops', emoji: '✨' },
 };
 
 const ITEMS_PER_PAGE = 12;
@@ -99,16 +69,16 @@ function FilterCheck({
   return (
     <label
       htmlFor={id}
-      className="flex items-center gap-2 cursor-pointer py-1.5 hover:text-[#0d9488] transition-colors select-none"
+      className="flex items-center gap-2.5 cursor-pointer py-1.5 px-2 -mx-2 rounded-xl hover:bg-brand-50 dark:hover:bg-gray-800 transition-colors select-none"
     >
-      <input 
-        id={id} 
-        type="checkbox" 
-        className="rounded-sm border-gray-300 text-[#0d9488] focus:ring-[#0d9488] h-3.5 w-3.5" 
-        checked={checked} 
-        onChange={onChange} 
+      <input
+        id={id}
+        type="checkbox"
+        className="h-4 w-4 rounded-md border-2 border-gray-300 accent-brand-600 cursor-pointer"
+        checked={checked}
+        onChange={onChange}
       />
-      <span className="text-xs text-gray-700 font-normal leading-none">{label}</span>
+      <span className={`text-sm leading-none ${checked ? 'font-extrabold text-gray-900 dark:text-white' : 'font-semibold text-gray-700 dark:text-gray-300'}`}>{label}</span>
     </label>
   );
 }
@@ -119,13 +89,15 @@ function FilterSection({ title, children, defaultOpen = false }: {
 }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <div className="border-b border-gray-150 py-3">
+    <div className="border-b-2 border-dashed border-gray-100 dark:border-gray-800 py-3 last:border-none">
       <button
+        type="button"
         onClick={() => setOpen(!open)}
-        className="flex items-center justify-between w-full py-1 text-xs font-bold uppercase tracking-wider text-gray-800 hover:text-[#0d9488]"
+        aria-expanded={open}
+        className="flex items-center justify-between w-full py-1 font-heading text-base font-semibold text-gray-900 dark:text-white hover:text-brand-700 cursor-pointer"
       >
         <span>{title}</span>
-        {open ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+        <ChevronDown className={`w-4 h-4 transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && <div className="pt-2 space-y-1">{children}</div>}
     </div>
@@ -154,11 +126,12 @@ function Pagination({
   if (totalPages <= 1) return null;
 
   return (
-    <div className="flex items-center justify-center gap-1.5 mt-8">
+    <nav aria-label="Pagination" className="flex items-center justify-center gap-2 mt-10 flex-wrap">
       <button
         onClick={() => onPageChange(currentPage - 1)}
         disabled={currentPage === 1}
-        className="px-3 py-1.5 bg-white border border-gray-200 text-sm font-bold text-[#0d9488] rounded-sm disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-50 flex items-center gap-1 cursor-pointer"
+        aria-label="Previous page"
+        className="h-10 px-4 bg-white dark:bg-gray-800 border-2 border-gray-100 dark:border-gray-700 text-sm font-extrabold text-gray-800 dark:text-gray-100 rounded-full disabled:opacity-40 disabled:cursor-not-allowed hover:border-brand-200 flex items-center gap-1 cursor-pointer"
       >
         <ChevronLeft className="w-4 h-4" /> Previous
       </button>
@@ -173,10 +146,11 @@ function Pagination({
             <button
               key={p}
               onClick={() => onPageChange(p as number)}
-              className={`w-8 h-8 rounded-full text-xs font-bold transition-all
+              aria-current={currentPage === p ? 'page' : undefined}
+              className={`w-10 h-10 rounded-full text-sm font-extrabold transition-all cursor-pointer
                 ${currentPage === p
-                  ? 'bg-[#0d9488] text-white shadow-sm'
-                  : 'bg-white border border-gray-200 text-gray-700 hover:bg-gray-50'
+                  ? 'bg-brand-600 text-white shadow-[0_3px_0_0_var(--color-brand-800)]'
+                  : 'bg-white dark:bg-gray-800 border-2 border-gray-100 dark:border-gray-700 text-gray-700 dark:text-gray-200 hover:border-brand-200'
                 }`}
             >
               {p}
@@ -188,20 +162,21 @@ function Pagination({
       <button
         onClick={() => onPageChange(currentPage + 1)}
         disabled={currentPage === totalPages}
-        className="px-3 py-1.5 bg-white border border-gray-200 text-sm font-bold text-[#0d9488] rounded-sm disabled:opacity-40 disabled:cursor-not-allowed hover:bg-gray-50 flex items-center gap-1 cursor-pointer"
+        aria-label="Next page"
+        className="h-10 px-4 bg-white dark:bg-gray-800 border-2 border-gray-100 dark:border-gray-700 text-sm font-extrabold text-gray-800 dark:text-gray-100 rounded-full disabled:opacity-40 disabled:cursor-not-allowed hover:border-brand-200 flex items-center gap-1 cursor-pointer"
       >
         Next <ChevronRight className="w-4 h-4" />
       </button>
-    </div>
+    </nav>
   );
 }
 
 /* ─── Active Filter Chip ─────────────────────────────────────────────────── */
 function FilterChip({ label, onRemove }: { label: string; onRemove: () => void }) {
   return (
-    <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-gray-100 text-gray-700 rounded-sm text-xs font-medium border border-gray-200/60 shadow-sm animate-fade-in">
+    <span className="inline-flex items-center gap-1.5 h-8 pl-3.5 pr-1.5 bg-brand-50 dark:bg-brand-950/40 text-brand-800 dark:text-brand-200 rounded-full text-xs font-extrabold animate-fade-in">
       {label}
-      <button onClick={onRemove} className="hover:text-red-500 transition-colors cursor-pointer">
+      <button type="button" onClick={onRemove} aria-label={`Remove ${label}`} className="w-5 h-5 rounded-full flex items-center justify-center hover:bg-brand-200 dark:hover:bg-brand-800 transition-colors cursor-pointer">
         <X className="w-3 h-3" />
       </button>
     </span>
@@ -503,16 +478,17 @@ function ProductsContent() {
 
   // ── Sidebar Filters Panel (Flipkart Inspired) ──────────────────────────────
   const FiltersPanel = () => (
-    <div className="space-y-4">
+    <div>
       {/* Header */}
-      <div className="flex items-center justify-between pb-3 border-b border-gray-150">
-        <span className="font-bold text-sm text-gray-800">Filters</span>
+      <div className="flex items-center justify-between pb-1">
+        <span className="font-heading text-xl font-semibold text-gray-900 dark:text-white">Filters</span>
         {activeFilterCount > 0 && (
           <button
+            type="button"
             onClick={clearAllFilters}
-            className="text-xs text-[#0d9488] hover:underline font-bold transition-colors cursor-pointer"
+            className="text-sm text-brand-700 dark:text-brand-300 hover:underline font-extrabold transition-colors cursor-pointer"
           >
-            CLEAR ALL
+            Clear all
           </button>
         )}
       </div>
@@ -523,7 +499,7 @@ function ProductsContent() {
           id="cat-all"
           checked={selectedCategory === 'all'}
           onChange={() => { setSelectedCategory('all'); resetPage(); }}
-          label="All Clothing"
+          label="Everything"
         />
         {mockCategories.map(cat => (
           <FilterCheck
@@ -722,63 +698,62 @@ function ProductsContent() {
   );
 
   return (
-    <div className="min-h-screen bg-neutral-50/50 dark:bg-neutral-950/50 pb-16 font-sans transition-colors duration-300">
-      
-      {/* Search Result Title Bar */}
-      <div className="bg-white dark:bg-zinc-900 border-b border-neutral-100 dark:border-neutral-850 py-3 shadow-xs mb-4">
-        <div className="container mx-auto px-4 sm:px-6 md:px-12 flex items-baseline justify-between gap-4 flex-wrap">
-          <div>
-            <h1 className="text-base sm:text-lg font-black uppercase text-neutral-850 dark:text-neutral-100 flex items-center gap-2">
-              Showing Results for "{selectedCategory === 'all' ? 'All Clothing' : selectedCategory}"
-            </h1>
-            <p className="text-xs text-neutral-450 dark:text-neutral-500 mt-0.5 font-medium">
-              (Showing {startIdx + 1}–{Math.min(startIdx + ITEMS_PER_PAGE, totalProducts)} of {totalProducts} products)
-            </p>
-          </div>
-        </div>
+    <div className="min-h-screen pb-16 font-sans">
+
+      {/* Title / category banner */}
+      <div className="container mx-auto px-4 sm:px-6 md:px-12 pt-5 sm:pt-8 mb-6">
+        {(() => {
+          const cb = CATEGORY_BANNERS[selectedCategory];
+          const heading = searchQuery
+            ? `Results for “${searchQuery}”`
+            : cb
+              ? cb.title
+              : selectedCategory === 'all'
+                ? 'Shop everything'
+                : selectedCategory;
+          return (
+            <div className={`relative overflow-hidden rounded-[2.5rem] ${cb ? cb.bg : 'bg-grape-100 dark:bg-grape-700/20'} px-6 sm:px-12 py-8 sm:py-10`}>
+              <span className="absolute -right-12 -top-16 w-56 h-56 rounded-full bg-white/50 dark:bg-white/5" aria-hidden="true" />
+              <span className="absolute right-6 sm:right-14 top-1/2 -translate-y-1/2 text-6xl sm:text-7xl rotate-6 select-none" aria-hidden="true">
+                {cb ? cb.emoji : searchQuery ? '🔎' : '🛍️'}
+              </span>
+              <div className="relative max-w-[70%]">
+                {cb && <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-gray-600 dark:text-gray-300">{cb.badge}</p>}
+                <h1 className="mt-1 font-heading text-3xl sm:text-5xl font-semibold text-gray-900 dark:text-white leading-tight break-words">{heading}</h1>
+                <p className="mt-2 text-sm sm:text-base text-gray-600 dark:text-gray-300">
+                  {cb ? `${cb.subtitle} · ` : ''}
+                  {totalProducts === 0 ? 'No items' : `Showing ${startIdx + 1}–${Math.min(startIdx + ITEMS_PER_PAGE, totalProducts)} of ${totalProducts} items`}
+                </p>
+              </div>
+            </div>
+          );
+        })()}
       </div>
 
-      {/* Category Hero Banner — shown when specific category selected */}
-      {selectedCategory !== 'all' && CATEGORY_BANNERS[selectedCategory] && (
-        <div className="container mx-auto px-4 sm:px-6 md:px-12 mb-5">
-          <div className={`rounded-2xl bg-gradient-to-r ${CATEGORY_BANNERS[selectedCategory].bg} p-6 sm:p-8 text-white shadow-lg relative overflow-hidden border border-white/10`}>
-            <div className="relative z-10 max-w-2xl space-y-2">
-              <span className="text-[9px] font-black bg-white/20 backdrop-blur-md px-3 py-1 rounded-full uppercase tracking-widest border border-white/20 text-white">
-                {CATEGORY_BANNERS[selectedCategory].badge}
-              </span>
-              <h2 className="text-xl sm:text-3xl font-black tracking-tight text-white">{CATEGORY_BANNERS[selectedCategory].title}</h2>
-              <p className="text-xs sm:text-sm text-white/90 font-light">{CATEGORY_BANNERS[selectedCategory].subtitle}</p>
-            </div>
-            <div className="absolute right-[-20px] bottom-[-20px] w-48 h-48 bg-white/5 rounded-full blur-2xl pointer-events-none" />
-          </div>
-        </div>
-      )}
-
       <div className="container mx-auto px-4 sm:px-6 md:px-12">
-        <div className="flex gap-4 items-start">
+        <div className="flex gap-6 items-start">
 
-          {/* Desktop Filters Sidebar (Sticky filters) */}
-          <aside className="hidden lg:block w-64 xl:w-72 bg-white dark:bg-zinc-900 border border-neutral-100 dark:border-neutral-850/80 p-5 shadow-xs shrink-0 rounded-2xl sticky top-[80px] max-h-[85vh] overflow-y-auto scrollbar-hide">
+          {/* Desktop filters */}
+          <aside aria-label="Filters" className="hidden lg:block w-64 xl:w-72 bg-white dark:bg-gray-800 border-2 border-gray-100 dark:border-gray-700 p-5 shrink-0 rounded-[2rem] sticky top-[120px] max-h-[calc(100vh-140px)] overflow-y-auto scrollbar-hide">
             <FiltersPanel />
           </aside>
 
-          {/* Products Grid & Toolbar Box */}
-          <div className="flex-1 bg-white dark:bg-zinc-900 border border-neutral-100 dark:border-neutral-850/80 shadow-xs rounded-2xl p-5 min-w-0">
-            
-            {/* Top Toolbar (Sort tabs + View option) */}
-            <div className="flex items-center justify-between border-b border-neutral-100 dark:border-neutral-800 pb-3.5 mb-5 flex-wrap gap-4">
-              
-              {/* Flipkart-style sorting tabs */}
-              <div className="flex items-center gap-5 overflow-x-auto scrollbar-hide text-xs sm:text-sm font-semibold text-gray-500">
-                <span className="text-gray-800 font-bold shrink-0">Sort By</span>
-                {SORT_OPTIONS.map(opt => (
+          {/* Results */}
+          <div className="flex-1 min-w-0">
+
+            {/* Toolbar */}
+            <div className="flex items-center justify-between gap-3 mb-5 flex-wrap">
+              <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide -mx-1 px-1 py-1" role="group" aria-label="Sort by">
+                {SORT_OPTIONS.map((opt) => (
                   <button
                     key={opt.value}
+                    type="button"
                     onClick={() => { setSortBy(opt.value); resetPage(); }}
-                    className={`pb-0.5 border-b-2 tracking-wide uppercase text-[11px] shrink-0 cursor-pointer ${
-                      sortBy === opt.value 
-                        ? 'border-[#0d9488] text-[#0d9488]' 
-                        : 'border-transparent hover:text-gray-800'
+                    aria-pressed={sortBy === opt.value}
+                    className={`shrink-0 h-10 px-4 rounded-full text-sm font-extrabold transition-colors cursor-pointer ${
+                      sortBy === opt.value
+                        ? 'bg-gray-900 text-white dark:bg-white dark:text-gray-900'
+                        : 'bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 border-2 border-gray-100 dark:border-gray-700 hover:border-brand-200'
                     }`}
                   >
                     {opt.label}
@@ -786,40 +761,43 @@ function ProductsContent() {
                 ))}
               </div>
 
-              {/* View options */}
-              <div className="flex items-center gap-3">
-                
-                {/* Mobile Filter Trigger */}
+              <div className="flex items-center gap-2">
                 <button
+                  type="button"
                   onClick={() => setMobileFiltersOpen(true)}
-                  className="lg:hidden flex items-center gap-1.5 px-3 py-1.5 border border-gray-200 rounded-sm bg-gray-50 text-xs font-bold text-gray-800 cursor-pointer"
+                  className="lg:hidden flex items-center gap-2 h-10 px-4 rounded-full bg-brand-600 text-white text-sm font-extrabold cursor-pointer"
                 >
-                  <SlidersHorizontal className="w-3.5 h-3.5" /> FILTERS
+                  <SlidersHorizontal className="w-4 h-4" /> Filters
+                  {activeFilterCount > 0 && (
+                    <span className="min-w-5 h-5 px-1 rounded-full bg-sunshine-400 text-gray-900 text-[11px] flex items-center justify-center">{activeFilterCount}</span>
+                  )}
                 </button>
 
-                <div className="flex items-center gap-1 bg-gray-100 rounded-sm p-0.5 shrink-0">
-                  <button
-                    onClick={() => setViewMode('grid')}
-                    className={`p-1 rounded-sm ${viewMode === 'grid' ? 'bg-white shadow-sm text-[#0d9488]' : 'text-gray-400 hover:text-gray-700'}`}
-                    title="Grid view"
-                  >
-                    <LayoutGrid className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={() => setViewMode('list')}
-                    className={`p-1 rounded-sm ${viewMode === 'list' ? 'bg-white shadow-sm text-[#0d9488]' : 'text-gray-400 hover:text-gray-700'}`}
-                    title="List view"
-                  >
-                    <List className="w-4 h-4" />
-                  </button>
+                <div className="hidden sm:flex items-center p-1 rounded-full bg-white dark:bg-gray-800 border-2 border-gray-100 dark:border-gray-700" role="group" aria-label="Layout">
+                  {([
+                    ['grid', LayoutGrid],
+                    ['list', List],
+                  ] as const).map(([mode, Icon]) => (
+                    <button
+                      key={mode}
+                      type="button"
+                      onClick={() => setViewMode(mode)}
+                      aria-pressed={viewMode === mode}
+                      aria-label={`${mode} view`}
+                      className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                        viewMode === mode ? 'bg-brand-600 text-white' : 'text-gray-500 hover:text-gray-900 dark:hover:text-white'
+                      }`}
+                    >
+                      <Icon className="w-4 h-4" />
+                    </button>
+                  ))}
                 </div>
               </div>
-
             </div>
 
             {/* Active Filters Chips */}
             {activeFilterCount > 0 && (
-              <div className="flex flex-wrap gap-2 mb-4 bg-gray-50 p-2.5 rounded-sm border border-gray-100">
+              <div className="flex flex-wrap gap-2 mb-5">
                 {selectedCategory !== 'all' && (
                   <FilterChip
                     label={selectedCategory}
@@ -875,17 +853,17 @@ function ProductsContent() {
 
             {/* ══ VISUAL SEARCH RESULTS BANNER ══════════════════════════════ */}
             {visualSearchResults && typeof visualSearchResults === 'object' && (
-              <div className="mb-5 rounded-xl border border-teal-200 dark:border-teal-800 bg-gradient-to-r from-teal-50 to-emerald-50 dark:from-teal-950/30 dark:to-emerald-950/20 p-4">
+              <div className="mb-6 rounded-[2rem] bg-grape-50 dark:bg-grape-700/20 p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-start gap-3">
-                    <div className="w-9 h-9 rounded-full bg-teal-100 dark:bg-teal-900/40 flex items-center justify-center shrink-0">
-                      <Sparkles className="w-4.5 h-4.5 text-teal-600" />
+                    <div className="w-9 h-9 rounded-full bg-brand-100 dark:bg-brand-900/40 flex items-center justify-center shrink-0">
+                      <Sparkles className="w-4.5 h-4.5 text-brand-600" />
                     </div>
                     <div>
-                      <p className="text-sm font-black text-teal-900 dark:text-teal-200">
+                      <p className="text-sm font-black text-brand-900 dark:text-brand-200">
                         AI Visual Search Results
                       </p>
-                      <p className="text-xs text-teal-700 dark:text-teal-400 mt-0.5">
+                      <p className="text-xs text-brand-700 dark:text-brand-400 mt-0.5">
                         {(Array.isArray(visualSearchResults.exactMatches) ? visualSearchResults.exactMatches.length : 0) +
                          (Array.isArray(visualSearchResults.similarMatches) ? visualSearchResults.similarMatches.length : 0)} styles matched
                         {visualSearchResults.wasFallback ? ' (similar items)' : ''} by Gemini Vision
@@ -896,7 +874,7 @@ function ProductsContent() {
                           {Object.entries(visualSearchResults.extractedAttributes)
                             .filter(([k, v]) => v && k !== 'confidence')
                             .map(([key, val]) => (
-                              <span key={key} className="px-2 py-0.5 rounded-full bg-teal-100 dark:bg-teal-800/40 text-[10px] font-bold text-teal-800 dark:text-teal-300 capitalize">
+                              <span key={key} className="px-2 py-0.5 rounded-full bg-brand-100 dark:bg-brand-800/40 text-[10px] font-bold text-brand-800 dark:text-brand-300 capitalize">
                                 {key}: {String(val)}
                               </span>
                             ))}
@@ -910,7 +888,7 @@ function ProductsContent() {
                       setVisualSearchResults(null);
                       router.push('/products');
                     }}
-                    className="shrink-0 p-1.5 rounded-lg hover:bg-teal-100 dark:hover:bg-teal-900/40 text-teal-600 transition-colors cursor-pointer border-none bg-transparent"
+                    className="shrink-0 p-1.5 rounded-lg hover:bg-brand-100 dark:hover:bg-brand-900/40 text-brand-600 transition-colors cursor-pointer border-none bg-transparent"
                     title="Clear visual search"
                   >
                     <X className="w-4 h-4" />
@@ -923,7 +901,7 @@ function ProductsContent() {
                   <div className="mt-4 space-y-5">
                     {Array.isArray(visualSearchResults.exactMatches) && visualSearchResults.exactMatches.length > 0 && (
                       <div>
-                        <p className="text-[10px] font-black uppercase tracking-widest text-teal-700 dark:text-teal-400 mb-2.5">
+                        <p className="text-[10px] font-black uppercase tracking-widest text-brand-700 dark:text-brand-400 mb-2.5">
                           Exact Matches ({visualSearchResults.exactMatches.length})
                         </p>
                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3">
@@ -935,7 +913,7 @@ function ProductsContent() {
                     )}
                     {Array.isArray(visualSearchResults.similarMatches) && visualSearchResults.similarMatches.length > 0 && (
                       <div>
-                        <p className="text-[10px] font-black uppercase tracking-widest text-teal-600 dark:text-teal-500 mb-2.5">
+                        <p className="text-[10px] font-black uppercase tracking-widest text-brand-600 dark:text-brand-500 mb-2.5">
                           Similar Styles ({visualSearchResults.similarMatches.length})
                         </p>
                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3">
@@ -948,9 +926,9 @@ function ProductsContent() {
                   </div>
                 ) : (
                   <div className="mt-4 py-6 text-center">
-                    <Camera className="w-8 h-8 text-teal-300 mx-auto mb-2" />
-                    <p className="text-sm text-teal-700 dark:text-teal-400 font-semibold">No matching products found</p>
-                    <p className="text-xs text-teal-600/70 dark:text-teal-500 mt-0.5">Browse all catalog products below or try uploading a clearer item image</p>
+                    <Camera className="w-8 h-8 text-brand-300 mx-auto mb-2" />
+                    <p className="text-sm text-brand-700 dark:text-brand-400 font-semibold">No matching products found</p>
+                    <p className="text-xs text-brand-600/70 dark:text-brand-500 mt-0.5">Browse all catalog products below or try uploading a clearer item image</p>
                   </div>
                 )}
               </div>
@@ -958,21 +936,18 @@ function ProductsContent() {
 
             {/* Products Listing Grid */}
             {paginated.length === 0 ? (
-              <div className="text-center py-20">
-                <p className="text-base text-gray-500 font-bold">No matches found for your filter criteria.</p>
-                <Button 
-                  onClick={clearAllFilters}
-                  className="mt-4 bg-[#0d9488] hover:bg-[#0d9488]/95 text-white font-bold h-9 px-6 rounded-sm text-xs cursor-pointer border-none"
-                >
-                  Reset Filters
-                </Button>
+              <div className="text-center py-16 px-6 rounded-[2rem] border-2 border-dashed border-gray-200 dark:border-gray-700">
+                <p className="text-5xl" aria-hidden="true">🙈</p>
+                <p className="mt-3 font-heading text-xl font-semibold text-gray-900 dark:text-white">Nothing matches those filters</p>
+                <p className="mt-1 text-sm text-gray-600 dark:text-gray-300">Try removing a filter or two.</p>
+                <Button onClick={clearAllFilters} className="mt-5">Reset filters</Button>
               </div>
             ) : (
               <div
                 className={
                   viewMode === 'grid'
-                    ? 'grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3 sm:gap-4'
-                    : 'flex flex-col gap-0'
+                    ? 'grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5'
+                    : 'flex flex-col gap-4'
                 }
               >
                 {paginated.map((product) => (
@@ -994,30 +969,23 @@ function ProductsContent() {
 
       {/* Mobile Drawer Filters */}
       {mobileFiltersOpen && (
-        <div className="fixed inset-0 bg-black/50 z-50 lg:hidden flex justify-end">
-          <div className="w-[300px] bg-white h-full flex flex-col animate-in slide-in-from-right duration-250">
-            <div className="p-4 border-b border-gray-250/60 flex items-center justify-between">
-              <span className="font-bold text-sm text-gray-800">Filters ({activeFilterCount})</span>
-              <button onClick={() => setMobileFiltersOpen(false)} className="p-1 hover:text-red-500 cursor-pointer">
+        <div className="fixed inset-0 bg-gray-900/50 z-[60] lg:hidden flex justify-end" role="dialog" aria-modal="true" aria-label="Filters">
+          <div className="w-[320px] max-w-[88vw] bg-white dark:bg-gray-900 h-full flex flex-col rounded-l-[2rem] animate-in slide-in-from-right duration-250">
+            <div className="p-5 flex items-center justify-between">
+              <span className="font-heading text-xl font-semibold text-gray-900 dark:text-white">Filters {activeFilterCount > 0 && `(${activeFilterCount})`}</span>
+              <button type="button" onClick={() => setMobileFiltersOpen(false)} aria-label="Close filters" className="w-10 h-10 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="flex-1 overflow-y-auto p-4 scrollbar-hide">
+            <div className="flex-1 overflow-y-auto px-5 pb-4 scrollbar-hide">
               <FiltersPanel />
             </div>
-            <div className="p-4 border-t border-gray-250/60 flex gap-3">
-              <Button
-                variant="outline"
-                onClick={clearAllFilters}
-                className="flex-1 text-xs font-bold py-2 border-gray-300"
-              >
-                CLEAR ALL
+            <div className="p-4 border-t-2 border-gray-100 dark:border-gray-800 flex gap-3">
+              <Button variant="outline" onClick={clearAllFilters} className="flex-1">
+                Clear all
               </Button>
-              <Button
-                onClick={() => setMobileFiltersOpen(false)}
-                className="flex-1 text-xs font-bold bg-[#0d9488] hover:bg-[#0d9488]/95 text-white"
-              >
-                APPLY FILTERS
+              <Button onClick={() => setMobileFiltersOpen(false)} className="flex-1">
+                Show {totalProducts} items
               </Button>
             </div>
           </div>
@@ -1031,10 +999,10 @@ function ProductsContent() {
 export default function ProductsPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen flex items-center justify-center bg-neutral-50 dark:bg-neutral-950 transition-colors duration-300">
+      <div className="min-h-screen flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-7 w-7 animate-spin rounded-full border-2 border-[#0d9488] border-t-transparent" />
-          <p className="text-xs text-neutral-400 dark:text-neutral-500 font-bold tracking-wider uppercase animate-pulse">Loading Catalog...</p>
+          <div className="h-10 w-10 animate-spin rounded-full border-4 border-brand-200 border-t-brand-600" />
+          <p className="text-sm text-gray-500 font-bold">Loading products…</p>
         </div>
       </div>
     }>

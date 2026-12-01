@@ -22,17 +22,17 @@ const COLOR_MAP: Record<string, string> = {
   beige: '#f5f5dc',
   brown: '#78350f',
   navy: '#1e3a8a',
-  teal: '#0d9488',
+  teal: '#0F766E',
   olive: '#808000',
   indigo: '#6366f1',
   violet: '#8b5cf6',
   magenta: '#d946ef',
   gold: '#fbbf24',
-  silver: '#cbd5e1',
+  silver: '#CBD5E1',
 };
 
 export function getColorCode(colorName: string): string {
-  if (!colorName) return '#cbd5e1';
+  if (!colorName) return '#CBD5E1';
   const name = colorName.toLowerCase().trim();
   if (name.startsWith('#')) return colorName;
   return COLOR_MAP[name] || name;

@@ -177,33 +177,43 @@ export function Header() {
       ]
     : [];
 
-  return (
-    <div className="w-full flex flex-col font-sans bg-white/75 dark:bg-gray-950/75 backdrop-blur-xl border-b border-gray-200/40 dark:border-gray-800/40 shadow-xs sticky top-0 z-50 transition-all duration-300">
-      
-      {/* 1. TOP UTILITY BAR (Clean, thin bar for location and preferences) */}
-      <div className="w-full bg-[#f5f5f6] dark:bg-gray-900 py-1.5 px-4 sm:px-6 md:px-12 border-b border-gray-200 dark:border-gray-800 hidden md:block">
-        <div className="container mx-auto flex items-center justify-between gap-4">
-          
-          {/* Left Side: Delivery address pin */}
-          <div 
-            onClick={() => setIsLocationModalOpen(true)}
-            className="flex items-center gap-1.5 text-[11px] font-bold text-gray-600 dark:text-gray-400 cursor-pointer group"
-          >
-            <MapPin className="w-3.5 h-3.5 text-[#0d9488]" />
-            <span>Deliver to: <span className="text-gray-800 dark:text-gray-200 font-extrabold">{city ? `${city} (${pincode})` : pincode}</span></span>
-            <span className="text-[#0d9488] group-hover:underline ml-1">Change &gt;</span>
-          </div>
+  const navLinks = [
+    { label: 'Men', href: '/products?category=Men', dot: 'bg-sky-400' },
+    { label: 'Women', href: '/products?category=Women', dot: 'bg-brand-400' },
+    { label: 'Kids', href: '/products?category=Kids', dot: 'bg-sunshine-400' },
+    { label: 'Accessories', href: '/accessories', dot: 'bg-grape-400' },
+    { label: 'Watches', href: '/watches', dot: 'bg-mint-400' },
+  ];
 
-          {/* Right Side: Language, Currency, Supercoins & Theme toggle */}
-          <div className="flex items-center gap-5 text-[11px] font-bold text-gray-600 dark:text-gray-400">
-            
-            {/* Language Selector */}
-            <div className="flex items-center gap-1">
-              <Globe className="w-3.5 h-3.5 text-gray-400" />
-              <select 
-                value={language} 
+  const iconBtn =
+    'relative flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full text-gray-700 dark:text-gray-200 hover:bg-brand-50 hover:text-brand-600 dark:hover:bg-gray-800 transition-colors cursor-pointer';
+  const countBubble =
+    'absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 flex items-center justify-center rounded-full text-[10px] font-extrabold border-2 border-white dark:border-gray-950';
+
+  return (
+    <div className="w-full flex flex-col font-sans sticky top-0 z-50">
+
+      {/* 1. TOP STRIP: delivery location + preferences */}
+      <div className="w-full bg-gray-900 text-white/85 py-1.5 px-4 sm:px-6 md:px-12 hidden md:block">
+        <div className="container mx-auto flex items-center justify-between gap-4 text-xs font-semibold">
+          <button
+            type="button"
+            onClick={() => setIsLocationModalOpen(true)}
+            className="flex items-center gap-1.5 cursor-pointer group bg-transparent border-none p-0 text-white/85"
+          >
+            <MapPin className="w-3.5 h-3.5 text-sunshine-400" />
+            <span>Delivering to <span className="text-white font-extrabold">{city ? `${city} (${pincode})` : pincode}</span></span>
+            <span className="text-sunshine-300 group-hover:underline underline-offset-2 ml-1">Change</span>
+          </button>
+
+          <div className="flex items-center gap-4">
+            <label className="flex items-center gap-1.5">
+              <Globe className="w-3.5 h-3.5 text-white/50" />
+              <span className="sr-only">Language</span>
+              <select
+                value={language}
                 onChange={(e) => setLanguage(e.target.value as any)}
-                className="bg-transparent border-none outline-none font-bold text-gray-600 dark:text-gray-300 cursor-pointer focus:ring-0 p-0 text-[11px]"
+                className="bg-transparent border-none outline-none font-bold text-white cursor-pointer focus:ring-0 p-0 text-xs [&>option]:text-gray-900"
               >
                 <option value="EN">English</option>
                 <option value="HI">हिन्दी</option>
@@ -212,15 +222,14 @@ export function Header() {
                 <option value="NL">Nederlands</option>
                 <option value="FR">Français</option>
               </select>
-            </div>
-
-            {/* Currency Selector */}
-            <div className="flex items-center gap-1 border-l border-gray-350 pl-4">
-              <span className="text-gray-400 font-normal">₹/$</span>
-              <select 
-                value={currency} 
+            </label>
+            <span className="w-px h-3.5 bg-white/20" />
+            <label className="flex items-center gap-1.5">
+              <span className="sr-only">Currency</span>
+              <select
+                value={currency}
                 onChange={(e) => setCurrency(e.target.value as any)}
-                className="bg-transparent border-none outline-none font-bold text-gray-600 dark:text-gray-300 cursor-pointer focus:ring-0 p-0 text-[11px]"
+                className="bg-transparent border-none outline-none font-bold text-white cursor-pointer focus:ring-0 p-0 text-xs [&>option]:text-gray-900"
               >
                 <option value="INR">INR (₹)</option>
                 <option value="USD">USD ($)</option>
@@ -235,64 +244,77 @@ export function Header() {
                 <option value="GBP">GBP (£)</option>
                 <option value="EUR">EUR (€)</option>
               </select>
-            </div>
-
-            {/* Supercoin balance */}
-            <div className="flex items-center gap-1.5 bg-[#fef8e6] px-2.5 py-0.5 rounded-full text-gray-700 border border-amber-105">
-              <Coins className="w-3.5 h-3.5 text-amber-500 fill-amber-400" />
-              <span>0 Supercoins</span>
-            </div>
-
+            </label>
+            <span className="w-px h-3.5 bg-white/20" />
+            <span className="flex items-center gap-1.5 text-sunshine-300">
+              <Coins className="w-3.5 h-3.5" />
+              0 Supercoins
+            </span>
           </div>
-
         </div>
       </div>
 
-      {/* 2. MAIN HEADER BAR (Responsive 56-64px height, vertically centered logo, equal icon spacing) */}
-      <div className="w-full bg-white dark:bg-gray-950 h-14 sm:h-16 px-4 md:px-12 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between flex-nowrap">
-        <div className="container mx-auto flex items-center justify-between gap-2 sm:gap-4 md:gap-8 h-full">
-          
-          {/* Left Side: Hamburger Menu & Logo */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            {/* Mobile Hamburger menu */}
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-9 w-9 text-gray-800 dark:text-gray-200 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 lg:hidden p-0 flex items-center justify-center cursor-pointer"
+      {/* 2. MAIN BAR */}
+      <div className="w-full bg-white/90 dark:bg-gray-950/90 backdrop-blur-xl px-4 md:px-12">
+        <div className="container mx-auto flex items-center justify-between gap-2 sm:gap-4 md:gap-6 h-16 sm:h-[72px]">
+
+          {/* Hamburger + Logo */}
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+            <button
+              type="button"
+              className={`${iconBtn} lg:hidden`}
               onClick={() => setIsMobileMenuOpen(true)}
               aria-label="Open navigation menu"
             >
-              <Menu className="h-6 w-6 text-gray-800 dark:text-gray-200" />
-            </Button>
+              <Menu className="h-6 w-6" />
+            </button>
 
-            {/* FCISeller Logo */}
-            <Link href="/" className="flex items-center gap-2 select-none shrink-0">
-              <img src="/logo.png" alt="FCI Seller Logo" className="h-8 max-h-[34px] w-auto object-contain shrink-0" />
-              <span className="font-black text-xs sm:text-sm tracking-wider text-[#282c3f] dark:text-white uppercase leading-none">FCI SELLER</span>
+            <Link href="/" className="flex items-center gap-2 select-none shrink-0 group">
+              <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-sunshine-100 ring-2 ring-sunshine-300 flex items-center justify-center rotate-[-6deg] group-hover:rotate-0 transition-transform">
+                <img src="/logo.png" alt="FCI Seller" className="w-7 h-7 object-contain" />
+              </span>
+              <span className="font-heading font-semibold text-xl sm:text-2xl leading-none tracking-tight text-gray-900 dark:text-white">
+                FCI <span className="text-brand-600 dark:text-brand-400">Seller</span>
+              </span>
             </Link>
           </div>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-6 text-[12px] font-extrabold tracking-wider text-[#282c3f] dark:text-gray-200 shrink-0 uppercase">
-            <Link href="/products?category=Men" className="hover:text-[#0d9488] transition-colors border-b-4 border-transparent hover:border-[#0d9488] py-5 -my-5">Men</Link>
-            <Link href="/products?category=Women" className="hover:text-[#0d9488] transition-colors border-b-4 border-transparent hover:border-[#0d9488] py-5 -my-5">Women</Link>
-            <Link href="/products?category=Kids" className="hover:text-[#0d9488] transition-colors border-b-4 border-transparent hover:border-[#0d9488] py-5 -my-5">Kids</Link>
-            <Link href="/accessories" className="hover:text-[#0d9488] transition-colors border-b-4 border-transparent hover:border-[#0d9488] py-5 -my-5">Accessories</Link>
-            <Link href="/watches" className="hover:text-[#0d9488] transition-colors border-b-4 border-transparent hover:border-[#0d9488] py-5 -my-5">Watches</Link>
-            <Link href="/studio" className="hover:text-[#0d9488] transition-colors border-b-4 border-transparent hover:border-[#0d9488] py-5 -my-5 flex items-center gap-0.5">
-              <span>Studio</span>
-              <sup className="text-[9px] font-black text-rose-500 tracking-normal ml-0.5 animate-pulse">NEW</sup>
+          {/* Desktop nav */}
+          <nav aria-label="Shop categories" className="hidden lg:flex items-center gap-1 shrink-0">
+            {navLinks.map((l) => {
+              const active = pathname === l.href.split('?')[0] && !l.href.includes('?');
+              return (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  className={`flex items-center gap-2 px-3.5 py-2 rounded-full text-sm font-bold transition-colors ${
+                    active
+                      ? 'bg-brand-50 text-brand-700 dark:bg-brand-950 dark:text-brand-300'
+                      : 'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800'
+                  }`}
+                >
+                  <span className={`w-2 h-2 rounded-full ${l.dot}`} aria-hidden="true" />
+                  {l.label}
+                </Link>
+              );
+            })}
+            <Link
+              href="/sale"
+              className="ml-1 px-3.5 py-2 rounded-full text-sm font-extrabold bg-sunshine-400 text-gray-900 hover:bg-sunshine-300 transition-colors"
+            >
+              Sale
             </Link>
           </nav>
 
-          {/* Search Input Box (Desktop / Tablet) */}
-          <div ref={searchRef} className="flex-1 max-w-lg relative hidden md:block">
+          {/* Search (desktop / tablet) */}
+          <div ref={searchRef} className="flex-1 max-w-md relative hidden md:block">
             <form onSubmit={handleSearchForm} className="relative w-full">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
               <Input
                 type="search"
                 placeholder="Search for products, brands and more"
-                className="w-full pl-10 pr-10 py-2.5 h-10 rounded-md bg-[#f5f5f6] dark:bg-gray-800 border border-transparent dark:border-gray-700 focus:bg-white dark:focus:bg-gray-900 focus:border-gray-200 focus:ring-0 text-gray-800 dark:text-gray-100 text-sm placeholder:text-gray-500 dark:placeholder:text-gray-500 font-normal outline-none transition-all"
+                aria-label="Search products"
+                className="w-full pl-11 pr-11 h-11 rounded-full bg-gray-100 dark:bg-gray-800 border-2 border-transparent focus-visible:bg-white dark:focus-visible:bg-gray-900 text-gray-900 dark:text-gray-100 text-sm placeholder:text-gray-500 font-semibold"
                 value={searchQuery}
                 onFocus={() => setSearchFocused(true)}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -300,74 +322,74 @@ export function Header() {
               <button
                 type="button"
                 onClick={() => { setSearchFocused(false); setIsVisualSearchOpen(true); }}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-gray-400 hover:text-teal-600 hover:bg-teal-50 dark:hover:bg-teal-900/20 transition-colors cursor-pointer border-none bg-transparent"
-                title="Search by image (AI)"
-                aria-label="Search by image"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-full text-gray-500 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-gray-700 transition-colors cursor-pointer border-none bg-transparent"
+                title="Search by photo"
+                aria-label="Search by photo"
               >
                 <Camera className="h-4 w-4" />
               </button>
             </form>
 
-            {/* LIVE SEARCH DROPDOWN OVERLAY */}
             {searchFocused && (
-              <div className="absolute top-full left-0 right-0 mt-1.5 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl shadow-xl py-4 px-5 z-50 text-xs animate-in fade-in duration-150">
-                {/* Skeleton Loading State */}
+              <div className="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-gray-900 border-2 border-gray-100 dark:border-gray-800 rounded-3xl shadow-[var(--shadow-modal)] p-5 z-50 text-sm animate-in fade-in slide-in-from-top-1 duration-150">
                 {keywordsLoading && (
                   <div className="space-y-3 py-1">
-                    <div className="h-3 w-24 bg-gray-200 dark:bg-gray-800 animate-pulse rounded" />
+                    <div className="h-3 w-24 bg-gray-100 dark:bg-gray-800 animate-pulse rounded-full" />
                     <div className="flex flex-wrap gap-2">
-                      <div className="h-7 w-20 bg-gray-200 dark:bg-gray-800 animate-pulse rounded-full" />
-                      <div className="h-7 w-28 bg-gray-200 dark:bg-gray-800 animate-pulse rounded-full" />
-                      <div className="h-7 w-16 bg-gray-200 dark:bg-gray-800 animate-pulse rounded-full" />
+                      <div className="h-8 w-20 bg-gray-100 dark:bg-gray-800 animate-pulse rounded-full" />
+                      <div className="h-8 w-28 bg-gray-100 dark:bg-gray-800 animate-pulse rounded-full" />
+                      <div className="h-8 w-16 bg-gray-100 dark:bg-gray-800 animate-pulse rounded-full" />
                     </div>
                   </div>
                 )}
 
-                {/* Auto Suggestions as user types */}
                 {suggestions.length > 0 && (
                   <div className="mb-4">
-                    <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest block mb-2">Suggestions</span>
-                    <div className="space-y-1">
+                    <span className="text-[11px] font-extrabold text-gray-500 uppercase tracking-wider block mb-2">Suggestions</span>
+                    <div className="space-y-0.5">
                       {suggestions.map((s, idx) => (
-                        <div
+                        <button
+                          type="button"
                           key={idx}
                           onClick={() => handleSearchSubmit(s)}
-                          className="flex items-center gap-2 py-2 px-2.5 hover:bg-teal-50/50 dark:hover:bg-teal-900/20 hover:text-[#0d9488] rounded-md cursor-pointer transition-colors font-medium text-gray-800 dark:text-gray-200"
+                          className="w-full flex items-center gap-2.5 py-2 px-3 hover:bg-brand-50 dark:hover:bg-gray-800 hover:text-brand-700 rounded-xl cursor-pointer transition-colors font-semibold text-gray-800 dark:text-gray-200 text-left bg-transparent border-none"
                         >
                           <Search className="w-3.5 h-3.5 text-gray-400" />
                           <span>{s}</span>
-                        </div>
+                        </button>
                       ))}
                     </div>
                   </div>
                 )}
 
-                {/* Recent Searches */}
                 {searchHistory.length > 0 && !searchQuery && (
                   <div className="mb-4">
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest block">Recent Searches</span>
-                      <button 
+                      <span className="text-[11px] font-extrabold text-gray-500 uppercase tracking-wider">Recent</span>
+                      <button
+                        type="button"
                         onClick={clearHistory}
-                        className="text-[10px] font-bold text-[#0d9488] hover:underline cursor-pointer border-none bg-transparent"
+                        className="text-xs font-bold text-brand-600 hover:underline cursor-pointer border-none bg-transparent"
                       >
-                        Clear All
+                        Clear all
                       </button>
                     </div>
-                    <div className="space-y-1">
+                    <div className="space-y-0.5">
                       {searchHistory.map((item, idx) => (
                         <div
                           key={idx}
                           onClick={() => handleSearchSubmit(item)}
-                          className="flex items-center justify-between py-1.5 px-2.5 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-md cursor-pointer group transition-colors"
+                          className="flex items-center justify-between py-2 px-3 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-xl cursor-pointer group transition-colors"
                         >
-                          <div className="flex items-center gap-2 text-gray-800 dark:text-gray-200 font-medium">
+                          <div className="flex items-center gap-2.5 text-gray-800 dark:text-gray-200 font-semibold">
                             <History className="w-3.5 h-3.5 text-gray-400" />
                             <span>{item}</span>
                           </div>
                           <button
+                            type="button"
                             onClick={(e) => removeHistoryItem(e, item)}
-                            className="p-1 text-gray-400 hover:text-red-500 rounded transition-colors"
+                            className="p-1 text-gray-400 hover:text-brand-600 rounded-full transition-colors bg-transparent border-none cursor-pointer"
+                            aria-label={`Remove ${item}`}
                           >
                             <X className="w-3 h-3" />
                           </button>
@@ -377,16 +399,16 @@ export function Header() {
                   </div>
                 )}
 
-                {/* Dynamic Popular Searches (Hidden if empty array) */}
                 {!keywordsLoading && popularKeywords.length > 0 && !searchQuery && (
                   <div className="mb-4">
-                    <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest block mb-2">Popular Searches</span>
+                    <span className="text-[11px] font-extrabold text-gray-500 uppercase tracking-wider block mb-2">Popular</span>
                     <div className="flex flex-wrap gap-2">
                       {popularKeywords.map((item) => (
                         <button
+                          type="button"
                           key={item.id}
                           onClick={() => handleSearchSubmit(item.keyword)}
-                          className="px-3 py-1.5 bg-gray-50 hover:bg-teal-50 dark:bg-gray-800 dark:hover:bg-teal-900/30 border border-gray-150 hover:border-[#0d9488] text-gray-800 dark:text-gray-200 hover:text-[#0d9488] rounded-full font-semibold transition-all cursor-pointer text-xs"
+                          className="px-3.5 py-1.5 bg-sky-50 hover:bg-sky-100 dark:bg-gray-800 text-sky-600 dark:text-sky-300 rounded-full font-bold transition-colors cursor-pointer text-xs border-none"
                         >
                           {item.keyword}
                         </button>
@@ -395,131 +417,95 @@ export function Header() {
                   </div>
                 )}
 
-                {/* Dynamic Trending Searches (Hidden if empty array) */}
                 {!keywordsLoading && trendingKeywords.length > 0 && !searchQuery && (
                   <div>
-                    <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest block mb-2 flex items-center gap-1">
-                      <Sparkles className="w-3 h-3 text-amber-500 fill-amber-400" />
-                      <span>Trending Searches</span>
+                    <span className="text-[11px] font-extrabold text-gray-500 uppercase tracking-wider mb-2 flex items-center gap-1">
+                      <Sparkles className="w-3 h-3 text-sunshine-500" />
+                      Trending
                     </span>
                     <div className="flex flex-wrap gap-2">
                       {trendingKeywords.map((item) => (
                         <button
+                          type="button"
                           key={item.id}
                           onClick={() => handleSearchSubmit(item.keyword)}
-                          className="px-3 py-1.5 bg-gray-50 hover:bg-teal-50 dark:bg-gray-800 dark:hover:bg-teal-900/30 border border-gray-150 hover:border-[#0d9488] text-gray-800 dark:text-gray-200 hover:text-[#0d9488] rounded-full font-semibold transition-all cursor-pointer flex items-center gap-1.5 text-xs"
+                          className="px-3.5 py-1.5 bg-sunshine-100 hover:bg-sunshine-200 dark:bg-gray-800 text-gray-900 dark:text-sunshine-200 rounded-full font-bold transition-colors cursor-pointer text-xs border-none"
                         >
-                          <Sparkles className="w-3 h-3 text-amber-500 fill-amber-400" />
-                          <span>{item.keyword}</span>
+                          {item.keyword}
                         </button>
                       ))}
                     </div>
                   </div>
                 )}
-
               </div>
             )}
           </div>
 
-          {/* Right Side Actions: Profile, Wishlist, Bag, Theme, Mobile Search */}
-          <div className="flex items-center gap-3 sm:gap-4 md:gap-6 text-gray-800 dark:text-gray-200 shrink-0">
-            
-            {/* Mobile Search Button */}
+          {/* Actions */}
+          <div className="flex items-center gap-0.5 sm:gap-1 shrink-0">
             <button
+              type="button"
               onClick={() => setIsMobileSearchOpen(true)}
-              className="md:hidden flex items-center justify-center p-1 text-gray-700 dark:text-gray-300 hover:text-[#0d9488] transition-colors cursor-pointer border-none bg-transparent"
+              className={`${iconBtn} md:hidden bg-transparent border-none`}
               aria-label="Search products"
             >
-              <Search className="w-5.5 h-5.5 sm:w-6 sm:h-6 text-gray-700 dark:text-gray-200" />
+              <Search className="w-5 h-5" />
             </button>
 
-            {/* Profile Dropdown (Hide username on mobile, show avatar only) */}
-            <motion.div 
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="relative group flex flex-col items-center cursor-pointer"
-            >
-              {mounted && isAuthenticated && user ? (
-                <Link href="/profile" className="flex flex-col items-center text-gray-700 dark:text-gray-300 hover:text-[#0d9488] transition-colors gap-0.5 select-none">
-                  {(() => {
-                    const avatarUrl = resolveAvatarUrl((user as any).avatar ?? (user as any).avatarUrl);
-                    return avatarUrl ? (
-                      <div className="w-6 h-6 rounded-full overflow-hidden ring-1 ring-[#0d9488]/40">
-                        <img src={avatarUrl} alt={user.firstName} className="w-full h-full object-cover" />
-                      </div>
-                    ) : (
-                      <div className="w-6 h-6 rounded-full bg-gradient-to-br from-[#0d9488] to-[#0d9488]/60 flex items-center justify-center text-white text-[10px] font-bold">
-                        {user.firstName?.[0]}{user.lastName?.[0]}
-                      </div>
-                    );
-                  })()}
-                  {/* Hide username on mobile to prevent overlapping */}
-                  <span className="hidden md:block text-[10px] font-bold tracking-tight truncate max-w-[80px]">{displayName}</span>
-                </Link>
-              ) : (
-                <Link href="/login" className="flex flex-col items-center text-gray-700 dark:text-gray-300 hover:text-[#0d9488] transition-colors gap-0.5 select-none">
-                  <User className="w-5.5 h-5.5 sm:w-6 sm:h-6" />
-                  <span className="hidden md:block text-[10px] font-bold tracking-tight">Profile</span>
-                </Link>
+            {mounted && isAuthenticated && user ? (
+              <Link href="/profile" className={iconBtn} aria-label={`Profile: ${displayName}`} title={displayName}>
+                {(() => {
+                  const avatarUrl = resolveAvatarUrl((user as any).avatar ?? (user as any).avatarUrl);
+                  return avatarUrl ? (
+                    <span className="w-8 h-8 rounded-full overflow-hidden ring-2 ring-brand-200">
+                      <img src={avatarUrl} alt="" className="w-full h-full object-cover" />
+                    </span>
+                  ) : (
+                    <span className="w-8 h-8 rounded-full bg-grape-100 text-grape-700 flex items-center justify-center text-xs font-extrabold">
+                      {user.firstName?.[0]}{user.lastName?.[0]}
+                    </span>
+                  );
+                })()}
+              </Link>
+            ) : (
+              <Link href="/login" className={iconBtn} aria-label="Sign in">
+                <User className="w-5 h-5" />
+              </Link>
+            )}
+
+            <Link href="/wishlist" className={iconBtn} aria-label={`Wishlist${wishlistItemsCount ? `, ${wishlistItemsCount} items` : ''}`}>
+              <Heart className="w-5 h-5" />
+              {mounted && wishlistItemsCount > 0 && (
+                <span className={`${countBubble} bg-grape-500 text-white`}>{wishlistItemsCount}</span>
               )}
-            </motion.div>
+            </Link>
 
-            {/* Wishlist */}
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Link href="/wishlist" className="flex flex-col items-center text-gray-700 dark:text-gray-300 hover:text-[#0d9488] transition-colors relative gap-0.5 select-none">
-                <div className="relative">
-                  <Heart className="w-5.5 h-5.5 sm:w-6 sm:h-6" />
-                  {mounted && wishlistItemsCount > 0 && (
-                    <Badge className="absolute -top-1.5 -right-2 h-4 min-w-4 flex items-center justify-center p-0.5 bg-rose-500 text-white text-[8px] font-black rounded-full border border-white shadow-sm">
-                      {wishlistItemsCount}
-                    </Badge>
-                  )}
-                </div>
-                <span className="hidden md:block text-[10px] font-bold tracking-tight">Wishlist</span>
-              </Link>
-            </motion.div>
-
-            {/* Bag/Cart */}
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Link href="/cart" className="flex flex-col items-center text-gray-700 dark:text-gray-300 hover:text-[#0d9488] transition-colors relative gap-0.5 select-none">
-                <div className="relative">
-                  <ShoppingBag className="w-5.5 h-5.5 sm:w-6 sm:h-6" />
-                  {mounted && cartItemsCount > 0 && (
-                    <Badge className="absolute -top-1.5 -right-2 h-4 min-w-4 flex items-center justify-center p-0.5 bg-[#0d9488] text-white text-[8px] font-black rounded-full border border-white shadow-sm">
-                      {cartItemsCount}
-                    </Badge>
-                  )}
-                </div>
-                <span className="hidden md:block text-[10px] font-bold tracking-tight">Bag</span>
-              </Link>
-            </motion.div>
-
-            {/* Theme Toggle */}
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+            <button
+              type="button"
               onClick={toggleTheme}
-              className="flex flex-col items-center text-gray-700 dark:text-gray-300 hover:text-[#0d9488] transition-colors gap-0.5 select-none cursor-pointer bg-transparent border-none p-0"
-              aria-label="Toggle theme"
+              className={`${iconBtn} hidden sm:flex bg-transparent border-none`}
+              aria-label="Toggle dark mode"
             >
-              {mounted && theme === 'dark' ? (
-                <Sun className="w-5.5 h-5.5 sm:w-6 sm:h-6 text-amber-500 fill-amber-400" />
-              ) : (
-                <Moon className="w-5.5 h-5.5 sm:w-6 sm:h-6 text-gray-700 dark:text-gray-200" />
+              {mounted && theme === 'dark' ? <Sun className="w-5 h-5 text-sunshine-400" /> : <Moon className="w-5 h-5" />}
+            </button>
+
+            <Link
+              href="/cart"
+              className="relative ml-1 flex items-center gap-2 h-10 sm:h-11 pl-3 pr-3 sm:pr-4 rounded-full bg-brand-600 text-white font-bold text-sm hover:bg-brand-700 transition-colors shadow-[0_3px_0_0_var(--color-brand-800)]"
+              aria-label={`Bag${cartItemsCount ? `, ${cartItemsCount} items` : ''}`}
+            >
+              <ShoppingBag className="w-5 h-5" />
+              <span className="hidden sm:inline">Bag</span>
+              {mounted && cartItemsCount > 0 && (
+                <span className="min-w-[20px] h-5 px-1.5 flex items-center justify-center rounded-full bg-sunshine-400 text-gray-900 text-[11px] font-extrabold">
+                  {cartItemsCount}
+                </span>
               )}
-              <span className="hidden md:block text-[10px] font-bold tracking-tight">Theme</span>
-            </motion.button>
-
+            </Link>
           </div>
-
         </div>
       </div>
+      <div className="h-1.5 w-full bg-[linear-gradient(90deg,var(--color-brand-400)_0_20%,var(--color-sunshine-400)_20%_40%,var(--color-mint-400)_40%_60%,var(--color-sky-400)_60%_80%,var(--color-grape-400)_80%_100%)]" aria-hidden="true" />
 
       {/* Visual Search Modal */}
       <VisualSearchModal
@@ -536,18 +522,15 @@ export function Header() {
         <SheetContent side="left" showCloseButton={false} className="w-[315px] sm:w-[340px] p-0 overflow-y-auto bg-white dark:bg-slate-950 text-slate-900 dark:text-white border-r border-slate-200 dark:border-white/10 shadow-2xl">
           
           {/* Header Card: Luxury Teal Gradient User / Brand Banner */}
-          <div className="bg-gradient-to-br from-[#0F766E] via-[#0d9488] to-[#0a5c55] p-5 pt-6 pb-6 text-white relative overflow-hidden shadow-md">
+          <div className="bg-brand-600 p-5 pt-6 pb-7 text-white relative overflow-hidden rounded-b-[2rem]">
             {/* Ambient Background Lights */}
-            <div className="absolute top-[-30%] right-[-20%] w-36 h-36 bg-teal-300/20 rounded-full blur-2xl pointer-events-none" />
-            <div className="absolute bottom-[-40%] left-[-20%] w-32 h-32 bg-emerald-400/15 rounded-full blur-xl pointer-events-none" />
+            <div className="absolute -top-8 -right-6 w-28 h-28 bg-sunshine-400 rounded-full pointer-events-none opacity-90" />
+            <div className="absolute -bottom-10 left-10 w-20 h-20 bg-brand-400 rounded-full pointer-events-none" />
 
             {/* Top Bar: Brand Identifier + Close Button */}
             <div className="flex items-center justify-between mb-4 relative z-10">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-300 animate-pulse" />
-                <span className="text-[11px] font-black uppercase tracking-widest text-teal-100/90">
-                  FCI SELLER
-                </span>
+                <span className="font-heading text-xl font-semibold text-white">FCI Seller</span>
               </div>
               <button
                 type="button"
@@ -588,11 +571,11 @@ export function Header() {
                     {isAuthenticated && user ? `${user.firstName} ${user.lastName || ''}` : 'Welcome to FCI Seller'}
                   </span>
                 </div>
-                <span className="text-[11px] text-teal-100/90 font-medium truncate mt-0.5">
+                <span className="text-[11px] text-brand-100/90 font-medium truncate mt-0.5">
                   {isAuthenticated ? user?.email || 'Logged in user' : 'Tap to sign in or register →'}
                 </span>
                 {isAuthenticated && (
-                  <span className="inline-flex items-center gap-1 text-[10px] font-bold text-teal-200 mt-1 group-hover:text-white transition-colors">
+                  <span className="inline-flex items-center gap-1 text-[10px] font-bold text-brand-200 mt-1 group-hover:text-white transition-colors">
                     View Profile →
                   </span>
                 )}
@@ -603,23 +586,23 @@ export function Header() {
           <div className="p-4 space-y-5">
             {/* Quick Category Pills */}
             <div>
-              <span className="text-[10px] font-black text-teal-700 dark:text-teal-400 uppercase tracking-widest block mb-2.5">
-                Popular Departments
+              <span className="text-[10px] font-black text-brand-700 dark:text-brand-400 uppercase tracking-widest block mb-2.5">
+                Popular departments
               </span>
               <div className="grid grid-cols-2 gap-2">
                 {[
                   { label: 'Women', href: '/products?category=Women', icon: '👗' },
                   { label: 'Men', href: '/products?category=Men', icon: '👔' },
-                  { label: 'Kids', href: '/products?category=Kids', icon: '🧸' },
+                  { label: 'Kids', href: '/products?category=Kids', icon: '🧒' },
                   { label: 'Accessories', href: '/accessories', icon: '🕶️' },
                   { label: 'Watches', href: '/watches', icon: '⌚' },
-                  { label: 'Footwear', href: '/products?category=Footwear', icon: '👟' },
+                  { label: 'Footwear', href: '/footwear', icon: '👟' },
                 ].map((item) => (
                   <Link
                     key={item.label}
                     href={item.href}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="flex items-center gap-2 bg-slate-100/90 dark:bg-white/5 hover:bg-teal-50 dark:hover:bg-teal-500/15 border border-slate-200/80 dark:border-white/10 hover:border-teal-500/40 rounded-xl p-2.5 transition-all text-xs font-bold text-slate-800 dark:text-gray-200"
+                    className="flex items-center gap-2 bg-gray-50 dark:bg-white/5 hover:bg-brand-50 dark:hover:bg-brand-500/15 border-2 border-gray-100 dark:border-white/10 hover:border-brand-200 rounded-2xl p-3 transition-all text-xs font-bold text-slate-800 dark:text-gray-200"
                   >
                     <span className="text-base select-none">{item.icon}</span>
                     <span className="truncate">{item.label}</span>
@@ -638,7 +621,6 @@ export function Header() {
                   { label: 'Home', href: '/', icon: Compass },
                   { label: 'Shop All Products', href: '/products', icon: ShoppingBag },
                   { label: 'All Categories', href: '/categories', icon: Grid },
-                  { label: 'Studio & Runway Drops', href: '/studio', icon: Sparkles, badge: 'NEW' },
                   { label: 'Curated Collections', href: '/products?category=Collections', icon: ShoppingBasket },
                 ].map((link) => {
                   const Icon = link.icon;
@@ -647,19 +629,13 @@ export function Header() {
                       key={link.label}
                       href={link.href}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-gray-200 hover:text-teal-600 dark:hover:text-teal-400 font-semibold text-xs transition-colors"
+                      className="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 font-semibold text-xs transition-colors"
                     >
                       <div className="flex items-center gap-3">
-                        <Icon className="w-4 h-4 text-teal-600 dark:text-teal-500" />
+                        <Icon className="w-4 h-4 text-brand-600 dark:text-brand-500" />
                         <span>{link.label}</span>
                       </div>
-                      {link.badge ? (
-                        <span className="px-2 py-0.5 rounded-full bg-rose-500 text-white text-[9px] font-black tracking-wider animate-pulse">
-                          {link.badge}
-                        </span>
-                      ) : (
-                        <ChevronRight className="w-3.5 h-3.5 text-slate-400 dark:text-gray-600" />
-                      )}
+                      <ChevronRight className="w-3.5 h-3.5 text-slate-400 dark:text-gray-600" />
                     </Link>
                   );
                 })}
@@ -675,7 +651,7 @@ export function Header() {
                 <Link
                   href="/wishlist"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-gray-200 hover:text-teal-600 dark:hover:text-teal-400 font-semibold text-xs transition-colors"
+                  className="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 font-semibold text-xs transition-colors"
                 >
                   <div className="flex items-center gap-3">
                     <Heart className="w-4 h-4 text-rose-500" />
@@ -693,14 +669,14 @@ export function Header() {
                 <Link
                   href="/cart"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-gray-200 hover:text-teal-600 dark:hover:text-teal-400 font-semibold text-xs transition-colors"
+                  className="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 font-semibold text-xs transition-colors"
                 >
                   <div className="flex items-center gap-3">
-                    <ShoppingBag className="w-4 h-4 text-teal-600 dark:text-teal-500" />
+                    <ShoppingBag className="w-4 h-4 text-brand-600 dark:text-brand-500" />
                     <span>Shopping Bag</span>
                   </div>
                   {cartItemsCount > 0 ? (
-                    <span className="px-2 py-0.5 rounded-full bg-teal-600 dark:bg-teal-500 text-white text-[10px] font-bold">
+                    <span className="px-2 py-0.5 rounded-full bg-brand-600 dark:bg-brand-500 text-white text-[10px] font-bold">
                       {cartItemsCount}
                     </span>
                   ) : (
@@ -711,7 +687,7 @@ export function Header() {
                 <Link
                   href="/orders"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-gray-200 hover:text-teal-600 dark:hover:text-teal-400 font-semibold text-xs transition-colors"
+                  className="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 font-semibold text-xs transition-colors"
                 >
                   <div className="flex items-center gap-3">
                     <Package className="w-4 h-4 text-amber-500" />
@@ -723,7 +699,7 @@ export function Header() {
                 <Link
                   href="/profile"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-gray-200 hover:text-teal-600 dark:hover:text-teal-400 font-semibold text-xs transition-colors"
+                  className="flex items-center justify-between py-2.5 px-3 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-gray-200 hover:text-brand-600 dark:hover:text-brand-400 font-semibold text-xs transition-colors"
                 >
                   <div className="flex items-center gap-3">
                     <User className="w-4 h-4 text-blue-500 dark:text-blue-400" />
@@ -777,7 +753,7 @@ export function Header() {
               {/* Mobile Theme Mode Switcher */}
               <div className="mt-2 bg-slate-100/90 dark:bg-white/5 border border-slate-200/80 dark:border-white/10 rounded-xl p-2.5 flex items-center justify-between">
                 <div className="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-white">
-                  {theme === 'dark' ? <Moon className="w-4 h-4 text-teal-500" /> : <Sun className="w-4 h-4 text-amber-500" />}
+                  {theme === 'dark' ? <Moon className="w-4 h-4 text-brand-500" /> : <Sun className="w-4 h-4 text-amber-500" />}
                   <span>Theme</span>
                 </div>
                 <div className="flex items-center bg-white dark:bg-gray-800 rounded-lg p-0.5 border border-slate-200 dark:border-gray-700 shadow-xs">
@@ -786,7 +762,7 @@ export function Header() {
                     onClick={() => setTheme('light')}
                     className={`px-2.5 py-1 text-[10px] font-extrabold rounded-md transition-colors cursor-pointer ${
                       theme === 'light'
-                        ? 'bg-[#0d9488] text-white shadow-xs'
+                        ? 'bg-brand-600 text-white shadow-xs'
                         : 'text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
@@ -797,7 +773,7 @@ export function Header() {
                     onClick={() => setTheme('dark')}
                     className={`px-2.5 py-1 text-[10px] font-extrabold rounded-md transition-colors cursor-pointer ${
                       theme === 'dark'
-                        ? 'bg-[#0d9488] text-white shadow-xs'
+                        ? 'bg-brand-600 text-white shadow-xs'
                         : 'text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
@@ -808,7 +784,7 @@ export function Header() {
                     onClick={() => setTheme('system')}
                     className={`px-2.5 py-1 text-[10px] font-extrabold rounded-md transition-colors cursor-pointer ${
                       theme === 'system'
-                        ? 'bg-[#0d9488] text-white shadow-xs'
+                        ? 'bg-brand-600 text-white shadow-xs'
                         : 'text-slate-600 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >

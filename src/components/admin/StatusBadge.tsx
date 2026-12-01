@@ -13,7 +13,7 @@ export function StatusBadge({ status, className }: StatusBadgeProps) {
       confirmed: { color: 'text-blue-700', bg: 'bg-blue-100', label: 'Confirmed' },
       processing: { color: 'text-purple-700', bg: 'bg-purple-100', label: 'Processing' },
       packed: { color: 'text-indigo-700', bg: 'bg-indigo-100', label: 'Packed' },
-      shipped: { color: 'text-cyan-700', bg: 'bg-cyan-100', label: 'Shipped' },
+      shipped: { color: 'text-brand-700', bg: 'bg-brand-100', label: 'Shipped' },
       out_for_delivery: { color: 'text-orange-700', bg: 'bg-orange-100', label: 'Out For Delivery' },
       delivered: { color: 'text-green-700', bg: 'bg-green-100', label: 'Delivered' },
       cancelled: { color: 'text-red-700', bg: 'bg-red-100', label: 'Cancelled' },
@@ -41,7 +41,7 @@ export function StatusBadge({ status, className }: StatusBadgeProps) {
       ready_to_ship: { color: 'text-blue-700', bg: 'bg-blue-100', label: 'Ready To Ship' },
       shipment_picked_up: { color: 'text-indigo-700', bg: 'bg-indigo-100', label: 'Picked Up' },
       reached_hub: { color: 'text-purple-700', bg: 'bg-purple-100', label: 'Reached Hub' },
-      transit: { color: 'text-cyan-700', bg: 'bg-cyan-100', label: 'In Transit' },
+      transit: { color: 'text-brand-700', bg: 'bg-brand-100', label: 'In Transit' },
     };
 
     return (

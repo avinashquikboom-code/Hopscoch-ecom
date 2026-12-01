@@ -13,7 +13,7 @@ function WishlistCardImage({ src, alt, href }: { src?: string; alt: string; href
   const [imgError, setImgError] = useState(false);
 
   return (
-    <Link href={href} className="relative aspect-[3/4] block w-full overflow-hidden bg-neutral-100 dark:bg-neutral-900 border-b border-neutral-100 dark:border-neutral-800">
+    <Link href={href} className="relative aspect-[4/5] block w-full overflow-hidden">
       {!imgError && src ? (
         <Image
           src={src}
@@ -24,9 +24,9 @@ function WishlistCardImage({ src, alt, href }: { src?: string; alt: string; href
           onError={() => setImgError(true)}
         />
       ) : (
-        <div className="w-full h-full bg-neutral-100 dark:bg-neutral-800 flex flex-col items-center justify-center text-neutral-400 gap-1.5 p-4 text-center">
+        <div className="w-full h-full bg-gray-100 dark:bg-gray-800 flex flex-col items-center justify-center text-gray-400 gap-1.5 p-4 text-center">
           <span className="text-3xl">🛍️</span>
-          <span className="text-[10px] font-medium text-neutral-400">Image unavailable</span>
+          <span className="text-xs font-medium text-gray-400">Image unavailable</span>
         </div>
       )}
     </Link>
@@ -66,113 +66,95 @@ export default function WishlistPage() {
   };
 
   return (
-    <div className="min-h-screen bg-neutral-50/50 dark:bg-neutral-950/50 py-10 px-4 sm:px-6 md:px-12 font-sans transition-colors duration-300">
-      <div className="container mx-auto max-w-5xl">
-        
-        {/* Header Block */}
-        <div className="bg-white dark:bg-zinc-900 border border-neutral-100 dark:border-neutral-800/80 rounded-2xl p-5 mb-5 flex justify-between items-center shadow-xs">
-          <div>
-            <h1 className="text-xl font-black uppercase text-neutral-850 dark:text-neutral-100 tracking-wider">
-              My Wishlist ({wishlistItems.length} {wishlistItems.length === 1 ? 'item' : 'items'})
-            </h1>
-            <p className="text-xs text-neutral-400 dark:text-neutral-500 mt-0.5">
-              Manage, share or move your saved items directly to your shopping cart.
-            </p>
-          </div>
+    <div className="min-h-screen pt-6 sm:pt-10 pb-10 px-4 sm:px-6 md:px-12 font-sans">
+      <div className="container mx-auto max-w-6xl">
+        <div className="mb-6">
+          <h1 className="font-heading text-4xl sm:text-5xl font-semibold text-gray-900 dark:text-white flex items-center gap-3">
+            Wishlist <span aria-hidden="true">💖</span>
+          </h1>
+          <p className="mt-1 text-gray-600 dark:text-gray-300 font-semibold">
+            {wishlistItems.length === 0
+              ? 'Save the things you love here.'
+              : `${wishlistItems.length} saved ${wishlistItems.length === 1 ? 'item' : 'items'}`}
+          </p>
         </div>
-        
+
         {wishlistItems.length === 0 ? (
-          /* Empty State */
-          <div className="max-w-md mx-auto text-center py-20 px-8 border border-dashed border-neutral-250 dark:border-neutral-800 rounded-2xl bg-white dark:bg-zinc-900 shadow-xs">
-            <div className="h-14 w-14 rounded-full bg-teal-50 dark:bg-teal-950/30 text-[#0d9488] flex items-center justify-center mx-auto mb-5 shadow-xs">
-              <Heart className="h-6 w-6 text-[#0d9488]" />
+          <div className="max-w-lg mx-auto text-center py-16 px-8 rounded-[2.5rem] bg-grape-50 dark:bg-gray-800">
+            <div className="w-24 h-24 mx-auto rounded-full bg-white dark:bg-gray-900 flex items-center justify-center shadow-sm">
+              <Heart className="h-10 w-10 text-brand-500 fill-brand-200" />
             </div>
-            <h2 className="text-base font-bold text-neutral-800 dark:text-neutral-200 mb-2">Wishlist is Empty</h2>
-            <p className="text-xs text-neutral-400 dark:text-neutral-500 mb-6 max-w-xs mx-auto leading-relaxed">
-              Looks like you haven't added anything here yet. Explore our premium seasonal drops to find your styles.
+            <h2 className="mt-5 font-heading text-2xl font-semibold text-gray-900 dark:text-white">Nothing saved yet</h2>
+            <p className="mt-2 text-gray-600 dark:text-gray-300 max-w-xs mx-auto">
+              Tap the heart on anything you like and it&apos;ll wait for you here.
             </p>
-            <Link href="/products">
-              <Button className="bg-[#0d9488] hover:bg-[#0d9488]/95 text-white font-bold px-8 py-2 h-10 rounded-lg text-xs shadow-xs border-none uppercase cursor-pointer">
-                Explore Products
-              </Button>
+            <Link href="/products" className="inline-block mt-7">
+              <Button size="lg">Explore products</Button>
             </Link>
           </div>
         ) : (
-          /* Wishlist Items Grid (Responsive columns: 2 on mobile, 3 on tablet, 4 on desktop) */
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+          <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
             {wishlistItems.map((product) => {
               const discount = product.originalPrice
                 ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
                 : undefined;
 
               return (
-                <div 
-                  key={product.id} 
-                  className="bg-white dark:bg-zinc-900 border border-neutral-100 dark:border-neutral-850 rounded-2xl overflow-hidden flex flex-col justify-between h-full relative group hover:shadow-md transition-all duration-300"
+                <li
+                  key={product.id}
+                  className="relative flex flex-col bg-white dark:bg-gray-800 border-2 border-gray-100 dark:border-gray-700 rounded-[1.75rem] p-2 hover:border-brand-200 transition-colors"
                 >
-                  {/* Trash Icon top right overlay */}
                   <button
+                    type="button"
                     onClick={() => handleRemove(product.id)}
-                    className="absolute top-2.5 right-2.5 p-1.5 rounded-full bg-white/90 dark:bg-zinc-800/90 backdrop-blur-xs text-neutral-400 hover:text-red-500 border border-neutral-100 dark:border-zinc-700 shadow-sm z-10 cursor-pointer transition-colors"
-                    title="Remove item"
+                    className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white dark:bg-gray-900 shadow-md text-gray-500 hover:text-brand-600 z-10 flex items-center justify-center cursor-pointer transition-colors"
+                    aria-label={`Remove ${product.name} from wishlist`}
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
 
-                  <div>
-                    {/* Image */}
-                    <WishlistCardImage
-                      src={product.images[0]}
-                      alt={product.name}
-                      href={`/products/${product.id}`}
-                    />
+                  <div className="rounded-[1.35rem] overflow-hidden bg-sunshine-50 dark:bg-gray-900">
+                    <WishlistCardImage src={product.images[0]} alt={product.name} href={`/products/${product.id}`} />
+                  </div>
 
-                    {/* Details */}
-                    <div className="p-3">
-                      <p className="text-[10px] font-black uppercase tracking-wider text-neutral-450 dark:text-neutral-500">{product.brand || 'FCISeller'}</p>
-                      <Link href={`/products/${product.id}`}>
-                        <h3 className="text-xs text-neutral-850 dark:text-neutral-200 font-semibold truncate hover:text-[#0d9488] transition-colors mt-0.5">{product.name}</h3>
-                      </Link>
-                      
-                      {/* Price Row */}
-                      <div className="flex items-center gap-1.5 mt-2 flex-wrap">
-                        <span className="text-xs font-bold text-neutral-900 dark:text-neutral-100">₹{product.price}</span>
-                        {product.originalPrice && (
-                          <>
-                            <span className="text-[10px] text-neutral-400 dark:text-neutral-500 line-through">₹{product.originalPrice}</span>
-                            <span className="text-[10px] font-bold text-[#0d9488]">{discount}% OFF</span>
-                          </>
-                        )}
-                      </div>
+                  <div className="px-2.5 pt-3 pb-2 flex-1 flex flex-col">
+                    <p className="text-[11px] font-extrabold uppercase tracking-wider text-grape-600 dark:text-grape-300">{product.brand || 'FCI Seller'}</p>
+                    <Link href={`/products/${product.id}`}>
+                      <h3 className="text-sm text-gray-800 dark:text-gray-100 font-bold line-clamp-2 hover:text-brand-700 transition-colors mt-0.5">{product.name}</h3>
+                    </Link>
+                    <div className="flex items-center gap-2 mt-2 flex-wrap">
+                      <span className="font-heading text-lg font-semibold text-gray-900 dark:text-white">₹{product.price}</span>
+                      {product.originalPrice && product.originalPrice > product.price && (
+                        <>
+                          <span className="text-xs text-gray-400 line-through">₹{product.originalPrice}</span>
+                          <span className="text-[11px] font-extrabold text-mint-700 dark:text-mint-300 bg-mint-50 dark:bg-mint-700/20 px-2 py-0.5 rounded-full">{discount}% off</span>
+                        </>
+                      )}
+                    </div>
+
+                    <div className="mt-auto pt-3 flex gap-2">
+                      <button
+                        type="button"
+                        onClick={(e) => handleShare(e, product.id)}
+                        className="w-10 h-10 shrink-0 rounded-full bg-gray-100 dark:bg-gray-900 hover:bg-gray-200 text-gray-600 dark:text-gray-300 flex items-center justify-center cursor-pointer transition-colors"
+                        aria-label="Copy link"
+                      >
+                        <Share2 className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleMoveToCart(product.id)}
+                        className="flex-1 h-10 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                      >
+                        <ShoppingCart className="w-4 h-4" />
+                        Move to bag
+                      </button>
                     </div>
                   </div>
-
-                  {/* Quick Action buttons */}
-                  <div className="p-2 border-t border-neutral-100 dark:border-neutral-850 bg-neutral-50 dark:bg-neutral-950/30 flex gap-2">
-                    
-                    {/* Share */}
-                    <button
-                      onClick={(e) => handleShare(e, product.id)}
-                      className="p-2 bg-white dark:bg-zinc-800 hover:bg-neutral-50 dark:hover:bg-zinc-750 border border-neutral-200 dark:border-zinc-700 text-neutral-500 dark:text-neutral-400 rounded-lg cursor-pointer transition-colors"
-                      title="Share link"
-                    >
-                      <Share2 className="w-3.5 h-3.5" />
-                    </button>
-
-                    {/* Move to Cart */}
-                    <button
-                      onClick={() => handleMoveToCart(product.id)}
-                      className="flex-1 bg-[#0d9488] hover:bg-[#0d9488]/95 text-white font-bold py-1.5 px-2 rounded-lg text-[10px] uppercase flex items-center justify-center gap-1 cursor-pointer border-none"
-                    >
-                      <ShoppingCart className="w-3.5 h-3.5" />
-                      <span>Move to Cart</span>
-                    </button>
-                    
-                  </div>
-                </div>
+                </li>
               );
             })}
-          </div>
+          </ul>
         )}
       </div>
     </div>

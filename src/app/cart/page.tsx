@@ -4,7 +4,6 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Trash2, ShoppingBag, ArrowRight, Truck, Tag, Gift, Percent, Check, AlertCircle } from 'lucide-react';
 import { useCart, useUpdateCartItem, useRemoveFromCart, useApplyCoupon, useRemoveCoupon, useGiftWrapConfig } from '@/hooks';
@@ -75,263 +74,253 @@ export default function CartPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-neutral-50 dark:bg-neutral-950 transition-colors duration-300">
+      <div className="min-h-screen flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-7 w-7 animate-spin rounded-full border-2 border-[#0d9488] border-t-transparent" />
-          <p className="text-xs text-neutral-400 dark:text-neutral-500 font-bold tracking-wider uppercase animate-pulse">Loading Cart...</p>
+          <div className="h-10 w-10 animate-spin rounded-full border-4 border-brand-200 border-t-brand-600" />
+          <p className="text-sm text-gray-500 font-bold">Opening your bag…</p>
         </div>
       </div>
     );
   }
 
+  const itemCount = cartItems.reduce((n, i) => n + i.quantity, 0);
+
   return (
-    <div className="min-h-screen bg-neutral-50/50 dark:bg-neutral-950/50 py-10 px-4 sm:px-6 md:px-12 font-sans transition-colors duration-300">
-      <div className="container mx-auto max-w-5xl">
-        
-        {/* Title */}
-        <div className="bg-white dark:bg-zinc-900 border border-neutral-100 dark:border-neutral-800/80 p-5 mb-5 rounded-2xl shadow-xs flex justify-between items-center">
+    <div className="min-h-screen pt-6 sm:pt-10 pb-10 px-4 sm:px-6 md:px-12 font-sans">
+      <div className="container mx-auto max-w-6xl">
+
+        <div className="flex items-end justify-between gap-4 mb-6">
           <div>
-            <h1 className="text-xl font-black uppercase text-neutral-850 dark:text-neutral-100 tracking-wider">Shopping Cart</h1>
-            <p className="text-xs text-neutral-400 dark:text-neutral-500 mt-0.5">Manage item details before checking out.</p>
+            <h1 className="font-heading text-4xl sm:text-5xl font-semibold text-gray-900 dark:text-white">Your bag</h1>
+            {cartItems.length > 0 && (
+              <p className="mt-1 text-gray-600 dark:text-gray-300 font-semibold">
+                {itemCount} {itemCount === 1 ? 'item' : 'items'} ready to go
+              </p>
+            )}
           </div>
+          {cartItems.length > 0 && (
+            <Link href="/products" className="hidden sm:inline text-sm font-extrabold text-brand-700 dark:text-brand-300 hover:underline">
+              Keep shopping
+            </Link>
+          )}
         </div>
 
         {cartItems.length === 0 ? (
-          <div className="max-w-md mx-auto text-center py-20 px-8 border border-dashed border-neutral-250 dark:border-neutral-850 rounded-2xl bg-white dark:bg-zinc-900 shadow-xs">
-            <ShoppingBag className="h-14 w-14 mx-auto text-neutral-400 dark:text-neutral-500 mb-5" />
-            <h2 className="text-base font-bold text-neutral-800 dark:text-neutral-200 mb-2">Shopping Cart is Empty</h2>
-            <p className="text-xs text-neutral-400 dark:text-neutral-500 mb-6 max-w-xs mx-auto leading-relaxed">
-              Looks like your cart is empty. Explore our latest premium fashion collections and fill it up!
+          <div className="max-w-lg mx-auto text-center py-16 px-8 rounded-[2.5rem] bg-sunshine-50 dark:bg-gray-800">
+            <div className="w-24 h-24 mx-auto rounded-full bg-white dark:bg-gray-900 flex items-center justify-center text-5xl shadow-sm" aria-hidden="true">🛍️</div>
+            <h2 className="mt-5 font-heading text-2xl font-semibold text-gray-900 dark:text-white">Your bag is empty</h2>
+            <p className="mt-2 text-gray-600 dark:text-gray-300 max-w-xs mx-auto">
+              Looks like you haven&apos;t added anything yet. Explore our latest collections.
             </p>
-            <Link href="/products">
-              <Button className="bg-[#0d9488] hover:bg-[#0d9488]/95 text-white font-bold h-10 px-8 rounded-lg text-xs border-none uppercase cursor-pointer">
-                Continue Shopping
-              </Button>
+            <Link href="/products" className="inline-block mt-7">
+              <Button size="lg">Start shopping</Button>
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-            
-            {/* Cart Items List */}
-            <div className="lg:col-span-2 space-y-4">
-              {cartItems.map((item) => {
-                const itemDiscount = item.product.originalPrice
-                  ? Math.round(((item.product.originalPrice - item.product.price) / item.product.originalPrice) * 100)
-                  : undefined;
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-6 items-start">
 
-                return (
-                  <Card key={item.id} className="border-neutral-100 dark:border-neutral-850 shadow-xs rounded-2xl overflow-hidden bg-white dark:bg-zinc-900">
-                    <CardContent className="p-4.5">
-                      <div className="flex gap-4">
-                        
-                        {/* Image */}
-                        <Link href={`/products/${item.product.id}`} className="w-20 sm:w-24 aspect-[3/4] bg-neutral-50 dark:bg-neutral-950 border border-neutral-100 dark:border-neutral-850 rounded-xl overflow-hidden relative shrink-0">
-                          <img
-                            src={item.product.images[0]}
-                            alt={item.product.name}
-                            className="w-full h-full object-cover object-top"
-                          />
-                        </Link>
-                        
-                        {/* Info details */}
-                        <div className="flex-1 min-w-0 flex flex-col justify-between py-0.5">
-                          <div>
-                            <p className="text-[9px] font-black uppercase text-neutral-400 dark:text-neutral-500 tracking-wider leading-none">{item.product.brand || 'FCISeller'}</p>
+            {/* Items */}
+            <div className="space-y-4">
+              <ul className="space-y-3">
+                {cartItems.map((item) => {
+                  const itemDiscount = item.product.originalPrice
+                    ? Math.round(((item.product.originalPrice - item.product.price) / item.product.originalPrice) * 100)
+                    : undefined;
+
+                  return (
+                    <li key={item.id} className="flex gap-4 bg-white dark:bg-gray-800 border-2 border-gray-100 dark:border-gray-700 rounded-[2rem] p-3 sm:p-4">
+                      <Link href={`/products/${item.product.id}`} className="w-24 sm:w-28 aspect-[4/5] rounded-[1.25rem] overflow-hidden bg-sunshine-50 dark:bg-gray-900 shrink-0">
+                        <img src={item.product.images[0]} alt={item.product.name} className="w-full h-full object-cover object-top" />
+                      </Link>
+
+                      <div className="flex-1 min-w-0 flex flex-col">
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="min-w-0">
+                            <p className="text-[11px] font-extrabold uppercase text-grape-600 dark:text-grape-300 tracking-wider">{item.product.brand || 'FCI Seller'}</p>
                             <Link href={`/products/${item.product.id}`}>
-                              <h3 className="font-semibold text-xs sm:text-sm text-neutral-800 dark:text-neutral-200 hover:text-[#0d9488] transition-colors truncate mt-1">{item.product.name}</h3>
+                              <h3 className="font-bold text-gray-900 dark:text-white hover:text-brand-700 transition-colors line-clamp-2 mt-0.5">{item.product.name}</h3>
                             </Link>
-                            {item.variant && (
-                              <p className="text-[10px] font-bold text-[#0d9488] dark:text-teal-400 mt-1 bg-teal-50 dark:bg-teal-950/20 px-2 py-0.5 w-fit rounded-lg border border-teal-100/50 dark:border-teal-900/50">
-                                Size: {item.variant.value}
-                              </p>
-                            )}
-
-                            {/* Pricing */}
-                            <div className="flex items-center gap-1.5 mt-2 flex-wrap text-xs">
-                              <span className="font-bold text-neutral-900 dark:text-neutral-150">₹{item.product.price}</span>
-                              {item.product.originalPrice && (
-                                <>
-                                  <span className="text-neutral-400 dark:text-neutral-500 line-through text-[10px]">₹{item.product.originalPrice}</span>
-                                  <span className="text-[#0d9488] font-bold text-[10px]">{itemDiscount}% OFF</span>
-                                </>
-                              )}
-                            </div>
                           </div>
-
-                          {/* Qty action selectors */}
-                          <div className="flex items-center justify-between mt-3.5 pt-2.5 border-t border-neutral-100 dark:border-neutral-850">
-                            <div className="flex items-center gap-1.5 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-lg p-0.5">
-                              <button 
-                                onClick={() => handleQtyChange(item.id, item.quantity, -1)}
-                                className="h-6 w-6 font-bold hover:bg-white dark:hover:bg-zinc-800 text-neutral-700 dark:text-neutral-300 flex items-center justify-center rounded-lg transition-colors cursor-pointer border-none bg-transparent"
-                              >
-                                -
-                              </button>
-                              <span className="w-8 text-center text-xs font-bold text-neutral-800 dark:text-neutral-200">{item.quantity}</span>
-                              <button 
-                                onClick={() => handleQtyChange(item.id, item.quantity, 1)}
-                                className="h-6 w-6 font-bold hover:bg-white dark:hover:bg-zinc-800 text-neutral-700 dark:text-neutral-300 flex items-center justify-center rounded-lg transition-colors cursor-pointer border-none bg-transparent"
-                              >
-                                +
-                              </button>
-                            </div>
-
-                            <button 
-                              onClick={() => handleRemoveItem(item.id)}
-                              className="text-xs text-neutral-400 hover:text-red-500 font-bold flex items-center gap-1 cursor-pointer transition-colors border-none bg-transparent"
-                            >
-                              <Trash2 className="h-3.5 w-3.5" />
-                              <span>Remove</span>
-                            </button>
-                          </div>
-
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveItem(item.id)}
+                            aria-label={`Remove ${item.product.name}`}
+                            className="w-9 h-9 shrink-0 rounded-full text-gray-400 hover:text-brand-600 hover:bg-brand-50 dark:hover:bg-gray-700 flex items-center justify-center transition-colors cursor-pointer"
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </button>
                         </div>
 
-                      </div>
-                    </CardContent>
-                  </Card>
-                );
-              })}
+                        {item.variant && (
+                          <span className="mt-2 text-xs font-extrabold text-sky-600 dark:text-sky-300 bg-sky-50 dark:bg-sky-600/15 px-2.5 py-1 w-fit rounded-full">
+                            Size {item.variant.value}
+                          </span>
+                        )}
 
-              {/* Delivery Estimate timeline block */}
-              <div className="bg-white dark:bg-zinc-900 border border-neutral-100 dark:border-neutral-850 p-4.5 rounded-2xl shadow-xs flex items-center gap-3 transition-colors duration-300">
-                <Truck className="h-5 w-5 text-[#0d9488]" />
-                <div className="text-xs">
-                  <p className="font-bold text-neutral-800 dark:text-neutral-200">Estimated Express Delivery</p>
-                  <p className="text-neutral-500 dark:text-neutral-400 font-semibold mt-0.5">
+                        <div className="mt-auto pt-3 flex items-end justify-between gap-3 flex-wrap">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="font-heading text-xl font-semibold text-gray-900 dark:text-white">₹{item.product.price}</span>
+                            {item.product.originalPrice && item.product.originalPrice > item.product.price && (
+                              <>
+                                <span className="text-gray-400 line-through text-sm">₹{item.product.originalPrice}</span>
+                                <span className="text-xs font-extrabold text-mint-700 dark:text-mint-300 bg-mint-50 dark:bg-mint-700/20 px-2 py-0.5 rounded-full">{itemDiscount}% off</span>
+                              </>
+                            )}
+                          </div>
+
+                          <div className="flex items-center gap-1 bg-gray-100 dark:bg-gray-900 rounded-full p-1" role="group" aria-label="Quantity">
+                            <button
+                              type="button"
+                              onClick={() => handleQtyChange(item.id, item.quantity, -1)}
+                              disabled={item.quantity <= 1}
+                              aria-label="Decrease quantity"
+                              className="h-8 w-8 font-extrabold bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 flex items-center justify-center rounded-full cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                            >
+                              −
+                            </button>
+                            <span className="w-8 text-center text-sm font-extrabold text-gray-900 dark:text-white" aria-live="polite">{item.quantity}</span>
+                            <button
+                              type="button"
+                              onClick={() => handleQtyChange(item.id, item.quantity, 1)}
+                              aria-label="Increase quantity"
+                              className="h-8 w-8 font-extrabold bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 flex items-center justify-center rounded-full cursor-pointer"
+                            >
+                              +
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <div className="flex items-center gap-3 bg-sky-50 dark:bg-sky-600/15 rounded-3xl p-4">
+                <span className="w-11 h-11 rounded-2xl bg-white dark:bg-gray-900 text-sky-600 flex items-center justify-center shrink-0">
+                  <Truck className="h-5 w-5" />
+                </span>
+                <div className="text-sm">
+                  <p className="font-extrabold text-gray-900 dark:text-white">Estimated delivery</p>
+                  <p className="text-gray-600 dark:text-gray-300 font-semibold">
                     {estimatedDelivery.toLocaleDateString('en-IN', { weekday: 'long', month: 'short', day: 'numeric' })}
                   </p>
                 </div>
               </div>
 
-              {/* Gift Wrap Addition Option — shown only if enabled by admin */}
               {giftWrapEnabled && (
-              <div className="bg-[#fcf8f2] dark:bg-[#251b0f]/20 border border-amber-200/50 dark:border-amber-900/30 p-4.5 rounded-2xl shadow-xs flex flex-col gap-3">
-                <div className="flex items-start gap-3">
-                  <input
-                    type="checkbox"
-                    id="gift-wrap-check"
-                    checked={giftWrap}
-                    onChange={(e) => setGiftWrap(e.target.checked)}
-                    className="rounded border-amber-300/80 text-amber-600 focus:ring-amber-500 h-4 w-4 mt-0.5 dark:bg-zinc-900 dark:border-neutral-800"
-                  />
-                  <div className="text-xs flex-1">
-                    <label htmlFor="gift-wrap-check" className="font-bold text-amber-800 dark:text-amber-300 cursor-pointer flex items-center gap-1.5">
-                      <Gift className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-                      <span>Add Premium Gift Wrap (+₹{giftWrapCharge})</span>
-                    </label>
-                    <p className="text-amber-700/80 dark:text-amber-400/80 mt-0.5">We will pack this in a luxury matte black gift box with a customized message.</p>
-                  </div>
-                </div>
-                {giftWrap && (
-                  <Input
-                    placeholder="Enter personalized greeting message (optional)"
-                    value={giftMessage}
-                    onChange={(e) => setGiftMessage(e.target.value)}
-                    className="bg-white dark:bg-zinc-900 border-amber-250 dark:border-amber-900/50 focus:border-amber-500 focus:ring-amber-500 text-xs py-2 h-9 rounded-lg"
-                  />
-                )}
-              </div>
-              )}
-
-            </div>
-
-            {/* Order Price Details */}
-            <div className="space-y-4">
-
-              {/* Pricing Details */}
-              <Card className="border-neutral-100 dark:border-neutral-850 shadow-xs rounded-2xl bg-white dark:bg-zinc-900 overflow-hidden p-4.5 transition-colors duration-300">
-                <h3 className="text-xs font-black uppercase text-neutral-800 dark:text-neutral-200 tracking-wider mb-3.5 pb-2 border-b border-neutral-100 dark:border-neutral-800">Price Details</h3>
-                <div className="space-y-3 text-xs text-neutral-550 dark:text-neutral-400 font-medium">
-                  
-                  <div className="flex justify-between">
-                    <span>Price ({cartItems.length} {cartItems.length === 1 ? 'item' : 'items'})</span>
-                    <span className="text-neutral-800 dark:text-neutral-200 font-bold">₹{subtotal.toFixed(2)}</span>
-                  </div>
-
-                  {cart?.coupon && (
-                    <div className="flex justify-between items-center text-[#0d9488] dark:text-teal-400 bg-teal-50/50 dark:bg-teal-950/20 p-2 rounded-lg border border-dashed border-teal-200 dark:border-teal-900/50">
-                      <div className="flex items-center gap-1.5">
-                        <Tag className="w-3.5 h-3.5" />
-                        <div>
-                          <p className="font-bold text-[10px] uppercase">Coupon: {cart.coupon.code}</p>
-                          <p className="text-[9px] text-teal-600 dark:text-teal-500">Discount applied successfully</p>
-                        </div>
-                      </div>
-                      <button 
-                        onClick={handleRemoveCoupon}
-                        className="text-[10px] font-black text-red-500 hover:underline cursor-pointer border-none bg-transparent"
-                      >
-                        REMOVE
-                      </button>
-                    </div>
-                  )}
-
-                  {discount > 0 && (
-                    <div className="flex justify-between text-[#0d9488] dark:text-teal-400 font-bold">
-                      <span>Discount</span>
-                      <span>-₹{discount.toFixed(2)}</span>
-                    </div>
-                  )}
-
-                  <div className="flex justify-between">
-                    <span>Delivery Charges</span>
-                    <span>{shipping === 0 ? <span className="text-[#0d9488] dark:text-teal-400 font-bold">FREE</span> : `₹${shipping}`}</span>
-                  </div>
-
-                  {totalExclusiveTax > 0 ? (
-                    <div className="flex justify-between font-bold">
-                      <span>GST / Tax (Exclusive)</span>
-                      <span>+₹{totalExclusiveTax.toFixed(2)}</span>
-                    </div>
-                  ) : totalInclusiveTax > 0 ? (
-                    <div className="flex justify-between text-[11px] text-teal-600 dark:text-teal-400 font-medium">
-                      <span>Taxes</span>
-                      <span>Included in price (₹{totalInclusiveTax.toFixed(2)} GST)</span>
-                    </div>
-                  ) : taxAmount > 0 ? (
-                    <div className="flex justify-between">
-                      <span>Estimated Tax</span>
-                      <span>₹{taxAmount.toFixed(2)}</span>
-                    </div>
-                  ) : null}
-
+                <div className="bg-grape-50 dark:bg-grape-700/20 rounded-3xl p-4 sm:p-5">
+                  <label htmlFor="gift-wrap-check" className="flex items-start gap-3 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      id="gift-wrap-check"
+                      checked={giftWrap}
+                      onChange={(e) => setGiftWrap(e.target.checked)}
+                      className="h-5 w-5 mt-0.5 rounded-md accent-grape-600 cursor-pointer"
+                    />
+                    <span className="text-sm flex-1">
+                      <span className="font-extrabold text-gray-900 dark:text-white flex items-center gap-1.5">
+                        <Gift className="w-4 h-4 text-grape-600" />
+                        Add gift wrap (+₹{giftWrapCharge})
+                      </span>
+                      <span className="block text-gray-600 dark:text-gray-300 mt-0.5">We&apos;ll pack it in a gift box with your personal message.</span>
+                    </span>
+                  </label>
                   {giftWrap && (
-                    <div className="flex justify-between text-amber-800 dark:text-amber-400 font-bold">
-                      <span>Gift Wrapping</span>
-                      <span>₹{giftWrapCharge.toFixed(2)}</span>
-                    </div>
+                    <Input
+                      placeholder="Your gift message (optional)"
+                      aria-label="Gift message"
+                      value={giftMessage}
+                      onChange={(e) => setGiftMessage(e.target.value)}
+                      className="mt-3"
+                    />
                   )}
-
-                  <div className="border-t border-neutral-100 dark:border-neutral-800 pt-3 mt-3">
-                    <div className="flex justify-between text-sm font-black text-neutral-800 dark:text-neutral-100">
-                      <span>Total Amount</span>
-                      <span className="text-[#0d9488] dark:text-teal-400 text-base">₹{total.toFixed(2)}</span>
-                    </div>
-                  </div>
-
                 </div>
-
-                <div className="mt-5 space-y-2">
-                  <Button 
-                    onClick={() => {
-                      // Persist gift-wrap selection so checkout can include it in order payload
-                      sessionStorage.setItem('cart_gift_wrap', JSON.stringify({ giftWrap, giftMessage }));
-                      router.push('/checkout');
-                    }}
-                    className="w-full bg-[#0d9488] hover:bg-[#0d9488]/95 text-white font-bold h-11 text-xs tracking-wider uppercase rounded-lg border-none shadow-sm cursor-pointer flex items-center justify-center gap-1.5"
-                  >
-                    <span>Proceed to Checkout</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Button>
-                  <Link href="/products" className="block text-center mt-2.5 text-xs text-[#0d9488] hover:underline font-bold">
-                    Continue Shopping
-                  </Link>
-                </div>
-              </Card>
-
+              )}
             </div>
 
+            {/* Summary */}
+            <aside className="lg:sticky lg:top-[120px] bg-white dark:bg-gray-800 border-2 border-gray-100 dark:border-gray-700 rounded-[2rem] p-5 sm:p-6">
+              <h2 className="font-heading text-2xl font-semibold text-gray-900 dark:text-white mb-4">Order summary</h2>
+              <dl className="space-y-3 text-sm text-gray-600 dark:text-gray-300 font-semibold">
+                <div className="flex justify-between">
+                  <dt>Items ({cartItems.length})</dt>
+                  <dd className="text-gray-900 dark:text-white font-extrabold">₹{subtotal.toFixed(2)}</dd>
+                </div>
+
+                {cart?.coupon && (
+                  <div className="flex justify-between items-center gap-2 bg-mint-50 dark:bg-mint-700/20 p-3 rounded-2xl border-2 border-dashed border-mint-300 dark:border-mint-700">
+                    <dt className="flex items-center gap-2 text-mint-700 dark:text-mint-300">
+                      <Tag className="w-4 h-4" />
+                      <span>
+                        <span className="block font-extrabold uppercase text-xs">{cart.coupon.code}</span>
+                        <span className="block text-xs">Coupon applied</span>
+                      </span>
+                    </dt>
+                    <dd>
+                      <button type="button" onClick={handleRemoveCoupon} className="text-xs font-extrabold text-brand-700 hover:underline cursor-pointer">
+                        Remove
+                      </button>
+                    </dd>
+                  </div>
+                )}
+
+                {discount > 0 && (
+                  <div className="flex justify-between text-mint-700 dark:text-mint-300 font-extrabold">
+                    <dt>Discount</dt>
+                    <dd>−₹{discount.toFixed(2)}</dd>
+                  </div>
+                )}
+
+                <div className="flex justify-between">
+                  <dt>Delivery</dt>
+                  <dd>{shipping === 0 ? <span className="text-mint-700 dark:text-mint-300 font-extrabold">Free</span> : `₹${shipping}`}</dd>
+                </div>
+
+                {totalExclusiveTax > 0 ? (
+                  <div className="flex justify-between">
+                    <dt>GST</dt>
+                    <dd>+₹{totalExclusiveTax.toFixed(2)}</dd>
+                  </div>
+                ) : totalInclusiveTax > 0 ? (
+                  <div className="flex justify-between text-xs">
+                    <dt>Taxes</dt>
+                    <dd>Included (₹{totalInclusiveTax.toFixed(2)} GST)</dd>
+                  </div>
+                ) : taxAmount > 0 ? (
+                  <div className="flex justify-between">
+                    <dt>Estimated tax</dt>
+                    <dd>₹{taxAmount.toFixed(2)}</dd>
+                  </div>
+                ) : null}
+
+                {giftWrap && (
+                  <div className="flex justify-between text-grape-600 dark:text-grape-300">
+                    <dt>Gift wrap</dt>
+                    <dd>₹{giftWrapCharge.toFixed(2)}</dd>
+                  </div>
+                )}
+
+                <div className="border-t-2 border-dashed border-gray-100 dark:border-gray-700 pt-4 mt-2 flex justify-between items-baseline">
+                  <dt className="text-base font-extrabold text-gray-900 dark:text-white">Total</dt>
+                  <dd className="font-heading text-3xl font-semibold text-gray-900 dark:text-white">₹{total.toFixed(2)}</dd>
+                </div>
+              </dl>
+
+              <Button
+                size="lg"
+                onClick={() => {
+                  // Persist gift-wrap selection so checkout can include it in order payload
+                  sessionStorage.setItem('cart_gift_wrap', JSON.stringify({ giftWrap, giftMessage }));
+                  router.push('/checkout');
+                }}
+                className="w-full mt-6"
+              >
+                Checkout <ArrowRight className="w-4 h-4" />
+              </Button>
+              <Link href="/products" className="block text-center mt-4 text-sm text-brand-700 dark:text-brand-300 hover:underline font-extrabold sm:hidden">
+                Keep shopping
+              </Link>
+            </aside>
           </div>
         )}
       </div>

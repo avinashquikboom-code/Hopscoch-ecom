@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { CONTACT_INFO } from '@/constants';
+import { PageHero } from '@/components/common/PageHero';
 import { Mail, Phone, MapPin } from 'lucide-react';
 
 const contactSchema = z.object({
@@ -35,10 +36,10 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="container mx-auto px-4 py-16">
-      <h1 className="text-4xl font-bold mb-8 text-gray-900 dark:text-white">Contact Us</h1>
+    <div className="min-h-screen pb-10 font-sans">
+      <PageHero kicker="Contact" title="Say hello!" blurb="Questions about an order, sizes or anything else? Drop us a message." emoji="💬" swatch="mint" />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div className="container mx-auto px-4 sm:px-6 md:px-12 mt-8 grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-6">
         {/* Contact Form */}
         <Card>
           <CardHeader>
@@ -96,8 +97,8 @@ export default function ContactPage() {
                 )}
               </div>
 
-              <Button type="submit" className="w-full">
-                Send Message
+              <Button type="submit" size="lg" className="w-full">
+                Send message
               </Button>
             </form>
           </CardContent>
@@ -107,29 +108,29 @@ export default function ContactPage() {
         <div className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>Contact Information</CardTitle>
+              <CardTitle>Reach us directly</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="flex items-start gap-3">
-                <Mail className="w-5 h-5 mt-1 text-blue-600" />
+              <div className="flex items-center gap-3">
+                <span className="w-11 h-11 shrink-0 rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center"><Mail className="w-5 h-5" /></span>
                 <div>
-                  <p className="font-medium text-gray-900 dark:text-white">Email</p>
-                  <a href={`mailto:${CONTACT_INFO.EMAIL}`} className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">{CONTACT_INFO.EMAIL}</a>
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-gray-500">Email</p>
+                  <a href={`mailto:${CONTACT_INFO.EMAIL}`} className="font-bold text-gray-900 dark:text-white hover:text-brand-700 dark:hover:text-brand-300 transition-colors">{CONTACT_INFO.EMAIL}</a>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3">
-                <Phone className="w-5 h-5 mt-1 text-blue-600" />
+              <div className="flex items-center gap-3">
+                <span className="w-11 h-11 shrink-0 rounded-2xl bg-mint-100 text-mint-700 flex items-center justify-center"><Phone className="w-5 h-5" /></span>
                 <div>
-                  <p className="font-medium text-gray-900 dark:text-white">Phone</p>
-                  <a href={`tel:${CONTACT_INFO.PHONE.replace(/\s+/g, '')}`} className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors font-semibold">{CONTACT_INFO.PHONE}</a>
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-gray-500">Phone</p>
+                  <a href={`tel:${CONTACT_INFO.PHONE.replace(/\s+/g, '')}`} className="font-bold text-gray-900 dark:text-white hover:text-brand-700 dark:hover:text-brand-300 transition-colors font-semibold">{CONTACT_INFO.PHONE}</a>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 mt-1 text-blue-600" />
+              <div className="flex items-center gap-3">
+                <span className="w-11 h-11 shrink-0 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center"><MapPin className="w-5 h-5" /></span>
                 <div>
-                  <p className="font-medium text-gray-900 dark:text-white">Address</p>
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-gray-500">Address</p>
                   <p className="text-gray-600 dark:text-gray-400">{CONTACT_INFO.ADDRESS}</p>
                 </div>
               </div>
@@ -138,10 +139,10 @@ export default function ContactPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Business Hours</CardTitle>
+              <CardTitle>Business hours</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="space-y-2 text-gray-600 dark:text-gray-400">
+              <div className="space-y-2.5 text-sm font-semibold text-gray-700 dark:text-gray-200">
                 <div className="flex justify-between">
                   <span>Monday - Friday</span>
                   <span>9:00 AM - 6:00 PM</span>

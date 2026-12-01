@@ -3,106 +3,9 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { 
-  Mail, 
-  Phone, 
-  MapPin, 
-  ChevronDown, 
-  ChevronUp, 
-  ShieldCheck, 
-  Truck, 
-  RotateCcw,
-  Award
-} from 'lucide-react';
+import { Mail, Phone, MapPin, ChevronDown, ShieldCheck, Truck, RotateCcw, Award } from 'lucide-react';
 
-export function Footer() {
-  const pathname = usePathname();
-
-  // Mobile Accordion Open States (default open on desktop via CSS, state controlled on mobile)
-  const [openSections, setOpenSections] = useState<Record<string, boolean>>({
-    shop: false,
-    customerCare: false,
-    company: false,
-    contactInfo: false,
-  });
-
-  if (pathname === '/checkout') return null;
-
-  const toggleSection = (section: string) => {
-    setOpenSections(prev => ({ ...prev, [section]: !prev[section] }));
-  };
-
-  return (
-    <footer className="w-full bg-[#FAFAFA] dark:bg-[#080d1a] text-gray-600 dark:text-gray-300 border-t border-gray-200 dark:border-gray-800/80 font-sans relative z-10 transition-colors">
-      
-      {/* 1. VALUE PROPOSITION & TRUST PILLARS BAR */}
-      <div className="bg-white dark:bg-gray-950 border-b border-gray-200 dark:border-gray-800/80 py-8 px-4 sm:px-6 md:px-12">
-        <div className="container mx-auto max-w-7xl grid grid-cols-2 md:grid-cols-4 gap-6">
-          
-          <div className="flex items-center gap-3.5 group bg-[#FAFAFA] dark:bg-slate-900/80 p-3.5 rounded-2xl border border-gray-200/80 dark:border-gray-800 shadow-xs hover:shadow-md transition-all">
-            <div className="w-11 h-11 rounded-xl bg-[#0d9488]/10 dark:bg-teal-500/10 border border-[#0d9488]/20 dark:border-teal-500/20 flex items-center justify-center text-[#0d9488] dark:text-teal-400 shrink-0 group-hover:scale-110 transition-transform">
-              <Truck className="w-5 h-5" />
-            </div>
-            <div>
-              <h4 className="text-xs font-black text-gray-900 dark:text-white uppercase tracking-wider">Express Shipping</h4>
-              <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">Fast delivery &amp; real-time tracking</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3.5 group bg-[#FAFAFA] dark:bg-slate-900/80 p-3.5 rounded-2xl border border-gray-200/80 dark:border-gray-800 shadow-xs hover:shadow-md transition-all">
-            <div className="w-11 h-11 rounded-xl bg-[#0d9488]/10 dark:bg-teal-500/10 border border-[#0d9488]/20 dark:border-teal-500/20 flex items-center justify-center text-[#0d9488] dark:text-teal-400 shrink-0 group-hover:scale-110 transition-transform">
-              <RotateCcw className="w-5 h-5" />
-            </div>
-            <div>
-              <h4 className="text-xs font-black text-gray-900 dark:text-white uppercase tracking-wider">Easy 7-Day Returns</h4>
-              <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">Hassle-free instant exchanges</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3.5 group bg-[#FAFAFA] dark:bg-slate-900/80 p-3.5 rounded-2xl border border-gray-200/80 dark:border-gray-800 shadow-xs hover:shadow-md transition-all">
-            <div className="w-11 h-11 rounded-xl bg-[#0d9488]/10 dark:bg-teal-500/10 border border-[#0d9488]/20 dark:border-teal-500/20 flex items-center justify-center text-[#0d9488] dark:text-teal-400 shrink-0 group-hover:scale-110 transition-transform">
-              <ShieldCheck className="w-5 h-5" />
-            </div>
-            <div>
-              <h4 className="text-xs font-black text-gray-900 dark:text-white uppercase tracking-wider">100% Secure Checkout</h4>
-              <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">256-Bit SSL encrypted payments</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3.5 group bg-[#FAFAFA] dark:bg-slate-900/80 p-3.5 rounded-2xl border border-gray-200/80 dark:border-gray-800 shadow-xs hover:shadow-md transition-all">
-            <div className="w-11 h-11 rounded-xl bg-[#0d9488]/10 dark:bg-teal-500/10 border border-[#0d9488]/20 dark:border-teal-500/20 flex items-center justify-center text-[#0d9488] dark:text-teal-400 shrink-0 group-hover:scale-110 transition-transform">
-              <Award className="w-5 h-5" />
-            </div>
-            <div>
-              <h4 className="text-xs font-black text-gray-900 dark:text-white uppercase tracking-wider">Authentic Guarantee</h4>
-              <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5">100% genuine luxury products</p>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      {/* 2. MAIN FOOTER CONTENT GRID */}
-      <div className="container mx-auto max-w-7xl px-4 sm:px-6 md:px-12 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10">
-          
-          {/* BRAND COLUMN */}
-          <div className="lg:col-span-2 space-y-4 pr-0 md:pr-6">
-            <Link href="/" className="flex items-center gap-2.5 select-none w-max">
-              <img src="/logo.png" alt="FCI Seller Logo" className="h-8 max-h-[34px] w-auto object-contain" />
-              <span className="font-black text-base tracking-wider text-gray-900 dark:text-white uppercase leading-none">FCI SELLER</span>
-            </Link>
-            <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed max-w-md">
-              India's premier luxury fashion destination bringing curated designer apparel, footwear, and high-fashion lifestyle accessories straight to your doorstep with guaranteed authenticity.
-            </p>
-
-            {/* Social Media Icons */}
-            <div className="pt-2">
-              <span className="text-[10px] font-black uppercase tracking-widest text-[#0d9488] dark:text-teal-400 block mb-2.5">
-                Follow FCI SELLER
-              </span>
-              <div className="flex items-center gap-2.5">
-                {[
+const SOCIALS = [
                   { 
                     name: 'Instagram', 
                     href: 'https://instagram.com', 
@@ -147,165 +50,179 @@ export function Footer() {
                         <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
                       </svg>
                     ) 
-                  },
-                ].map((social) => (
-                  <Link
+                  },];
+
+const PILLARS = [
+  { icon: Truck, title: 'Speedy delivery', text: 'Real-time tracking on every order', tint: 'bg-sky-100 text-sky-600' },
+  { icon: RotateCcw, title: 'Easy 7-day returns', text: 'Hassle-free exchanges', tint: 'bg-mint-100 text-mint-700' },
+  { icon: ShieldCheck, title: 'Secure checkout', text: 'Encrypted payments', tint: 'bg-grape-100 text-grape-600' },
+  { icon: Award, title: '100% genuine', text: 'Authentic products, always', tint: 'bg-sunshine-100 text-sunshine-600' },
+];
+
+const COLUMNS = [
+  {
+    key: 'shop',
+    title: 'Shop',
+    links: [
+      { label: "Women's fashion", href: '/products?category=Women' },
+      { label: "Men's apparel", href: '/products?category=Men' },
+      { label: 'Kids wear', href: '/products?category=Kids' },
+      { label: 'Accessories', href: '/accessories' },
+      { label: 'Footwear', href: '/footwear' },
+      { label: 'Watches', href: '/watches' },
+      { label: 'Sale', href: '/sale' },
+    ],
+  },
+  {
+    key: 'help',
+    title: 'Help',
+    links: [
+      { label: 'My orders', href: '/orders' },
+      { label: 'Track an order', href: '/orders' },
+      { label: 'Returns & exchanges', href: '/orders' },
+      { label: 'Refund policy', href: '/return-policy' },
+      { label: 'Help centre', href: '/help' },
+      { label: 'FAQs', href: '/faq' },
+      { label: 'Contact us', href: '/contact' },
+    ],
+  },
+  {
+    key: 'company',
+    title: 'Company',
+    links: [
+      { label: 'About us', href: '/about' },
+      { label: 'Policies', href: '/policies' },
+      { label: 'Privacy policy', href: '/privacy' },
+      { label: 'Terms of service', href: '/terms' },
+    ],
+  },
+];
+
+export function Footer() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState<Record<string, boolean>>({});
+
+  if (pathname === '/checkout') return null;
+
+  return (
+    <footer className="w-full font-sans relative z-10 mt-16">
+      {/* Trust pillars */}
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6 md:px-12 relative z-10 -mb-12">
+        <ul className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          {PILLARS.map(({ icon: Icon, title, text, tint }) => (
+            <li
+              key={title}
+              className="flex items-center gap-3 bg-white dark:bg-gray-800 p-4 rounded-3xl border-2 border-gray-100 dark:border-gray-700 shadow-[var(--shadow-card)]"
+            >
+              <span className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${tint}`}>
+                <Icon className="w-5 h-5" />
+              </span>
+              <span className="min-w-0">
+                <span className="block font-heading text-[15px] font-semibold text-gray-900 dark:text-white leading-tight">{title}</span>
+                <span className="block text-xs text-gray-500 dark:text-gray-400 mt-0.5">{text}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="text-gray-900 dark:text-gray-950"><div className="hs-wave" /></div>
+      <div className="bg-gray-900 dark:bg-gray-950 text-white/75 pt-20">
+        <div className="container mx-auto max-w-7xl px-4 sm:px-6 md:px-12 pb-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] gap-8 lg:gap-12">
+            {/* Brand */}
+            <div className="space-y-5">
+              <Link href="/" className="flex items-center gap-2.5 w-max">
+                <span className="w-11 h-11 rounded-2xl bg-sunshine-100 ring-2 ring-sunshine-300 flex items-center justify-center -rotate-6">
+                  <img src="/logo.png" alt="FCI Seller" className="w-7 h-7 object-contain" />
+                </span>
+                <span className="font-heading text-2xl font-semibold text-white">
+                  FCI <span className="text-brand-400">Seller</span>
+                </span>
+              </Link>
+              <p className="text-sm leading-relaxed max-w-sm">
+                India's fashion destination for curated apparel, footwear and lifestyle accessories, delivered to your doorstep.
+              </p>
+              <div className="flex items-center gap-2">
+                {SOCIALS.map((social) => (
+                  <a
                     key={social.name}
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.name}
-                    className="w-9 h-9 rounded-xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-gray-800 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-white hover:bg-[#0d9488] dark:hover:bg-[#0d9488] hover:border-[#0d9488] transition-all cursor-pointer shadow-xs active:scale-95"
+                    className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-brand-500 hover:-translate-y-0.5 transition-all"
                   >
                     {social.icon}
-                  </Link>
+                  </a>
                 ))}
               </div>
             </div>
-          </div>
 
-          {/* SHOP COLUMN */}
-          <div className="border-b border-gray-200 dark:border-gray-800 md:border-none pb-4 md:pb-0">
-            <button
-              onClick={() => toggleSection('shop')}
-              className="w-full flex items-center justify-between text-xs font-black uppercase tracking-widest text-gray-900 dark:text-white py-2 md:py-0 md:mb-4 cursor-pointer md:cursor-default"
-            >
-              <span>Shop &amp; Explore</span>
-              <span className="md:hidden text-[#0d9488] dark:text-teal-400">
-                {openSections.shop ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-              </span>
-            </button>
-            <ul className={`space-y-2.5 text-xs text-gray-600 dark:text-gray-400 font-medium transition-all ${
-              openSections.shop ? 'block pt-2' : 'hidden md:block'
-            }`}>
-              <li><Link href="/products?category=Women" className="hover:text-[#0d9488] dark:hover:text-teal-400 transition-colors">Women's Fashion</Link></li>
-              <li><Link href="/products?category=Men" className="hover:text-[#0d9488] dark:hover:text-teal-400 transition-colors">Men's Apparel</Link></li>
-              <li><Link href="/products?category=Kids" className="hover:text-[#0d9488] dark:hover:text-teal-400 transition-colors">Kids Wear</Link></li>
-              <li><Link href="/accessories" className="hover:text-[#0d9488] dark:hover:text-teal-400 transition-colors">Luxury Accessories</Link></li>
-              <li><Link href="/products?category=Footwear" className="hover:text-[#0d9488] dark:hover:text-teal-400 transition-colors">Footwear Collection</Link></li>
-              <li><Link href="/watches" className="hover:text-[#0d9488] dark:hover:text-teal-400 transition-colors">Watches Collection</Link></li>
-              <li><Link href="/studio" className="hover:text-[#0d9488] dark:hover:text-teal-400 transition-colors">Runway Studio Drops</Link></li>
-            </ul>
-          </div>
-
-          {/* CUSTOMER CARE COLUMN */}
-          <div className="border-b border-gray-200 dark:border-gray-800 md:border-none pb-4 md:pb-0">
-            <button
-              onClick={() => toggleSection('customerCare')}
-              className="w-full flex items-center justify-between text-xs font-black uppercase tracking-widest text-gray-900 dark:text-white py-2 md:py-0 md:mb-4 cursor-pointer md:cursor-default"
-            >
-              <span>Customer Support</span>
-              <span className="md:hidden text-[#0d9488] dark:text-teal-400">
-                {openSections.customerCare ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-              </span>
-            </button>
-            <ul className={`space-y-2.5 text-xs text-gray-600 dark:text-gray-400 font-medium transition-all ${
-              openSections.customerCare ? 'block pt-2' : 'hidden md:block'
-            }`}>
-              <li><Link href="/orders" className="hover:text-[#0d9488] dark:hover:text-teal-400 transition-colors">My Orders</Link></li>
-              <li><Link href="/wishlist" className="hover:text-[#0d9488] dark:hover:text-teal-400 transition-colors">My Wishlist</Link></li>
-              <li><Link href="/orders" className="hover:text-[#0d9488] dark:hover:text-teal-400 transition-colors">Track Order Package</Link></li>
-              <li><Link href="/orders" className="hover:text-[#0d9488] dark:hover:text-teal-400 transition-colors">Returns &amp; Exchange</Link></li>
-              <li><Link href="/return-policy" className="hover:text-[#0d9488] dark:hover:text-teal-400 transition-colors">Refund Policy</Link></li>
-              <li><Link href="/help" className="hover:text-[#0d9488] dark:hover:text-teal-400 transition-colors">Help Center</Link></li>
-              <li><Link href="/faq" className="hover:text-[#0d9488] dark:hover:text-teal-400 transition-colors">Help &amp; FAQs</Link></li>
-            </ul>
-          </div>
-
-          {/* COMPANY & CONTACT COLUMN */}
-          <div className="border-b border-gray-200 dark:border-gray-800 md:border-none pb-4 md:pb-0">
-            <button
-              onClick={() => toggleSection('company')}
-              className="w-full flex items-center justify-between text-xs font-black uppercase tracking-widest text-gray-900 dark:text-white py-2 md:py-0 md:mb-4 cursor-pointer md:cursor-default"
-            >
-              <span>Company &amp; Contact</span>
-              <span className="md:hidden text-[#0d9488] dark:text-teal-400">
-                {openSections.company ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-              </span>
-            </button>
-            <div className={`space-y-3 text-xs text-gray-600 dark:text-gray-400 transition-all ${
-              openSections.company ? 'block pt-2' : 'hidden md:block'
-            }`}>
-              <div className="space-y-2">
-                <p><Link href="/about" className="hover:text-[#0d9488] dark:hover:text-teal-400 transition-colors">About FCI SELLER</Link></p>
-                <p><Link href="/privacy" className="hover:text-[#0d9488] dark:hover:text-teal-400 transition-colors">Privacy Policy</Link></p>
-                <p><Link href="/terms" className="hover:text-[#0d9488] dark:hover:text-teal-400 transition-colors">Terms of Service</Link></p>
+            {/* Link columns (accordion on mobile) */}
+            {COLUMNS.map((col) => (
+              <div key={col.key} className="border-b border-white/10 md:border-none pb-3 md:pb-0">
+                <button
+                  type="button"
+                  onClick={() => setOpen((o) => ({ ...o, [col.key]: !o[col.key] }))}
+                  aria-expanded={!!open[col.key]}
+                  className="w-full flex items-center justify-between py-2 md:py-0 md:mb-4 md:pointer-events-none bg-transparent border-none text-left cursor-pointer"
+                >
+                  <span className="font-heading text-lg font-semibold text-white">{col.title}</span>
+                  <ChevronDown className={`w-5 h-5 text-sunshine-300 md:hidden transition-transform ${open[col.key] ? 'rotate-180' : ''}`} />
+                </button>
+                <ul className={`space-y-2.5 text-sm ${open[col.key] ? 'block pt-2' : 'hidden md:block'}`}>
+                  {col.links.map((l) => (
+                    <li key={l.label}>
+                      <Link href={l.href} className="hover:text-sunshine-300 transition-colors">{l.label}</Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
+            ))}
+          </div>
 
-              <div className="pt-2 border-t border-gray-200 dark:border-gray-800/80 space-y-2 text-[11px]">
-                <div className="flex items-center gap-2 text-gray-800 dark:text-gray-300 font-semibold">
-                  <Phone className="w-3.5 h-3.5 text-[#0d9488] dark:text-teal-400 shrink-0" />
-                  <a href="tel:+919601511596" className="hover:text-[#0d9488] dark:hover:text-teal-400 transition-colors">+91 96015 11596</a>
-                </div>
-                <div className="flex items-center gap-2 text-gray-800 dark:text-gray-300 font-semibold">
-                  <Mail className="w-3.5 h-3.5 text-[#0d9488] dark:text-teal-400 shrink-0" />
-                  <a href="mailto:fashioncityinidia18@gmail.com" className="hover:text-[#0d9488] dark:hover:text-teal-400 transition-colors">fashioncityinidia18@gmail.com</a>
-                </div>
-                <div className="flex items-start gap-2 text-gray-500 dark:text-gray-400">
-                  <MapPin className="w-3.5 h-3.5 text-[#0d9488] dark:text-teal-400 shrink-0 mt-0.5" />
-                  <span>F/7 Jethabhai Park, Narayan Nagar Road, Paldi, Ahmedabad, Gujarat - 380007, India</span>
-                </div>
-              </div>
+          {/* Contact */}
+          <div className="mt-10 grid sm:grid-cols-3 gap-3 text-sm">
+            <a href="tel:+919601511596" className="flex items-center gap-3 bg-white/5 hover:bg-white/10 rounded-2xl p-4 transition-colors">
+              <Phone className="w-4 h-4 text-brand-400 shrink-0" />
+              <span className="font-bold text-white">+91 96015 11596</span>
+            </a>
+            <a href="mailto:fashioncityinidia18@gmail.com" className="flex items-center gap-3 bg-white/5 hover:bg-white/10 rounded-2xl p-4 transition-colors min-w-0">
+              <Mail className="w-4 h-4 text-mint-400 shrink-0" />
+              <span className="font-bold text-white truncate">fashioncityinidia18@gmail.com</span>
+            </a>
+            <div className="flex items-start gap-3 bg-white/5 rounded-2xl p-4">
+              <MapPin className="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+              <span className="text-xs leading-relaxed">F/7 Jethabhai Park, Narayan Nagar Road, Paldi, Ahmedabad, Gujarat 380007</span>
             </div>
           </div>
 
-        </div>
-
-        {/* ECOSYSTEM BADGES */}
-        <div className="border-t border-gray-200 dark:border-gray-800/80 mt-10 pt-8 flex flex-col md:flex-row items-center justify-between gap-6">
-          
-          {/* Payment Badges */}
-          <div>
-            <span className="text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-400 block mb-2.5 text-center md:text-left">
-              100% Secure Payment Gateways
-            </span>
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
+          {/* Payments & partners */}
+          <div className="mt-10 pt-8 border-t border-white/10 flex flex-col lg:flex-row items-center justify-between gap-6">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+              <span className="text-xs font-bold text-white/50 mr-1">We accept</span>
               {['Visa', 'Mastercard', 'RuPay', 'UPI', 'Razorpay', 'Google Pay', 'PhonePe', 'Paytm'].map((pay) => (
-                <span 
-                  key={pay}
-                  className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-gray-800 text-[11px] font-bold text-gray-700 dark:text-gray-300 shadow-xs hover:border-[#0d9488] dark:hover:border-teal-500/40 hover:text-[#0d9488] dark:hover:text-teal-400 transition-all select-none"
-                >
-                  {pay}
-                </span>
+                <span key={pay} className="px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-white/85">{pay}</span>
+              ))}
+            </div>
+            <div className="flex flex-wrap items-center justify-center lg:justify-end gap-2">
+              <span className="text-xs font-bold text-white/50 mr-1">Shipped by</span>
+              {['Shiprocket', 'Blue Dart', 'Delhivery', 'DTDC', 'Ekart'].map((p) => (
+                <span key={p} className="px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-white/85">{p}</span>
               ))}
             </div>
           </div>
 
-          {/* Shipping Partners */}
-          <div>
-            <span className="text-[10px] font-black uppercase tracking-widest text-gray-500 dark:text-gray-400 block mb-2.5 text-center md:text-right">
-              Express Delivery Partners
-            </span>
-            <div className="flex flex-wrap items-center justify-center md:justify-end gap-2">
-              {['Shiprocket', 'Blue Dart', 'Delhivery', 'DTDC', 'Ekart'].map((partner) => (
-                <span 
-                  key={partner}
-                  className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-gray-200 dark:border-gray-800 text-[11px] font-bold text-gray-700 dark:text-gray-300 shadow-xs hover:border-[#0d9488] dark:hover:border-teal-500/40 hover:text-[#0d9488] dark:hover:text-teal-400 transition-all select-none"
-                >
-                  {partner}
-                </span>
-              ))}
+          <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/50">
+            <p>© {new Date().getFullYear()} FCI Seller. Made with ❤️ in India.</p>
+            <div className="flex items-center gap-4 font-semibold">
+              <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
+              <Link href="/terms" className="hover:text-white transition-colors">Terms</Link>
             </div>
           </div>
-
         </div>
-
-        {/* BOTTOM BAR */}
-        <div className="border-t border-gray-200 dark:border-gray-800/80 mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 dark:text-gray-400">
-          <p className="text-center sm:text-left">
-            &copy; 2026 <span className="font-bold text-gray-900 dark:text-white uppercase">FCISELLER</span>. All Rights Reserved. Made with ❤️ in India.
-          </p>
-          <div className="flex items-center gap-4 text-[11px] font-semibold">
-            <Link href="/privacy" className="hover:text-[#0d9488] dark:hover:text-teal-400 transition-colors">Privacy Policy</Link>
-            <span className="text-gray-300 dark:text-gray-700">•</span>
-            <Link href="/terms" className="hover:text-[#0d9488] dark:hover:text-teal-400 transition-colors">Terms &amp; Conditions</Link>
-            <span className="text-gray-300 dark:text-gray-700">•</span>
-            <span className="text-[#0d9488] dark:text-teal-400 font-mono">v1.0.0</span>
-          </div>
-        </div>
-
       </div>
-
     </footer>
   );
 }

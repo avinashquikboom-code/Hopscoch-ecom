@@ -1,4 +1,6 @@
-import { Card, CardContent } from '@/components/ui/card';
+import Link from 'next/link';
+import { ChevronDown } from 'lucide-react';
+import { PageHero } from '@/components/common/PageHero';
 
 const faqs = [
   {
@@ -45,26 +47,36 @@ const faqs = [
 
 export default function FAQPage() {
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8 px-4">
-      <div className="container mx-auto max-w-4xl">
-        <h1 className="text-4xl font-bold mb-8 text-gray-900 dark:text-white">Frequently Asked Questions</h1>
-        
-        <Card>
-          <CardContent className="pt-6">
-            <div className="space-y-4">
-              {faqs.map((faq, index) => (
-                <div key={index} className="border-b last:border-0 pb-4 last:pb-0">
-                  <h3 className="font-semibold text-lg text-gray-900 dark:text-white mb-2">
-                    {faq.question}
-                  </h3>
-                  <p className="text-gray-700 dark:text-gray-300">
-                    {faq.answer}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
+    <div className="min-h-screen pb-10 font-sans">
+      <PageHero kicker="Help" title="Questions? We've got answers" blurb="Everything you need to know about orders, sizes, delivery and returns." emoji="🙋" swatch="grape" />
+
+      <div className="container mx-auto px-4 sm:px-6 md:px-12 mt-8 max-w-3xl">
+        <div className="space-y-3">
+          {faqs.map((faq, index) => (
+            <details
+              key={index}
+              className="group bg-white dark:bg-gray-800 border-2 border-gray-100 dark:border-gray-700 rounded-3xl open:border-grape-200 dark:open:border-grape-700 transition-colors"
+            >
+              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none p-5 sm:p-6 [&::-webkit-details-marker]:hidden">
+                <span className="font-heading text-lg font-semibold text-gray-900 dark:text-white">{faq.question}</span>
+                <span className="w-9 h-9 shrink-0 rounded-full bg-grape-50 dark:bg-grape-700/30 text-grape-600 dark:text-grape-300 flex items-center justify-center group-open:rotate-180 transition-transform">
+                  <ChevronDown className="w-4 h-4" />
+                </span>
+              </summary>
+              <p className="px-5 sm:px-6 pb-6 -mt-1 text-gray-600 dark:text-gray-300 leading-relaxed">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+
+        <div className="mt-10 rounded-[2rem] bg-mint-100 dark:bg-mint-700/20 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p className="font-heading text-xl font-semibold text-gray-900 dark:text-white">Still need help?</p>
+            <p className="text-sm text-gray-600 dark:text-gray-300">Our team is happy to sort it out.</p>
+          </div>
+          <Link href="/contact" className="inline-flex items-center justify-center h-12 px-6 rounded-full bg-mint-600 hover:bg-mint-700 text-white font-extrabold text-sm transition-colors">
+            Contact us
+          </Link>
+        </div>
       </div>
     </div>
   );
