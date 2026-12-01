@@ -198,23 +198,7 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Payments & partners */}
-          <div className="mt-10 pt-8 border-t border-white/10 flex flex-col lg:flex-row items-center justify-between gap-6">
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
-              <span className="text-xs font-bold text-white/50 mr-1">We accept</span>
-              {['Visa', 'Mastercard', 'RuPay', 'UPI', 'Razorpay', 'Google Pay', 'PhonePe', 'Paytm'].map((pay) => (
-                <span key={pay} className="px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-white/85">{pay}</span>
-              ))}
-            </div>
-            <div className="flex flex-wrap items-center justify-center lg:justify-end gap-2">
-              <span className="text-xs font-bold text-white/50 mr-1">Shipped by</span>
-              {['Shiprocket', 'Blue Dart', 'Delhivery', 'DTDC', 'Ekart'].map((p) => (
-                <span key={p} className="px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-white/85">{p}</span>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/50">
+          <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/50">
             <p>© {new Date().getFullYear()} FCI Seller. Made with ❤️ in India.</p>
             <div className="flex items-center gap-4 font-semibold">
               <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
