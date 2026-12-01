@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Nunito, Fredoka } from "next/font/google";
+import localFont from "next/font/local";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import "@fortawesome/fontawesome-free/css/all.min.css";
@@ -12,16 +12,18 @@ import { Footer } from "@/components/layout/Footer";
 import { ToastProvider } from "@/components/ui/toast";
 import { LoginModal, ThemeProvider } from "@/components/common";
 
-const nunito = Nunito({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+// Fonts are self-hosted (src/app/fonts) so builds never depend on fetching
+// from Google Fonts at build time. Both files are latin variable fonts.
+const nunito = localFont({
+  src: "./fonts/nunito-latin.woff2",
+  weight: "200 1000",
   variable: "--font-sans",
   display: "swap",
 });
 
-const fredoka = Fredoka({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const fredoka = localFont({
+  src: "./fonts/fredoka-latin.woff2",
+  weight: "300 700",
   variable: "--font-heading",
   display: "swap",
 });
