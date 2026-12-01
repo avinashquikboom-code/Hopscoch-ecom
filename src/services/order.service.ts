@@ -24,11 +24,11 @@ function statusToColor(status: string): string {
   const map: Record<string, string> = {
     pending:           'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20',
     payment_pending:   'bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/20',
-    confirmed:         'bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/20',
+    confirmed:         'bg-brand-500/10 text-brand-600 dark:text-brand-400 border-brand-500/20',
     processing:        'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20',
     packed:            'bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/20',
-    shipped:           'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/20',
-    in_transit:        'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/20',
+    shipped:           'bg-brand-500/10 text-brand-600 dark:text-brand-400 border-brand-500/20',
+    in_transit:        'bg-brand-500/10 text-brand-600 dark:text-brand-400 border-brand-500/20',
     out_for_delivery:  'bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/20',
     delivered:         'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20',
     cancelled:         'bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20',
@@ -37,7 +37,7 @@ function statusToColor(status: string): string {
     refund_processing: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20',
     refund_completed:  'bg-green-500/10 text-green-600 dark:text-green-400 border-green-500/20',
   };
-  return map[(status || '').toLowerCase()] ?? 'bg-teal-500/10 text-teal-600 border-teal-500/20';
+  return map[(status || '').toLowerCase()] ?? 'bg-brand-500/10 text-brand-600 border-brand-500/20';
 }
 
 // ── Normalize raw backend order object to UI shape ─────────────────────────

@@ -334,7 +334,7 @@ export default function CheckoutPage() {
                 email: emailAddress,
                 contact: phone,
               },
-              theme: { color: '#0d9488' },
+              theme: { color: '#0F766E' },
             };
             const rzp = new (window as any).Razorpay(options);
             rzp.open();
@@ -360,46 +360,31 @@ export default function CheckoutPage() {
   };
 
   return (
-    <div className="min-h-screen bg-neutral-50/50 dark:bg-neutral-950/50 font-sans flex flex-col justify-between transition-colors duration-300">
+    <div className="min-h-screen font-sans flex flex-col justify-between">
       
       {/* SECURE HEADER */}
-      <header className="bg-white dark:bg-zinc-900 border-b border-neutral-100 dark:border-neutral-850 py-3 shadow-xs sticky top-0 z-50">
-        <div className="container mx-auto px-4 sm:px-6 md:px-12 flex justify-between items-center">
-          <div className="flex items-center gap-3">
-            <Link href="/" className="flex items-center gap-2 select-none shrink-0">
-              <svg className="w-9 h-7.5 shrink-0" viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="auraPrimarySecure" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#0d9488" />
-                    <stop offset="100%" stopColor="#14b8a6" />
-                  </linearGradient>
-                  <linearGradient id="auraSecondarySecure" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#0f766e" />
-                    <stop offset="100%" stopColor="#0d9488" />
-                  </linearGradient>
-                </defs>
-                <path d="M30 68 L50 20" stroke="url(#auraPrimarySecure)" strokeWidth="12" strokeLinecap="round" />
-                <path d="M50 20 L70 68" stroke="url(#auraPrimarySecure)" strokeWidth="12" strokeLinecap="round" />
-                <path d="M38 48 L62 48" stroke="url(#auraSecondarySecure)" strokeWidth="10" strokeLinecap="round" />
-              </svg>
-              <div className="flex flex-col justify-center leading-none">
-                <span className="font-black text-sm tracking-widest text-[#282c3f] uppercase">FCI</span>
-                <span className="text-[7px] font-bold tracking-[0.25em] text-gray-500 uppercase mt-0.5">SELLER</span>
-              </div>
-            </Link>
-            <span className="text-xs text-gray-400 font-bold uppercase tracking-wider hidden sm:inline">SECURE CHECKOUT</span>
-          </div>
-
-          <div className="flex items-center gap-2 text-xs font-bold text-gray-500">
-            <Lock className="w-4 h-4 text-[#0d9488]" />
-            <span>SSL Secured Checkout</span>
+      <header className="bg-white/90 dark:bg-gray-950/90 backdrop-blur-xl sticky top-0 z-50">
+        <div className="container mx-auto px-4 sm:px-6 md:px-12 h-16 sm:h-[72px] flex justify-between items-center">
+          <Link href="/" className="flex items-center gap-2 select-none shrink-0">
+            <span className="w-10 h-10 rounded-2xl bg-sunshine-100 ring-2 ring-sunshine-300 flex items-center justify-center -rotate-6">
+              <img src="/logo.png" alt="FCI Seller" className="w-7 h-7 object-contain" />
+            </span>
+            <span className="font-heading text-xl sm:text-2xl font-semibold text-gray-900 dark:text-white">
+              FCI <span className="text-brand-600 dark:text-brand-400">Seller</span>
+            </span>
+          </Link>
+          <div className="flex items-center gap-2 text-sm font-extrabold text-mint-700 dark:text-mint-300 bg-mint-50 dark:bg-mint-700/20 h-9 px-4 rounded-full">
+            <Lock className="w-4 h-4" />
+            <span className="hidden sm:inline">Secure checkout</span>
           </div>
         </div>
+        <div className="h-1.5 w-full bg-[linear-gradient(90deg,var(--color-brand-400)_0_20%,var(--color-sunshine-400)_20%_40%,var(--color-mint-400)_40%_60%,var(--color-sky-400)_60%_80%,var(--color-grape-400)_80%_100%)]" aria-hidden="true" />
       </header>
 
       {/* CORE BODY CONTENT */}
-      <main className="flex-1 py-10 px-4 sm:px-6 md:px-12">
-        <div className="container mx-auto max-w-5xl">
+      <main className="flex-1 py-8 sm:py-10 px-4 sm:px-6 md:px-12">
+        <h1 className="sr-only">Checkout</h1>
+        <div className="container mx-auto max-w-6xl">
           
           <div className="grid lg:grid-cols-12 gap-6 items-start">
             
@@ -407,41 +392,54 @@ export default function CheckoutPage() {
             <div className="lg:col-span-7 space-y-4">
               
               {/* STEP TIMELINE */}
-              <div className="bg-white border border-gray-250/60 rounded-sm p-4 flex items-center justify-between shadow-xs">
-                <div className="flex items-center gap-4 text-xs font-black">
-                  <div className="flex items-center gap-1.5">
-                    <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] text-white ${
-                      checkoutStep === 'shipping' ? 'bg-[#0d9488]' : 'bg-gray-300'
-                    }`}>1</span>
-                    <span className={checkoutStep === 'shipping' ? 'text-gray-800' : 'text-gray-400'}>SHIPPING</span>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-gray-300" />
-                  <div className="flex items-center gap-1.5">
-                    <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] text-white ${
-                      checkoutStep === 'payment' ? 'bg-[#0d9488]' : 'bg-gray-300'
-                    }`}>2</span>
-                    <span className={checkoutStep === 'payment' ? 'text-gray-800' : 'text-gray-400'}>PAYMENT</span>
-                  </div>
-                </div>
+              <div className="flex items-center justify-between gap-3">
+                <ol className="flex items-center gap-2 sm:gap-3">
+                  {([
+                    ['shipping', '1', 'Delivery'],
+                    ['payment', '2', 'Payment'],
+                  ] as const).map(([key, num, label], idx) => {
+                    const active = checkoutStep === key;
+                    const done = key === 'shipping' && checkoutStep === 'payment';
+                    return (
+                      <li key={key} className="flex items-center gap-2 sm:gap-3">
+                        {idx > 0 && <span className="w-6 sm:w-10 h-1 rounded-full bg-gray-200 dark:bg-gray-700" aria-hidden="true" />}
+                        <span
+                          aria-current={active ? 'step' : undefined}
+                          className={`flex items-center gap-2 h-10 pl-1.5 pr-4 rounded-full text-sm font-extrabold ${
+                            active ? 'bg-brand-600 text-white' : done ? 'bg-mint-100 text-mint-700 dark:bg-mint-700/20 dark:text-mint-300' : 'bg-gray-100 dark:bg-gray-800 text-gray-500'
+                          }`}
+                        >
+                          <span className={`w-7 h-7 rounded-full flex items-center justify-center text-xs ${active ? 'bg-white/20' : 'bg-white dark:bg-gray-900'}`}>
+                            {done ? '✓' : num}
+                          </span>
+                          {label}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ol>
 
                 {checkoutStep === 'payment' && (
-                  <button 
+                  <button
+                    type="button"
                     onClick={() => setCheckoutStep('shipping')}
-                    className="text-xs text-[#0d9488] font-bold hover:underline flex items-center gap-1 border-none bg-transparent cursor-pointer"
+                    className="text-sm text-brand-700 dark:text-brand-300 font-extrabold hover:underline flex items-center gap-1 border-none bg-transparent cursor-pointer"
                   >
-                    <ArrowLeft className="w-3.5 h-3.5" /> Back to Shipping
+                    <ArrowLeft className="w-4 h-4" /> <span className="hidden sm:inline">Back</span>
                   </button>
                 )}
-              </div>              {/* STEP 1: SHIPPING DETAILS */}
+              </div>
+
+              {/* STEP 1: SHIPPING DETAILS */}
               {checkoutStep === 'shipping' && (
-                <div className="bg-white border border-gray-250/60 rounded-sm p-5 shadow-xs space-y-4">
-                  <div className="flex justify-between items-center border-b border-gray-150 pb-2.5">
-                    <h2 className="text-sm font-black uppercase text-gray-800 tracking-wider">Delivery Details</h2>
+                <div className="bg-white dark:bg-gray-800 border-2 border-gray-100 dark:border-gray-700 rounded-[2rem] p-5 sm:p-7 space-y-5">
+                  <div className="flex justify-between items-center gap-3">
+                    <h2 className="font-heading text-2xl font-semibold text-gray-900 dark:text-white">Where should we deliver?</h2>
                     {savedAddresses.length > 0 && (
                       <button
                         type="button"
                         onClick={() => setShowAddressForm(!showAddressForm)}
-                        className="text-xs text-[#0d9488] font-bold hover:underline border-none bg-transparent cursor-pointer"
+                        className="shrink-0 text-sm text-brand-700 dark:text-brand-300 font-extrabold hover:underline border-none bg-transparent cursor-pointer"
                       >
                         {showAddressForm ? 'Hide Form' : (selectedAddressId === 'new' ? 'Using New Address' : 'Edit / Manual Form')}
                       </button>
@@ -455,7 +453,7 @@ export default function CheckoutPage() {
                     </div>
                   ) : savedAddresses.length > 0 ? (
                     <div className="space-y-3">
-                      <p className="text-xs font-bold text-gray-600 uppercase tracking-wider">Select Saved Address:</p>
+                      <p className="text-sm font-extrabold text-gray-600 dark:text-gray-300">Saved addresses</p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {savedAddresses.map((addr: any) => {
                           const isSelected = selectedAddressId === addr.id;
@@ -466,10 +464,10 @@ export default function CheckoutPage() {
                                 setSelectedAddressId(addr.id);
                                 applySavedAddress(addr);
                               }}
-                              className={`p-3.5 rounded-lg border-2 cursor-pointer transition-all relative ${
+                              className={`p-4 rounded-3xl border-2 cursor-pointer transition-all relative ${
                                 isSelected
-                                  ? 'border-[#0d9488] bg-[#0d9488]/5 shadow-sm'
-                                  : 'border-gray-200 hover:border-gray-300 bg-gray-50/50'
+                                  ? 'border-brand-500 bg-brand-50 dark:bg-brand-950/30'
+                                  : 'border-gray-100 dark:border-gray-700 hover:border-brand-200 bg-gray-50 dark:bg-gray-900'
                               }`}
                             >
                               <div className="flex items-start gap-2.5">
@@ -478,32 +476,33 @@ export default function CheckoutPage() {
                                   name="saved_address"
                                   checked={isSelected}
                                   onChange={() => {}}
-                                  className="mt-1 text-[#0d9488] focus:ring-[#0d9488]"
+                                  className="mt-1 h-4 w-4 accent-brand-600"
                                 />
                                 <div className="min-w-0 flex-1">
                                   <div className="flex items-center gap-2 flex-wrap">
-                                    <span className="text-xs font-extrabold text-gray-900">{addr.fullName}</span>
+                                    <span className="text-sm font-extrabold text-gray-900 dark:text-white">{addr.fullName}</span>
                                     {addr.isDefault && (
-                                      <span className="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-teal-100 text-teal-800">
+                                      <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-brand-600 text-white">
                                         Default
                                       </span>
                                     )}
-                                    <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-gray-200 text-gray-700">
+                                    <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200">
                                       {addr.type || 'Home'}
                                     </span>
                                   </div>
-                                  <p className="text-xs text-gray-600 mt-1 leading-relaxed">
+                                  <p className="text-sm text-gray-600 dark:text-gray-300 mt-1.5 leading-relaxed">
                                     {addr.line1}{addr.line2 ? `, ${addr.line2}` : ''}, {addr.city}, {addr.state} - <span className="font-bold">{addr.pincode}</span>
                                   </p>
-                                  <p className="text-[11px] font-semibold text-gray-500 mt-1">
+                                  <p className="text-xs font-bold text-gray-500 mt-1.5">
                                     📞 {addr.phone}
                                   </p>
                                 </div>
                                 <button
                                   type="button"
                                   onClick={(e) => handleDeleteAddress(addr.id, e)}
-                                  title="Delete Address"
-                                  className="p-1 text-gray-400 hover:text-rose-600 rounded transition-colors"
+                                  title="Delete address"
+                                  aria-label="Delete address"
+                                  className="w-8 h-8 shrink-0 flex items-center justify-center rounded-full text-gray-400 hover:text-brand-600 hover:bg-white dark:hover:bg-gray-800 transition-colors cursor-pointer"
                                 >
                                   <Trash2 className="w-4 h-4" />
                                 </button>
@@ -525,14 +524,14 @@ export default function CheckoutPage() {
                             setStateProvince('');
                             setZipPostal('');
                           }}
-                          className={`p-3.5 rounded-lg border-2 border-dashed cursor-pointer transition-all flex flex-col items-center justify-center text-center ${
+                          className={`p-4 min-h-[120px] rounded-3xl border-2 border-dashed cursor-pointer transition-all flex flex-col items-center justify-center text-center ${
                             selectedAddressId === 'new'
-                              ? 'border-[#0d9488] bg-[#0d9488]/5 text-[#0d9488]'
-                              : 'border-gray-300 hover:border-[#0d9488] text-gray-600'
+                              ? 'border-brand-500 bg-brand-50 dark:bg-brand-950/30 text-brand-700'
+                              : 'border-gray-300 dark:border-gray-600 hover:border-brand-400 text-gray-600 dark:text-gray-300'
                           }`}
                         >
-                          <span className="text-xl font-bold">+</span>
-                          <span className="text-xs font-bold mt-0.5">Deliver to New Address</span>
+                          <span className="w-9 h-9 rounded-full bg-white dark:bg-gray-800 flex items-center justify-center text-xl font-extrabold">+</span>
+                          <span className="text-sm font-extrabold mt-2">Add a new address</span>
                         </div>
                       </div>
                     </div>
@@ -540,95 +539,88 @@ export default function CheckoutPage() {
 
                   {/* Manual Entry Form — shown if user has no saved addresses, selected 'new', or clicked Edit Form */}
                   {(savedAddresses.length === 0 || selectedAddressId === 'new' || showAddressForm) && (
-                    <div className="space-y-4 pt-2 border-t border-gray-150 mt-4">
+                    <div className="space-y-4 pt-5 border-t-2 border-dashed border-gray-100 dark:border-gray-700">
                       {savedAddresses.length > 0 && (
-                        <p className="text-xs font-bold text-gray-700 uppercase tracking-wider">
+                        <p className="text-sm font-extrabold text-gray-700 dark:text-gray-200">
                           {selectedAddressId === 'new' ? 'New Address Details:' : 'Edit Address Details:'}
                         </p>
                       )}
 
                       <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-2">
-                          <Label htmlFor="firstname" className="text-xs font-bold text-gray-700">First Name</Label>
+                          <Label htmlFor="firstname" className="text-sm font-bold text-gray-700 dark:text-gray-200">First Name</Label>
                           <Input 
                             id="firstname"
                             value={firstName}
                             onChange={(e) => setFirstName(e.target.value)}
-                            className="h-10 text-xs bg-white focus:border-[#0d9488]"
                             placeholder="Enter first name"
                           />
                         </div>
                         <div className="space-y-2">
-                          <Label htmlFor="lastname" className="text-xs font-bold text-gray-700">Last Name</Label>
+                          <Label htmlFor="lastname" className="text-sm font-bold text-gray-700 dark:text-gray-200">Last Name</Label>
                           <Input 
                             id="lastname"
                             value={lastName}
                             onChange={(e) => setLastName(e.target.value)}
-                            className="h-10 text-xs bg-white focus:border-[#0d9488]"
                             placeholder="Enter last name"
                           />
                         </div>
                       </div>
 
                       <div className="space-y-2">
-                        <Label htmlFor="phone" className="text-xs font-bold text-gray-700">Phone Number</Label>
+                        <Label htmlFor="phone" className="text-sm font-bold text-gray-700 dark:text-gray-200">Phone Number</Label>
                         <Input 
                           id="phone"
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
-                          className="h-10 text-xs bg-white focus:border-[#0d9488]"
                           placeholder="10-digit mobile number"
                         />
                       </div>
 
                       <div className="space-y-2">
-                        <Label htmlFor="street" className="text-xs font-bold text-gray-700">Street Address</Label>
+                        <Label htmlFor="street" className="text-sm font-bold text-gray-700 dark:text-gray-200">Street Address</Label>
                         <Input 
                           id="street"
                           value={streetAddress}
                           onChange={(e) => setStreetAddress(e.target.value)}
-                          className="h-10 text-xs bg-white focus:border-[#0d9488]"
                           placeholder="House No, Building, Street Name"
                         />
                       </div>
 
-                      <div className="grid grid-cols-3 gap-4">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         <div className="space-y-2">
-                          <Label htmlFor="city" className="text-xs font-bold text-gray-700">City</Label>
+                          <Label htmlFor="city" className="text-sm font-bold text-gray-700 dark:text-gray-200">City</Label>
                           <Input 
                             id="city"
                             value={city}
                             onChange={(e) => setCity(e.target.value)}
-                            className="h-10 text-xs bg-white focus:border-[#0d9488]"
                           />
                         </div>
                         <div className="space-y-2">
-                          <Label htmlFor="state" className="text-xs font-bold text-gray-700">State / Province</Label>
+                          <Label htmlFor="state" className="text-sm font-bold text-gray-700 dark:text-gray-200">State / Province</Label>
                           <Input 
                             id="state"
                             value={stateProvince}
                             onChange={(e) => setStateProvince(e.target.value)}
-                            className="h-10 text-xs bg-white focus:border-[#0d9488]"
                           />
                         </div>
                         <div className="space-y-2">
-                          <Label htmlFor="pincode" className="text-xs font-bold text-gray-700">Pincode / ZIP</Label>
+                          <Label htmlFor="pincode" className="text-sm font-bold text-gray-700 dark:text-gray-200">Pincode / ZIP</Label>
                           <Input 
                             id="pincode"
                             value={zipPostal}
                             onChange={(e) => setZipPostal(e.target.value)}
-                            className="h-10 text-xs bg-white focus:border-[#0d9488]"
                           />
                         </div>
                       </div>
 
                       <div className="space-y-2">
-                        <Label htmlFor="country" className="text-xs font-bold text-gray-700">Country</Label>
+                        <Label htmlFor="country" className="text-sm font-bold text-gray-700 dark:text-gray-200">Country</Label>
                         <select
                           id="country"
                           value={country}
                           onChange={(e) => setCountry(e.target.value)}
-                          className="w-full h-10 text-xs bg-white border border-gray-200 rounded px-3 focus:outline-none focus:border-[#0d9488] focus:ring-1 focus:ring-[#0d9488]"
+                          className="w-full h-11 text-sm font-semibold bg-card border-2 border-input rounded-xl px-3.5 focus:outline-none focus:border-brand-400 focus:ring-4 focus:ring-brand-400/15"
                         >
                           {countryOptions.map((c) => (
                             <option key={c} value={c}>{c}</option>
@@ -644,7 +636,7 @@ export default function CheckoutPage() {
                             checked={saveAddressForFuture}
                             onCheckedChange={(c) => setSaveAddressForFuture(!!c)}
                           />
-                          <Label htmlFor="save_address" className="text-xs font-medium text-gray-700 cursor-pointer">
+                          <Label htmlFor="save_address" className="text-sm font-semibold text-gray-700 dark:text-gray-200 cursor-pointer">
                             Save this address to my account for future orders
                           </Label>
                         </div>
@@ -652,13 +644,13 @@ export default function CheckoutPage() {
                     </div>
                   )}
 
-                  <div className="pt-4 border-t border-gray-150 flex justify-end">
+                  <div className="pt-2 flex justify-end">
                     <button 
                       disabled={!firstName || !phone || !streetAddress || !city || !zipPostal}
                       onClick={() => setCheckoutStep('payment')}
-                      className="bg-[#fb641b] hover:bg-[#fb641b]/95 text-white font-bold h-11 px-8 rounded-sm text-xs tracking-wider uppercase border-none cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                      className="h-12 px-8 rounded-full bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm cursor-pointer shadow-[0_4px_0_0_var(--color-brand-800)] active:translate-y-0.5 active:shadow-none disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none transition-colors"
                     >
-                      Proceed to Payment
+                      Continue to payment
                     </button>
                   </div>
                 </div>
@@ -666,47 +658,52 @@ export default function CheckoutPage() {
 
               {/* STEP 2: PAYMENT METHOD */}
               {checkoutStep === 'payment' && (
-                <div className="bg-white border border-gray-250/60 rounded-sm p-5 shadow-xs space-y-4">
-                  <h2 className="text-sm font-black uppercase text-gray-800 tracking-wider border-b border-gray-150 pb-2.5">Select Payment Option</h2>
+                <div className="bg-white dark:bg-gray-800 border-2 border-gray-100 dark:border-gray-700 rounded-[2rem] p-5 sm:p-7 space-y-5">
+                  <h2 className="font-heading text-2xl font-semibold text-gray-900 dark:text-white">How would you like to pay?</h2>
 
-                  <div className="flex border-b border-gray-200">
+                  <div className="grid sm:grid-cols-2 gap-3" role="radiogroup" aria-label="Payment method">
                     <button
                       onClick={() => setPaymentTab('razorpay')}
-                      className={`py-2.5 px-4 text-xs font-bold border-b-2 flex items-center gap-1.5 transition-all cursor-pointer ${
-                        paymentTab === 'razorpay' ? 'border-[#0d9488] text-[#0d9488]' : 'border-transparent text-gray-500'
+                      role="radio"
+                      aria-checked={paymentTab === 'razorpay'}
+                      className={`p-4 rounded-3xl border-2 text-left flex items-center gap-3 transition-all cursor-pointer ${
+                        paymentTab === 'razorpay' ? 'border-brand-500 bg-brand-50 dark:bg-brand-950/30' : 'border-gray-100 dark:border-gray-700 hover:border-brand-200'
                       }`}
                     >
-                      <CreditCard className="w-4 h-4" /> Online Payment (Razorpay)
+                      <span className="w-11 h-11 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center shrink-0"><CreditCard className="w-5 h-5" /></span>
+                      <span><span className="block text-sm font-extrabold text-gray-900 dark:text-white">Pay online</span><span className="block text-xs text-gray-500">UPI, cards, netbanking</span></span>
                     </button>
                     <button
                       onClick={() => isCodAllowed && setPaymentTab('cod')}
                       disabled={!isCodAllowed}
-                      className={`py-2.5 px-4 text-xs font-bold border-b-2 flex items-center gap-1.5 transition-all cursor-pointer ${
-                        paymentTab === 'cod' ? 'border-[#0d9488] text-[#0d9488]' : 'border-transparent text-gray-500'
-                      } ${!isCodAllowed ? 'opacity-40 cursor-not-allowed' : ''}`}
+                      role="radio"
+                      aria-checked={paymentTab === 'cod'}
+                      className={`p-4 rounded-3xl border-2 text-left flex items-center gap-3 transition-all cursor-pointer ${
+                        paymentTab === 'cod' ? 'border-brand-500 bg-brand-50 dark:bg-brand-950/30' : 'border-gray-100 dark:border-gray-700 hover:border-brand-200'
+                      } ${!isCodAllowed ? 'opacity-50 cursor-not-allowed' : ''}`}
                       title={!isCodAllowed ? 'COD unavailable for an item in your cart' : ''}
                     >
-                      <ShoppingBag className="w-4 h-4" /> Cash on Delivery (COD)
-                      {!isCodAllowed && <span className="text-[10px] bg-red-100 text-red-600 px-1.5 py-0.5 rounded font-bold ml-1">Disabled</span>}
+                      <span className="w-11 h-11 rounded-2xl bg-sunshine-100 text-sunshine-600 flex items-center justify-center shrink-0"><ShoppingBag className="w-5 h-5" /></span>
+                      <span><span className="block text-sm font-extrabold text-gray-900 dark:text-white">Cash on delivery</span><span className="block text-xs text-gray-500">{isCodAllowed ? 'Pay when it arrives' : 'Not available for this order'}</span></span>
                     </button>
                   </div>
 
                   {!isCodAllowed && (
-                    <div className="text-xs bg-amber-50 border border-amber-200 text-amber-800 p-2.5 rounded-sm">
+                    <div className="text-sm bg-sunshine-50 dark:bg-sunshine-600/15 text-gray-800 dark:text-sunshine-100 p-4 rounded-2xl font-semibold">
                       ⚠️ Cash on Delivery (COD) is not available for one or more items in your cart. Please complete your purchase using Online Payment.
                     </div>
                   )}
 
-                  <div className="p-4 bg-gray-50 border border-gray-150 rounded-sm">
+                  <div className="p-4 sm:p-5 bg-gray-50 dark:bg-gray-900 rounded-3xl">
                     {paymentTab === 'razorpay' && (
                       <div className="space-y-3.5">
-                        <div className="bg-emerald-50 border border-emerald-200 rounded-sm p-4 text-xs text-emerald-800 space-y-2">
-                          <div className="flex items-center gap-2 font-bold text-sm text-emerald-900">
-                            <Shield className="w-5 h-5 text-[#0d9488]" />
-                            <span>Razorpay Secure Payment Gateway</span>
+                        <div className="text-sm text-gray-700 dark:text-gray-200 space-y-2">
+                          <div className="flex items-center gap-2 font-extrabold text-gray-900 dark:text-white">
+                            <Shield className="w-5 h-5 text-mint-600" />
+                            <span>Secure payment by Razorpay</span>
                           </div>
-                          <p className="text-gray-600 leading-relaxed">
-                            Upon clicking <strong>Proceed to Payment</strong>, Razorpay's encrypted checkout window will open.
+                          <p className="text-gray-600 dark:text-gray-300 leading-relaxed">
+                            When you tap <strong>Place order</strong>, Razorpay&apos;s secure payment window will open.
                           </p>
                         </div>
                       </div>
@@ -715,9 +712,9 @@ export default function CheckoutPage() {
                     {paymentTab === 'cod' && (
                       <div className="space-y-4">
                         <div className="space-y-2">
-                          <Label className="text-[10px] font-bold uppercase tracking-wider text-gray-400">Security Verification CAPTCHA</Label>
+                          <Label className="text-sm font-extrabold text-gray-700 dark:text-gray-200">Quick security check</Label>
                           <div className="flex items-center gap-3.5">
-                            <div className="bg-gray-200 text-gray-800 font-black italic tracking-widest text-sm px-4.5 py-1.5 rounded-sm select-none border border-gray-300">
+                            <div className="bg-white dark:bg-gray-800 text-gray-900 dark:text-white font-extrabold italic tracking-[0.3em] text-lg px-5 py-2 rounded-2xl select-none border-2 border-dashed border-gray-300 dark:border-gray-600">
                               {captchaCode}
                             </div>
                             <button 
@@ -725,33 +722,34 @@ export default function CheckoutPage() {
                                 const codes = ['K8H4', 'D9X1', 'A7B9', 'P2M5'];
                                 setCaptchaCode(codes[Math.floor(Math.random() * codes.length)]);
                               }}
-                              className="text-[10px] font-bold text-[#0d9488] hover:underline bg-transparent border-none cursor-pointer"
+                              className="text-sm font-extrabold text-brand-700 dark:text-brand-300 hover:underline bg-transparent border-none cursor-pointer"
                             >
                               Refresh
                             </button>
                           </div>
                         </div>
                         <div className="space-y-1.5">
-                          <Label htmlFor="captcha-in" className="text-xs font-bold text-gray-700">Enter CAPTCHA Code shown above</Label>
+                          <Label htmlFor="captcha-in" className="text-sm font-bold text-gray-700 dark:text-gray-200">Type the code above</Label>
                           <Input
                             id="captcha-in"
                             value={captchaInput}
                             onChange={(e) => setCaptchaInput(e.target.value.toUpperCase())}
                             placeholder="Type Code"
-                            className="bg-white border-gray-200 text-xs py-2 h-9 w-40 font-bold tracking-widest"
+                            className="w-44 font-extrabold tracking-widest"
                           />
                         </div>
                       </div>
                     )}
                   </div>
 
-                  <div className="pt-4 border-t border-gray-150 flex justify-end">
+                  <div className="pt-2 flex justify-end">
                     <Button 
                       onClick={handlePlaceOrder}
                       disabled={isProcessing}
-                      className="bg-[#fb641b] hover:bg-[#fb641b]/95 text-white font-bold h-11 px-8 rounded-sm text-xs tracking-wider uppercase border-none cursor-pointer"
+                      size="lg"
+                      className="w-full sm:w-auto"
                     >
-                      {isProcessing ? 'Processing Securely...' : 'Place Order & Pay'}
+                      {isProcessing ? 'Processing…' : `Place order · ₹${total.toFixed(2)}`}
                     </Button>
                   </div>
                 </div>
@@ -760,47 +758,47 @@ export default function CheckoutPage() {
 
             {/* RIGHT COLUMN */}
             <div className="lg:col-span-5">
-              <div className="bg-white border border-gray-250/60 rounded-sm p-5 space-y-5 shadow-xs sticky top-[80px]">
-                <h3 className="text-sm font-black uppercase text-gray-900 tracking-wider pb-2 border-b border-gray-150">Order Summary</h3>
+              <div className="bg-white dark:bg-gray-800 border-2 border-gray-100 dark:border-gray-700 rounded-[2rem] p-5 sm:p-6 space-y-5 lg:sticky lg:top-[100px]">
+                <h2 className="font-heading text-2xl font-semibold text-gray-900 dark:text-white">Your order</h2>
 
-                <div className="space-y-3.5 max-h-[220px] overflow-y-auto pr-1">
+                <ul className="space-y-3 max-h-[260px] overflow-y-auto pr-1">
                   {cartItems.map((item) => (
-                    <div key={item.id} className="flex gap-3 items-center">
-                      <div className="w-11 h-14 bg-gray-50 border border-gray-100 rounded-sm overflow-hidden relative shrink-0">
+                    <li key={item.id} className="flex gap-3 items-center">
+                      <div className="w-14 h-16 bg-sunshine-50 dark:bg-gray-900 rounded-2xl overflow-hidden relative shrink-0">
                         <img 
                           src={item.product.images[0]} 
                           alt={item.product.name} 
                           className="w-full h-full object-cover object-top"
                         />
                       </div>
-                      <div className="flex-1 min-w-0 text-xs">
-                        <h4 className="font-bold text-gray-800 truncate">{item.product.name}</h4>
-                        <p className="text-[10px] text-gray-400 mt-0.5 truncate">Qty: {item.quantity} {item.variant ? `| Size: ${item.variant.value}` : ''}</p>
+                      <div className="flex-1 min-w-0 text-sm">
+                        <h3 className="font-bold text-gray-900 dark:text-white truncate">{item.product.name}</h3>
+                        <p className="text-xs text-gray-500 mt-0.5 truncate">Qty {item.quantity}{item.variant ? ` · Size ${item.variant.value}` : ''}</p>
                       </div>
-                      <span className="text-xs font-bold text-gray-800">₹{(item.product.price * item.quantity)}</span>
-                    </div>
+                      <span className="text-sm font-extrabold text-gray-900 dark:text-white">₹{(item.product.price * item.quantity)}</span>
+                    </li>
                   ))}
-                </div>
+                </ul>
 
-                <div className="space-y-2.5 text-xs text-gray-600 font-medium border-t border-gray-150 pt-4">
+                <div className="space-y-3 text-sm text-gray-600 dark:text-gray-300 font-semibold border-t-2 border-dashed border-gray-100 dark:border-gray-700 pt-4">
                   <div className="flex justify-between">
                     <span>Subtotal</span>
-                    <span className="text-gray-800">₹{subtotal.toFixed(2)}</span>
+                    <span className="text-gray-900 dark:text-white">₹{subtotal.toFixed(2)}</span>
                   </div>
                   {discount > 0 && (
-                    <div className="flex justify-between text-[#0d9488] font-bold">
+                    <div className="flex justify-between text-mint-700 dark:text-mint-300 font-extrabold">
                       <span>Discount</span>
                       <span>-₹{discount.toFixed(2)}</span>
                     </div>
                   )}
                   <div className="flex justify-between">
-                    <span>Delivery Charges</span>
-                    <span>{shippingCost === 0 ? <span className="text-[#0d9488] font-bold">FREE</span> : `₹${shippingCost}`}</span>
+                    <span>Delivery</span>
+                    <span>{shippingCost === 0 ? <span className="text-mint-700 dark:text-mint-300 font-extrabold">Free</span> : `₹${shippingCost}`}</span>
                   </div>
                   {totalExclusiveTax > 0 ? (
                     <div className="flex justify-between">
                       <span>GST / Tax (Exclusive)</span>
-                      <span className="text-gray-800">₹{totalExclusiveTax.toFixed(2)}</span>
+                      <span className="text-gray-900 dark:text-white">₹{totalExclusiveTax.toFixed(2)}</span>
                     </div>
                   ) : totalInclusiveTax > 0 ? (
                     <div className="flex justify-between text-[11px] text-emerald-600 font-medium">
@@ -810,27 +808,27 @@ export default function CheckoutPage() {
                   ) : taxAmount > 0 ? (
                     <div className="flex justify-between">
                       <span>Estimated Tax</span>
-                      <span className="text-gray-800">₹{taxAmount.toFixed(2)}</span>
+                      <span className="text-gray-900 dark:text-white">₹{taxAmount.toFixed(2)}</span>
                     </div>
                   ) : null}
 
                   {giftWrap && (
-                    <div className="flex justify-between text-amber-800 font-bold">
+                    <div className="flex justify-between text-grape-600 dark:text-grape-300 font-bold">
                       <span>Gift Wrapping</span>
                       <span>Billed by server</span>
                     </div>
                   )}
 
-                  <div className="border-t border-gray-150 pt-3 mt-3 flex justify-between items-baseline font-black text-gray-900 text-sm">
-                    <span>Total Amount</span>
-                    <span className="text-[#0d9488] text-base">₹{total.toFixed(2)}</span>
+                  <div className="border-t-2 border-dashed border-gray-100 dark:border-gray-700 pt-4 mt-2 flex justify-between items-baseline">
+                    <span className="text-base font-extrabold text-gray-900 dark:text-white">Total</span>
+                    <span className="font-heading text-3xl font-semibold text-gray-900 dark:text-white">₹{total.toFixed(2)}</span>
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-gray-150">
-                  <div className="bg-gray-50 p-3 rounded-sm border border-gray-150 flex gap-2">
-                    <Shield className="w-4 h-4 text-[#0d9488] shrink-0 mt-0.5" />
-                    <p className="text-[9px] text-gray-400 font-semibold leading-relaxed">100% Purchase Protection. Authorized securely by Razorpay gateway.</p>
+                <div>
+                  <div className="bg-mint-50 dark:bg-mint-700/15 p-3.5 rounded-2xl flex gap-2.5">
+                    <Shield className="w-4 h-4 text-mint-700 shrink-0 mt-0.5" />
+                    <p className="text-xs text-gray-700 dark:text-gray-200 font-semibold leading-relaxed">100% Purchase Protection. Authorized securely by Razorpay gateway.</p>
                   </div>
                 </div>
               </div>
@@ -841,37 +839,37 @@ export default function CheckoutPage() {
       </main>
 
       {/* FOOTER */}
-      <footer className="bg-white border-t border-gray-200 py-6 text-center text-xs text-gray-400 font-medium">
-        <p>&copy; {new Date().getFullYear()} FCI SELLER. All rights reserved.</p>
+      <footer className="py-8 text-center text-xs text-gray-500 font-semibold">
+        <p>&copy; {new Date().getFullYear()} FCI Seller. All rights reserved.</p>
       </footer>
 
       {/* SECURE GATEWAY SIMULATOR MODAL */}
       {showSimModal && (
-        <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-sm border border-gray-250/60 p-6 max-w-sm w-full shadow-2xl flex flex-col items-center text-center">
-            <div className="h-10 w-10 animate-spin rounded-full border-2 border-[#0d9488] border-t-transparent mb-4" />
-            <h3 className="text-sm font-black uppercase tracking-wider text-gray-900 mb-2.5">Razorpay Gateway Simulation</h3>
+        <div className="fixed inset-0 bg-gray-900/60 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Processing payment">
+          <div className="bg-white dark:bg-gray-900 rounded-[2rem] p-7 max-w-sm w-full shadow-2xl flex flex-col items-center text-center">
+            <div className="h-12 w-12 animate-spin rounded-full border-4 border-brand-200 border-t-brand-600 mb-4" />
+            <h3 className="font-heading text-xl font-semibold text-gray-900 dark:text-white mb-3">Processing your payment</h3>
             
-            <div className="space-y-2 text-xs font-bold text-gray-600 w-full">
+            <div className="space-y-2.5 text-sm font-bold text-gray-600 w-full">
               <div className="flex items-center gap-2 justify-center">
-                <span className={`h-2 w-2 rounded-full ${simStep >= 1 ? 'bg-[#0d9488]' : 'bg-gray-200'}`} />
-                <span className={simStep >= 1 ? 'text-gray-900' : 'text-gray-400'}>Connecting to Razorpay network...</span>
+                <span className={`h-2 w-2 rounded-full ${simStep >= 1 ? 'bg-brand-600' : 'bg-gray-200'}`} />
+                <span className={simStep >= 1 ? 'text-gray-900 dark:text-white' : 'text-gray-400'}>Connecting to Razorpay network...</span>
               </div>
               <div className="flex items-center gap-2 justify-center">
-                <span className={`h-2 w-2 rounded-full ${simStep >= 2 ? 'bg-[#0d9488]' : 'bg-gray-200'}`} />
-                <span className={simStep >= 2 ? 'text-gray-900' : 'text-gray-400'}>Verifying merchant webhook tokens...</span>
+                <span className={`h-2 w-2 rounded-full ${simStep >= 2 ? 'bg-brand-600' : 'bg-gray-200'}`} />
+                <span className={simStep >= 2 ? 'text-gray-900 dark:text-white' : 'text-gray-400'}>Verifying merchant webhook tokens...</span>
               </div>
               <div className="flex items-center gap-2 justify-center">
-                <span className={`h-2 w-2 rounded-full ${simStep >= 3 ? 'bg-[#0d9488]' : 'bg-gray-200'}`} />
-                <span className={simStep >= 3 ? 'text-gray-900' : 'text-gray-400'}>Securing payment authorization...</span>
+                <span className={`h-2 w-2 rounded-full ${simStep >= 3 ? 'bg-brand-600' : 'bg-gray-200'}`} />
+                <span className={simStep >= 3 ? 'text-gray-900 dark:text-white' : 'text-gray-400'}>Securing payment authorization...</span>
               </div>
               <div className="flex items-center gap-2 justify-center">
-                <span className={`h-2 w-2 rounded-full ${simStep >= 4 ? 'bg-[#388e3c]' : 'bg-gray-200'}`} />
-                <span className={simStep >= 4 ? 'text-[#388e3c] font-black' : 'text-gray-400'}>Order Confirmed!</span>
+                <span className={`h-2 w-2 rounded-full ${simStep >= 4 ? 'bg-mint-700' : 'bg-gray-200'}`} />
+                <span className={simStep >= 4 ? 'text-mint-700 font-black' : 'text-gray-400'}>Order Confirmed!</span>
               </div>
             </div>
 
-            <p className="text-[10px] text-gray-400 mt-6 leading-relaxed">Please do not reload this page while the transaction is being verified by Razorpay SDK.</p>
+            <p className="text-xs text-gray-500 mt-6 leading-relaxed">Please do not reload this page while the transaction is being verified by Razorpay SDK.</p>
           </div>
         </div>
       )}

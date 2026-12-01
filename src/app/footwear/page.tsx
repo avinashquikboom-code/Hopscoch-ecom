@@ -1,59 +1,25 @@
 'use client';
+
 import { useProducts } from '@/hooks/use-products';
+import { CategoryLanding } from '@/components/common/CategoryLanding';
+import { DEPARTMENTS } from '@/constants/kids';
 
-
-import { useState } from 'react';
-import { Button } from '@/components/ui/button';
-import { ProductCard } from '@/components/product/ProductCard';
-import { Grid, List } from 'lucide-react';
+const SECTION = DEPARTMENTS.find((s) => s.href === '/footwear')!;
 
 export default function FootwearPage() {
-  const { data: productsData } = useProducts({ category: 'Footwear' });
-  const footwearProducts = productsData?.data || [];
-  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const { data, isLoading } = useProducts({ category: 'Footwear' });
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8 px-4">
-      <div className="container mx-auto">
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold mb-2 text-gray-900 dark:text-white">Footwear</h1>
-          <p className="text-gray-600 dark:text-gray-400">Comfortable shoes for kids</p>
-        </div>
-
-        <div className="flex items-center justify-between mb-6">
-          <p className="text-gray-600 dark:text-gray-400">
-            Showing {footwearProducts.length} products
-          </p>
-          <div className="flex items-center gap-2">
-            <Button
-              variant="outline"
-              size="icon"
-              onClick={() => setViewMode('grid')}
-              className={viewMode === 'grid' ? 'bg-teal-600 text-white' : ''}
-            >
-              <Grid className="h-4 w-4" />
-            </Button>
-            <Button
-              variant="outline"
-              size="icon"
-              onClick={() => setViewMode('list')}
-              className={viewMode === 'list' ? 'bg-teal-600 text-white' : ''}
-            >
-              <List className="h-4 w-4" />
-            </Button>
-          </div>
-        </div>
-
-        <div className={`grid gap-6 ${
-          viewMode === 'grid' 
-            ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4' 
-            : 'grid-cols-1'
-        }`}>
-          {footwearProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
-          ))}
-        </div>
-      </div>
-    </div>
+    <CategoryLanding
+      title="Footwear"
+      kicker="Little feet"
+      blurb={SECTION.blurb}
+      emoji={SECTION.emoji}
+      swatch={SECTION.swatch}
+      products={data?.data || []}
+      isLoading={isLoading}
+      related={DEPARTMENTS}
+      currentHref="/footwear"
+    />
   );
 }

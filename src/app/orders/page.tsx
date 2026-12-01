@@ -14,20 +14,20 @@ import { useAuthStore } from '@/store';
 import { resolveImageUrl } from '@/lib/utils';
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string; border: string; Icon: any }> = {
-  pending:           { label: 'Pending',           color: 'text-amber-700 dark:text-amber-400',   bg: 'bg-amber-50 dark:bg-amber-950/40',   border: 'border-amber-200 dark:border-amber-800',   Icon: Clock },
+  pending:           { label: 'Pending',           color: 'text-amber-700 dark:text-amber-400',   bg: 'bg-amber-50 dark:bg-gray-900',   border: 'border-amber-200 dark:border-amber-800',   Icon: Clock },
   payment_pending:   { label: 'Payment Pending',   color: 'text-orange-700 dark:text-orange-400',  bg: 'bg-orange-50 dark:bg-orange-950/40',  border: 'border-orange-200 dark:border-orange-800',  Icon: Clock },
-  confirmed:         { label: 'Confirmed',         color: 'text-teal-700 dark:text-teal-400',    bg: 'bg-teal-50 dark:bg-teal-950/40',    border: 'border-teal-200 dark:border-teal-800',    Icon: CheckCircle },
+  confirmed:         { label: 'Confirmed',         color: 'text-brand-700 dark:text-brand-400',    bg: 'bg-brand-50 dark:bg-brand-950/40',    border: 'border-brand-200 dark:border-brand-800',    Icon: CheckCircle },
   processing:        { label: 'Processing',        color: 'text-blue-700 dark:text-blue-400',    bg: 'bg-blue-50 dark:bg-blue-950/40',    border: 'border-blue-200 dark:border-blue-800',    Icon: Package },
   packed:            { label: 'Packed',            color: 'text-violet-700 dark:text-violet-400',  bg: 'bg-violet-50 dark:bg-violet-950/40',  border: 'border-violet-200 dark:border-violet-800',  Icon: Package },
-  shipped:           { label: 'Shipped',           color: 'text-cyan-700 dark:text-cyan-400',    bg: 'bg-cyan-50 dark:bg-cyan-950/40',    border: 'border-cyan-200 dark:border-cyan-800',    Icon: Truck },
-  in_transit:        { label: 'In Transit',        color: 'text-cyan-700 dark:text-cyan-400',    bg: 'bg-cyan-50 dark:bg-cyan-950/40',    border: 'border-cyan-200 dark:border-cyan-800',    Icon: Truck },
+  shipped:           { label: 'Shipped',           color: 'text-brand-700 dark:text-brand-400',    bg: 'bg-brand-50 dark:bg-brand-950/40',    border: 'border-brand-200 dark:border-brand-800',    Icon: Truck },
+  in_transit:        { label: 'In Transit',        color: 'text-brand-700 dark:text-brand-400',    bg: 'bg-brand-50 dark:bg-brand-950/40',    border: 'border-brand-200 dark:border-brand-800',    Icon: Truck },
   out_for_delivery:  { label: 'Out for Delivery',  color: 'text-sky-700 dark:text-sky-400',     bg: 'bg-sky-50 dark:bg-sky-950/40',     border: 'border-sky-200 dark:border-sky-800',     Icon: Truck },
-  delivered:         { label: 'Delivered',         color: 'text-emerald-700 dark:text-emerald-400', bg: 'bg-emerald-50 dark:bg-emerald-950/40', border: 'border-emerald-200 dark:border-emerald-800', Icon: CheckCircle },
+  delivered:         { label: 'Delivered',         color: 'text-emerald-700 dark:text-emerald-400', bg: 'bg-emerald-50 dark:bg-gray-900', border: 'border-emerald-200 dark:border-emerald-800', Icon: CheckCircle },
   cancelled:         { label: 'Cancelled',         color: 'text-red-700 dark:text-red-400',     bg: 'bg-red-50 dark:bg-red-950/40',     border: 'border-red-200 dark:border-red-800',     Icon: XCircle },
-  return_requested:  { label: 'Return Requested',  color: 'text-rose-700 dark:text-rose-400',    bg: 'bg-rose-50 dark:bg-rose-950/40',    border: 'border-rose-200 dark:border-rose-800',    Icon: RotateCcw },
-  returned:          { label: 'Returned',          color: 'text-slate-700 dark:text-slate-400',    bg: 'bg-slate-50 dark:bg-slate-900',    border: 'border-slate-200 dark:border-slate-800',    Icon: RotateCcw },
+  return_requested:  { label: 'Return Requested',  color: 'text-rose-700 dark:text-rose-400',    bg: 'bg-rose-50 dark:bg-gray-900',    border: 'border-rose-200 dark:border-rose-800',    Icon: RotateCcw },
+  returned:          { label: 'Returned',          color: 'text-slate-700 dark:text-slate-400',    bg: 'bg-slate-50 dark:bg-gray-800',    border: 'border-slate-200 dark:border-slate-800',    Icon: RotateCcw },
   refund_processing: { label: 'Refund Processing', color: 'text-purple-700 dark:text-purple-400',  bg: 'bg-purple-50 dark:bg-purple-950/40',  border: 'border-purple-200 dark:border-purple-800',  Icon: RotateCcw },
-  refund_completed:  { label: 'Refund Completed',  color: 'text-emerald-700 dark:text-emerald-400',   bg: 'bg-emerald-50 dark:bg-emerald-950/40',   border: 'border-emerald-200 dark:border-emerald-800',   Icon: CheckCircle },
+  refund_completed:  { label: 'Refund Completed',  color: 'text-emerald-700 dark:text-emerald-400',   bg: 'bg-emerald-50 dark:bg-gray-900',   border: 'border-emerald-200 dark:border-emerald-800',   Icon: CheckCircle },
 };
 
 function getStatus(status: string) {
@@ -87,25 +87,25 @@ export default function OrdersPage() {
 
   if (!isMounted) {
     return (
-      <div className="min-h-screen bg-slate-50/80 dark:bg-slate-950 flex items-center justify-center">
-        <Loader2 className="w-8 h-8 text-teal-600 animate-spin" />
+      <div className="min-h-screen flex items-center justify-center">
+        <Loader2 className="w-8 h-8 text-brand-600 animate-spin" />
       </div>
     );
   }
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-[80vh] bg-slate-50/80 dark:bg-slate-950 flex flex-col items-center justify-center gap-4 px-4">
-        <div className="w-20 h-20 bg-teal-50 dark:bg-teal-950/50 rounded-full flex items-center justify-center border border-teal-200 dark:border-teal-800">
-          <ShoppingBag className="w-10 h-10 text-teal-600 dark:text-teal-400" />
+      <div className="min-h-[80vh] flex flex-col items-center justify-center gap-4 px-4">
+        <div className="w-20 h-20 bg-brand-50 dark:bg-brand-950/50 rounded-full flex items-center justify-center border border-brand-200 dark:border-brand-800">
+          <ShoppingBag className="w-10 h-10 text-brand-600 dark:text-brand-400" />
         </div>
-        <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Please Sign In to View Orders</h2>
+        <h2 className="font-heading font-semibold text-2xl text-slate-900 dark:text-white">Please Sign In to View Orders</h2>
         <p className="text-sm text-slate-500 dark:text-slate-400 max-w-sm text-center">
           Sign in to track your current deliveries, manage returns, and view order invoices.
         </p>
         <Link
           href="/login"
-          className="px-6 py-3 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-sm font-semibold transition-all shadow-md shadow-teal-600/20"
+          className="px-6 py-3 bg-brand-600 hover:bg-brand-700 text-white rounded-full text-sm font-extrabold transition-colors"
         >
           Sign In / Register
         </Link>
@@ -115,20 +115,20 @@ export default function OrdersPage() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-slate-50/80 dark:bg-slate-950 flex items-center justify-center">
-        <Loader2 className="w-8 h-8 text-teal-600 animate-spin" />
+      <div className="min-h-screen flex items-center justify-center">
+        <Loader2 className="w-8 h-8 text-brand-600 animate-spin" />
       </div>
     );
   }
 
   if (isError) {
     return (
-      <div className="min-h-[80vh] bg-slate-50/80 dark:bg-slate-950 flex flex-col items-center justify-center gap-4 px-4">
-        <XCircle className="w-12 h-12 text-rose-500" />
+      <div className="min-h-[80vh] flex flex-col items-center justify-center gap-4 px-4">
+        <XCircle className="w-12 h-12 text-brand-500" />
         <p className="text-slate-800 dark:text-slate-200 font-semibold">Failed to fetch order history</p>
         <button
           onClick={() => refetch()}
-          className="px-6 py-2.5 bg-teal-600 text-white rounded-xl text-sm font-semibold hover:bg-teal-700 transition-colors shadow-md"
+          className="px-6 py-2.5 bg-brand-600 text-white rounded-full text-sm font-extrabold hover:bg-brand-700 transition-colors"
         >
           Try Again
         </button>
@@ -137,24 +137,25 @@ export default function OrdersPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50/80 dark:bg-slate-950 pb-16">
+    <div className="min-h-screen pb-16 font-sans">
       
       {/* Header Sticky Banner */}
-      <div className="bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 sticky top-0 z-30 shadow-xs">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-5 space-y-4">
+      <div>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 space-y-5">
           
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <button
                 onClick={() => router.push('/profile')}
-                className="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                title="Back to Account"
+                className="w-11 h-11 rounded-full bg-white dark:bg-gray-800 border-2 border-gray-100 dark:border-gray-700 text-gray-600 dark:text-gray-200 hover:border-brand-200 flex items-center justify-center transition-colors cursor-pointer"
+                title="Back to account"
+                aria-label="Back to account"
               >
                 <ArrowLeft className="w-5 h-5" />
               </button>
               <div>
-                <h1 className="text-2xl font-bold text-slate-900 dark:text-white">My Orders</h1>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <h1 className="font-heading text-4xl sm:text-5xl font-semibold text-gray-900 dark:text-white">My orders</h1>
+                <p className="text-sm font-semibold text-gray-600 dark:text-gray-300">
                   {rawOrders.length} total order{rawOrders.length !== 1 ? 's' : ''} placed
                 </p>
               </div>
@@ -162,16 +163,17 @@ export default function OrdersPage() {
 
             {/* Search input */}
             <div className="relative w-full sm:w-72">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
               <input
                 type="text"
                 placeholder="Search by Order # or item..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 text-xs bg-slate-100 dark:bg-slate-800 border border-transparent focus:border-teal-500/50 rounded-xl focus:outline-none text-slate-900 dark:text-white"
+                aria-label="Search orders"
+                className="w-full h-11 pl-11 pr-10 text-sm font-semibold bg-white dark:bg-gray-800 border-2 border-gray-100 dark:border-gray-700 focus:border-brand-400 rounded-full focus:outline-none text-gray-900 dark:text-white"
               />
               {searchQuery && (
-                <button onClick={() => setSearchQuery('')} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                <button onClick={() => setSearchQuery('')} aria-label="Clear search" className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 cursor-pointer">
                   <XCircle className="w-3.5 h-3.5" />
                 </button>
               )}
@@ -179,9 +181,9 @@ export default function OrdersPage() {
           </div>
 
           {/* Filter tabs */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar text-xs font-semibold">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-hide text-sm font-extrabold" role="tablist" aria-label="Filter orders">
             {[
-              { id: 'all', label: 'All Orders' },
+              { id: 'all', label: 'All' },
               { id: 'in_progress', label: 'In Progress' },
               { id: 'delivered', label: 'Delivered' },
               { id: 'cancelled_returned', label: 'Cancelled & Returned' },
@@ -191,10 +193,12 @@ export default function OrdersPage() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id as TabCategory)}
-                  className={`px-4 py-2 rounded-xl whitespace-nowrap transition-all ${
+                  role="tab"
+                  aria-selected={active}
+                  className={`h-10 px-4 rounded-full whitespace-nowrap transition-all cursor-pointer ${
                     active
-                      ? 'bg-teal-600 text-white shadow-xs'
-                      : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70'
+                      ? 'bg-gray-900 text-white dark:bg-white dark:text-gray-900'
+                      : 'bg-white dark:bg-gray-800 border-2 border-gray-100 dark:border-gray-700 text-gray-700 dark:text-gray-200 hover:border-brand-200'
                   }`}
                 >
                   {tab.label}
@@ -210,21 +214,19 @@ export default function OrdersPage() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 space-y-4">
         
         {filteredOrders.length === 0 ? (
-          <div className="bg-white dark:bg-slate-900 rounded-3xl p-12 text-center space-y-4 border border-slate-200/80 dark:border-slate-800 shadow-sm max-w-lg mx-auto my-8">
-            <div className="w-20 h-20 bg-teal-50 dark:bg-teal-950/50 rounded-full flex items-center justify-center mx-auto border border-teal-200 dark:border-teal-800">
-              <ShoppingBag className="w-10 h-10 text-teal-600 dark:text-teal-400" />
-            </div>
+          <div className="rounded-[2.5rem] bg-sky-50 dark:bg-gray-800 p-12 text-center space-y-4 max-w-lg mx-auto my-8">
+            <div className="w-24 h-24 bg-white dark:bg-gray-900 rounded-full flex items-center justify-center mx-auto text-5xl shadow-sm" aria-hidden="true">📦</div>
             <div className="space-y-1">
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">No Matching Orders Found</h3>
-              <p className="text-xs text-slate-500 max-w-xs mx-auto">
+              <h2 className="font-heading text-2xl font-semibold text-gray-900 dark:text-white">No orders here</h2>
+              <p className="text-sm text-gray-600 dark:text-gray-300 max-w-xs mx-auto">
                 {searchQuery ? `No orders matched "${searchQuery}"` : 'You have no orders in this category yet.'}
               </p>
             </div>
             <button
               onClick={() => { setSearchQuery(''); setActiveTab('all'); }}
-              className="px-5 py-2 bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold rounded-xl transition-colors"
+              className="h-11 px-6 bg-brand-600 hover:bg-brand-700 text-white text-sm font-extrabold rounded-full transition-colors cursor-pointer"
             >
-              Reset Filters
+              Show all orders
             </button>
           </div>
         ) : (
@@ -244,14 +246,14 @@ export default function OrdersPage() {
             return (
               <div
                 key={rawId}
-                className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs hover:shadow-md transition-all space-y-0"
+                className="bg-white dark:bg-gray-800 rounded-[2rem] border-2 border-gray-100 dark:border-gray-700 overflow-hidden hover:border-brand-200 transition-colors"
               >
                 <div className="p-5 sm:p-6 space-y-4">
                   
                   {/* Card Top Row */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b-2 border-dashed border-gray-100 dark:border-gray-700">
                     <div className="flex items-center gap-3">
-                      <p className="font-mono text-base font-bold text-slate-900 dark:text-white">{displayId}</p>
+                      <p className="font-heading text-lg font-semibold text-gray-900 dark:text-white">{displayId}</p>
                       <span className="text-slate-300 dark:text-slate-700">•</span>
                       <p className="text-xs text-slate-500 flex items-center gap-1">
                         <Calendar className="w-3.5 h-3.5 text-slate-400" /> {orderDate}
@@ -278,13 +280,13 @@ export default function OrdersPage() {
                               <img
                                 src={imgUrl}
                                 alt={name}
-                                className="w-16 h-18 sm:w-20 sm:h-22 object-cover rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs"
+                                className="w-16 h-18 sm:w-20 sm:h-22 object-cover rounded-2xl bg-sunshine-50 dark:bg-gray-900"
                                 onError={(e) => {
                                   (e.currentTarget as HTMLImageElement).src = 'https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=600';
                                 }}
                               />
                             ) : (
-                              <div className="w-16 h-18 sm:w-20 sm:h-22 bg-slate-100 dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-800 flex items-center justify-center">
+                              <div className="w-16 h-18 sm:w-20 sm:h-22 bg-slate-100 dark:bg-slate-800 rounded-2xl bg-sunshine-50 dark:bg-gray-900 flex items-center justify-center">
                                 <Package className="w-6 h-6 text-slate-400" />
                               </div>
                             )}
@@ -292,7 +294,7 @@ export default function OrdersPage() {
                         );
                       })}
                       {itemCount > 4 && (
-                        <div className="w-16 h-18 sm:w-20 sm:h-22 bg-slate-100 dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-800 flex-shrink-0 flex items-center justify-center">
+                        <div className="w-16 h-18 sm:w-20 sm:h-22 bg-slate-100 dark:bg-slate-800 rounded-2xl bg-sunshine-50 dark:bg-gray-900 flex-shrink-0 flex items-center justify-center">
                           <span className="text-xs font-bold text-slate-600 dark:text-slate-300">+{itemCount - 4} more</span>
                         </div>
                       )}
@@ -300,11 +302,11 @@ export default function OrdersPage() {
                   )}
 
                   {/* Card Bottom Actions & Total */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-slate-100 dark:border-slate-800">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t-2 border-dashed border-gray-100 dark:border-gray-700">
                     <div className="flex items-center gap-2">
                       <div>
-                        <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Total Amount</p>
-                        <p className="text-lg font-bold text-slate-900 dark:text-white">₹{total.toLocaleString('en-IN')}</p>
+                        <p className="text-xs font-bold text-slate-400 uppercase tracking-wider">Total Amount</p>
+                        <p className="font-heading text-2xl font-semibold text-gray-900 dark:text-white">₹{total.toLocaleString('en-IN')}</p>
                       </div>
                       <span className="text-xs text-slate-400">({itemCount} item{itemCount !== 1 ? 's' : ''})</span>
                     </div>
@@ -315,18 +317,18 @@ export default function OrdersPage() {
                           e.stopPropagation();
                           orderService.downloadInvoice(rawId);
                         }}
-                        className="inline-flex items-center gap-1 px-3.5 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200/70 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-semibold transition-all"
+                        className="inline-flex items-center gap-1.5 h-10 px-4 bg-gray-100 dark:bg-gray-900 hover:bg-gray-200 text-gray-800 dark:text-gray-100 rounded-full text-sm font-extrabold transition-colors cursor-pointer"
                         title="Download Tax Invoice"
                       >
-                        <Download className="w-3.5 h-3.5 text-teal-600" />
+                        <Download className="w-3.5 h-3.5 text-brand-600" />
                         Invoice
                       </button>
 
                       <Link
                         href={`/orders/${rawId}`}
-                        className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-semibold transition-all shadow-md shadow-teal-600/20"
+                        className="inline-flex items-center gap-1.5 h-10 px-5 bg-brand-600 hover:bg-brand-700 text-white rounded-full text-sm font-extrabold transition-colors"
                       >
-                        View Order Details <ChevronRight className="w-3.5 h-3.5" />
+                        View details <ChevronRight className="w-3.5 h-3.5" />
                       </Link>
                     </div>
                   </div>

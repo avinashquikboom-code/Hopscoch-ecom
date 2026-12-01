@@ -144,7 +144,7 @@ export default function AdminSearchKeywordsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-extrabold text-[#0d9488] uppercase tracking-wider">Content Management</span>
+            <span className="text-xs font-extrabold text-[#0F766E] uppercase tracking-wider">Content Management</span>
             <span className="text-gray-300">/</span>
             <span className="text-xs font-bold text-gray-500">Search Keywords</span>
           </div>
@@ -167,7 +167,7 @@ export default function AdminSearchKeywordsPage() {
           </Button>
           <Button
             onClick={handleOpenAddModal}
-            className="h-10 px-4 bg-[#0d9488] hover:bg-[#0f766e] text-white font-bold text-xs rounded-xl shadow-md flex items-center gap-2"
+            className="h-10 px-4 bg-[#0F766E] hover:bg-[#0F766E] text-white font-bold text-xs rounded-xl shadow-md flex items-center gap-2"
           >
             <Plus className="w-4 h-4" />
             <span>Add New Keyword</span>
@@ -189,7 +189,7 @@ export default function AdminSearchKeywordsPage() {
               onClick={() => setFilterType(tab.id as any)}
               className={`px-4 py-2 text-xs font-bold rounded-lg transition-all cursor-pointer border-none ${
                 filterType === tab.id
-                  ? 'bg-white dark:bg-gray-900 text-[#0d9488] shadow-sm'
+                  ? 'bg-white dark:bg-gray-900 text-[#0F766E] shadow-sm'
                   : 'text-gray-600 dark:text-gray-400 hover:text-gray-900'
               }`}
             >
@@ -222,7 +222,7 @@ export default function AdminSearchKeywordsPage() {
       <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm overflow-hidden">
         {loading ? (
           <div className="p-12 flex flex-col items-center justify-center text-gray-400 gap-3">
-            <Loader2 className="w-8 h-8 animate-spin text-[#0d9488]" />
+            <Loader2 className="w-8 h-8 animate-spin text-[#0F766E]" />
             <span className="text-xs font-semibold">Loading search keywords...</span>
           </div>
         ) : keywords.length === 0 ? (
@@ -232,7 +232,7 @@ export default function AdminSearchKeywordsPage() {
               <p className="font-bold text-sm text-gray-800 dark:text-gray-200">No Search Keywords Found</p>
               <p className="text-xs text-gray-500 mt-1">Get started by creating your first keyword or resetting filters.</p>
             </div>
-            <Button onClick={handleOpenAddModal} size="sm" className="bg-[#0d9488] text-white text-xs mt-2">
+            <Button onClick={handleOpenAddModal} size="sm" className="bg-[#0F766E] text-white text-xs mt-2">
               Add Keyword
             </Button>
           </div>
@@ -261,14 +261,14 @@ export default function AdminSearchKeywordsPage() {
                         <div className="flex flex-col gap-0.5">
                           <button
                             onClick={() => handlePriorityChange(item, (item.priority ?? 0) - 1)}
-                            className="p-0.5 hover:text-[#0d9488] text-gray-400 cursor-pointer border-none bg-transparent"
+                            className="p-0.5 hover:text-[#0F766E] text-gray-400 cursor-pointer border-none bg-transparent"
                             title="Move Up"
                           >
                             <ArrowUp className="w-3 h-3" />
                           </button>
                           <button
                             onClick={() => handlePriorityChange(item, (item.priority ?? 0) + 1)}
-                            className="p-0.5 hover:text-[#0d9488] text-gray-400 cursor-pointer border-none bg-transparent"
+                            className="p-0.5 hover:text-[#0F766E] text-gray-400 cursor-pointer border-none bg-transparent"
                             title="Move Down"
                           >
                             <ArrowDown className="w-3 h-3" />
@@ -290,7 +290,7 @@ export default function AdminSearchKeywordsPage() {
                           TRENDING
                         </Badge>
                       ) : (
-                        <Badge className="bg-teal-500/15 text-[#0d9488] border border-teal-500/30 px-2.5 py-0.5 font-extrabold text-[10px] flex items-center gap-1 w-max">
+                        <Badge className="bg-brand-500/15 text-[#0F766E] border border-brand-500/30 px-2.5 py-0.5 font-extrabold text-[10px] flex items-center gap-1 w-max">
                           <TrendingUp className="w-3 h-3" />
                           POPULAR
                         </Badge>
@@ -333,7 +333,7 @@ export default function AdminSearchKeywordsPage() {
                           variant="ghost"
                           size="sm"
                           onClick={() => handleOpenEditModal(item)}
-                          className="h-8 w-8 p-0 text-gray-600 hover:text-[#0d9488]"
+                          className="h-8 w-8 p-0 text-gray-600 hover:text-[#0F766E]"
                           title="Edit Keyword"
                         >
                           <Edit3 className="w-4 h-4" />
@@ -436,7 +436,7 @@ export default function AdminSearchKeywordsPage() {
                 <Button
                   type="submit"
                   disabled={saving}
-                  className="h-9 px-5 bg-[#0d9488] hover:bg-[#0f766e] text-white text-xs font-bold rounded-xl"
+                  className="h-9 px-5 bg-[#0F766E] hover:bg-[#0F766E] text-white text-xs font-bold rounded-xl"
                 >
                   {saving ? 'Saving...' : editingItem ? 'Update Keyword' : 'Create Keyword'}
                 </Button>

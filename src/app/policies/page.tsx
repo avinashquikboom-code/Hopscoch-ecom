@@ -51,15 +51,15 @@ export default function PoliciesDirectoryPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen font-sans py-12 px-4 sm:px-6 lg:px-8">
       <div className="container mx-auto max-w-5xl">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950/40 text-teal-600 text-xs font-semibold mb-4 border border-teal-200/50">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-950/40 text-brand-600 text-xs font-semibold mb-4 border border-brand-200/50">
             <Shield className="h-3.5 w-3.5" />
             Compliance & Transparency
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
+          <h1 className="font-heading font-semibold text-3xl sm:text-4xl text-foreground tracking-tight">
             Official Store Policies
           </h1>
           <p className="mt-3 text-sm sm:text-base text-muted-foreground">
@@ -71,7 +71,7 @@ export default function PoliciesDirectoryPage() {
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[1, 2, 3, 4].map((i) => (
-              <Card key={i} className="border shadow-sm">
+              <Card key={i} className="border">
                 <CardHeader>
                   <Skeleton className="h-6 w-1/2" />
                   <Skeleton className="h-4 w-3/4" />
@@ -87,7 +87,7 @@ export default function PoliciesDirectoryPage() {
           <Card className="text-center py-12">
             <CardContent>
               <FileText className="h-10 w-10 mx-auto mb-3 text-muted-foreground" />
-              <h2 className="text-lg font-bold">Policies Coming Soon</h2>
+              <h2 className="font-heading font-semibold text-xl">Policies Coming Soon</h2>
               <p className="text-sm text-muted-foreground mt-1">
                 Our legal team is finalizing the official guidelines.
               </p>
@@ -98,11 +98,11 @@ export default function PoliciesDirectoryPage() {
             {categories.map((cat) => {
               const catPolicies = cat.policies || [];
               return (
-                <Card key={cat.id} className="border shadow-sm hover:shadow-md transition-shadow">
+                <Card key={cat.id} className="border hover:shadow-md transition-shadow">
                   <CardHeader className="pb-3">
                     <div className="flex items-center justify-between">
                       <CardTitle className="text-lg font-bold text-foreground flex items-center gap-2">
-                        <FileText className="h-4 w-4 text-teal-600" />
+                        <FileText className="h-4 w-4 text-brand-600" />
                         {cat.name}
                       </CardTitle>
                       <Badge variant="secondary" className="text-xs">
@@ -122,12 +122,12 @@ export default function PoliciesDirectoryPage() {
                           <Link
                             key={p.id}
                             href={`/policies/${p.slug}`}
-                            className="flex items-center justify-between py-3 group hover:text-teal-600 transition-colors"
+                            className="flex items-center justify-between py-3 group hover:text-brand-600 transition-colors"
                           >
-                            <span className="text-sm font-medium text-foreground group-hover:text-teal-600">
+                            <span className="text-sm font-medium text-foreground group-hover:text-brand-600">
                               {p.title}
                             </span>
-                            <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-teal-600 transition-transform group-hover:translate-x-0.5" />
+                            <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-brand-600 transition-transform group-hover:translate-x-0.5" />
                           </Link>
                         ))
                       ) : (

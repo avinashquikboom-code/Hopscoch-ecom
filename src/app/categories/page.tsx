@@ -1,9 +1,11 @@
 'use client';
 import { useProducts, useCategories } from '@/hooks/use-products';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import { COLLECTIONS, SWATCHES } from '@/constants/kids';
+import { SectionHeading } from '@/components/common/SectionHeading';
+
+const TILE_SWATCHES = ['brand', 'sunshine', 'mint', 'sky', 'grape'] as const;
 
 function isImageUrl(str?: string | null): boolean {
   if (!str || typeof str !== 'string') return false;
@@ -23,83 +25,106 @@ export default function CategoriesPage() {
   const products = productsData?.data || [];
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-10 px-4 sm:px-6 md:px-12">
-      <div className="container mx-auto max-w-7xl">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 border-b border-gray-200 dark:border-gray-800 pb-4 gap-4">
-          <div>
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-gray-900 dark:text-white uppercase font-mono">
-              Shop By Category
-            </h1>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-1 font-semibold">
-              Explore curated fashion collections and trending drops
-            </p>
+    <div className="min-h-screen pb-8">
+      <section className="container mx-auto px-4 sm:px-6 md:px-12 pt-5 sm:pt-8">
+        <div className="relative overflow-hidden rounded-[2.5rem] bg-sky-100 dark:bg-sky-600/15 px-6 sm:px-12 py-10 sm:py-14">
+          <span className="absolute -right-10 -top-16 w-64 h-64 rounded-full bg-sky-300 opacity-70" aria-hidden="true" />
+          <span className="absolute right-6 sm:right-20 top-1/2 -translate-y-1/2 text-7xl sm:text-8xl -rotate-6 select-none" aria-hidden="true">🛍️</span>
+          <div className="relative max-w-[65%] sm:max-w-xl">
+            <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-sky-600 dark:text-sky-300">Explore</p>
+            <h1 className="mt-1 font-heading text-4xl sm:text-5xl font-semibold text-gray-900 dark:text-white">All categories</h1>
+            <p className="mt-3 text-sm sm:text-base text-gray-600 dark:text-gray-300">Explore curated fashion collections and trending drops.</p>
           </div>
         </div>
+      </section>
 
+      {/* Categories from the catalogue */}
+      <section className="container mx-auto px-4 sm:px-6 md:px-12 mt-12">
+        <SectionHeading title="Shop by category" />
         {isCategoriesLoading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="h-64 bg-gray-200 dark:bg-gray-800 animate-pulse rounded-2xl" />
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+            {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
+              <div key={i} className="aspect-square bg-gray-100 dark:bg-gray-800 animate-pulse rounded-[2rem]" />
             ))}
           </div>
+        ) : categories.length === 0 ? (
+          <p className="text-gray-600 dark:text-gray-300">No categories yet.</p>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-            {categories.map((category) => {
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+            {categories.map((category, i) => {
               const categoryProductsCount = products.filter(
+                // eslint-disable-next-line @typescript-eslint/no-explicit-any
                 (p) => p.category?.toLowerCase() === category.name.toLowerCase() || (p as any).subcategory?.toLowerCase() === category.name.toLowerCase()
               ).length;
               const productCount = category.productCount || categoryProductsCount;
-
-              const hasImage = isImageUrl(category.image) || isImageUrl(category.icon);
-              const displayImg = isImageUrl(category.image) ? category.image : (isImageUrl(category.icon) ? category.icon : undefined);
+              const displayImg = isImageUrl(category.image) ? category.image : isImageUrl(category.icon) ? category.icon : undefined;
+              const sw = SWATCHES[TILE_SWATCHES[i % TILE_SWATCHES.length]];
 
               return (
-                <Link 
-                  key={category.id} 
+                <Link
+                  key={category.id}
                   href={`/products?category=${encodeURIComponent(category.name)}`}
-                  className="group block"
+                  className={`group relative flex flex-col rounded-[2rem] ${sw.bg} p-2.5 hover:-translate-y-1 transition-transform`}
                 >
-                  <Card className="overflow-hidden border border-gray-200 dark:border-gray-800 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 group-hover:-translate-y-1 bg-white dark:bg-gray-950 flex flex-col h-full">
-                    <CardContent className="p-0 flex-1 flex flex-col">
-                      <div className="relative aspect-[4/3] w-full bg-neutral-100 dark:bg-neutral-900 overflow-hidden flex items-center justify-center">
-                        {hasImage && displayImg ? (
-                          <img
-                            src={displayImg}
-                            alt={category.name}
-                            className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                          />
-                        ) : (
-                          <div className="text-6xl select-none group-hover:scale-110 transition-transform duration-300">
-                            {category.icon || '👗'}
-                          </div>
-                        )}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
-                        <div className="absolute bottom-3 left-4 right-4 text-white">
-                          <h3 className="text-base font-extrabold uppercase tracking-wider leading-tight">
-                            {category.name}
-                          </h3>
-                          <p className="text-[11px] font-medium text-gray-300 mt-0.5">
-                            {productCount} Products
-                          </p>
-                        </div>
-                      </div>
-                      
-                      <div className="p-4 flex items-center justify-between bg-white dark:bg-gray-950 mt-auto">
-                        <span className="text-xs font-bold text-[#0d9488] tracking-wider uppercase group-hover:underline">
-                          Browse Collection
-                        </span>
-                        <div className="w-7 h-7 rounded-full bg-teal-50 dark:bg-teal-950 flex items-center justify-center group-hover:bg-[#0d9488] group-hover:text-white transition-colors">
-                          <ArrowRight className="h-3.5 w-3.5 text-[#0d9488] group-hover:text-white transition-colors" />
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
+                  <div className="relative aspect-square rounded-[1.6rem] overflow-hidden bg-white/60 dark:bg-gray-900 flex items-center justify-center">
+                    {displayImg ? (
+                      <img
+                        src={displayImg}
+                        alt=""
+                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                      />
+                    ) : (
+                      <span className="text-6xl group-hover:scale-110 transition-transform" aria-hidden="true">{category.icon || '🧸'}</span>
+                    )}
+                  </div>
+                  <div className="flex items-center justify-between gap-2 px-2.5 pt-3 pb-1.5">
+                    <div className="min-w-0">
+                      <h3 className="font-heading text-lg font-semibold text-gray-900 dark:text-white truncate">{category.name}</h3>
+                      <p className={`text-xs font-bold ${sw.text}`}>{productCount} {productCount === 1 ? 'item' : 'items'}</p>
+                    </div>
+                    <span className="w-9 h-9 shrink-0 rounded-full bg-white dark:bg-gray-900 flex items-center justify-center group-hover:bg-gray-900 group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-gray-900 transition-colors">
+                      <ArrowRight className="w-4 h-4" />
+                    </span>
+                  </div>
                 </Link>
               );
             })}
           </div>
         )}
-      </div>
+      </section>
+
+      {/* Age + collections */}
+      <section className="container mx-auto px-4 sm:px-6 md:px-12 mt-14">
+        {[
+          { title: 'Shop by occasion', items: COLLECTIONS },
+        ].map((group) => (
+          <div key={group.title}>
+            <SectionHeading title={group.title} />
+            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {group.items.map((item) => {
+                const sw = SWATCHES[item.swatch];
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className={`group flex items-center gap-4 rounded-3xl ${sw.bg} p-3 pr-4 hover:-translate-y-0.5 transition-transform`}
+                    >
+                      <span className="w-14 h-14 shrink-0 rounded-2xl bg-white dark:bg-gray-900 flex items-center justify-center text-3xl" aria-hidden="true">
+                        {item.emoji}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block font-heading text-lg font-semibold text-gray-900 dark:text-white">{item.label}</span>
+                        <span className="block text-xs text-gray-600 dark:text-gray-300 truncate">{item.blurb}</span>
+                      </span>
+                      <ArrowRight className={`w-4 h-4 shrink-0 ${sw.text} group-hover:translate-x-1 transition-transform`} />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </section>
     </div>
   );
 }

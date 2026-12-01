@@ -683,13 +683,13 @@ function ToastItem({ toast: t, onDismiss }: { toast: Toast; onDismiss: (id: stri
 
   const config = {
     success: {
-      bg: "bg-[#f0fdfa]/95 dark:bg-[#022c2a]/95",
-      border: "border-[#14b8a6]/25 dark:border-[#14b8a6]/40",
-      titleText: "text-[#0f766e] dark:text-[#2dd4bf]",
-      msgText: "text-[#115e59] dark:text-[#99f6e4]/80",
-      icon: <CheckCircle className="h-5 w-5 text-[#14b8a6] shrink-0" />,
+      bg: "bg-brand-50/95 dark:bg-[#022c2a]/95",
+      border: "border-brand-500/25 dark:border-brand-500/40",
+      titleText: "text-brand-600 dark:text-brand-400",
+      msgText: "text-brand-700 dark:text-brand-200/80",
+      icon: <CheckCircle className="h-5 w-5 text-brand-500 shrink-0" />,
       title: t.title || "Success",
-      progressBg: "bg-[#14b8a6]"
+      progressBg: "bg-brand-500"
     },
     error: {
       bg: "bg-rose-50/95 dark:bg-rose-950/20",
@@ -723,9 +723,9 @@ function ToastItem({ toast: t, onDismiss }: { toast: Toast; onDismiss: (id: stri
       border: "border-border/30 dark:border-border/50",
       titleText: "text-foreground",
       msgText: "text-muted-foreground",
-      icon: <Loader2 className="h-5 w-5 text-[#14b8a6] animate-spin shrink-0" />,
+      icon: <Loader2 className="h-5 w-5 text-brand-500 animate-spin shrink-0" />,
       title: t.title || "Please Wait...",
-      progressBg: "bg-[#14b8a6]"
+      progressBg: "bg-brand-500"
     }
   }[t.type];
 
@@ -763,7 +763,7 @@ function ToastItem({ toast: t, onDismiss }: { toast: Toast; onDismiss: (id: stri
               t.action?.onClick();
               onDismiss(t.id);
             }}
-            className="text-[11px] font-bold text-[#14b8a6] hover:text-[#0f766e] transition-colors bg-[#14b8a6]/10 px-2.5 py-1 rounded-lg cursor-pointer"
+            className="text-[11px] font-bold text-brand-500 hover:text-brand-600 transition-colors bg-brand-500/10 px-2.5 py-1 rounded-lg cursor-pointer"
           >
             {t.action.label}
           </button>

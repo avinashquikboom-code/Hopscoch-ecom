@@ -61,11 +61,11 @@ export default function PolicyView({ slug, defaultTitle }: PolicyViewProps) {
   }, [slug]);
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-10 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen pt-6 sm:pt-10 pb-10 px-4 sm:px-6 lg:px-8 font-sans">
       <div className="container mx-auto max-w-4xl">
         {/* Breadcrumb / Top Bar */}
         <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
+          <div className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
             <Link href="/" className="hover:text-primary transition-colors">
               Home
             </Link>
@@ -91,7 +91,7 @@ export default function PolicyView({ slug, defaultTitle }: PolicyViewProps) {
 
         {/* Policy Container */}
         {loading ? (
-          <Card className="border shadow-sm">
+          <Card>
             <CardHeader className="space-y-3 pb-6">
               <Skeleton className="h-10 w-2/3" />
               <Skeleton className="h-4 w-1/3" />
@@ -108,10 +108,10 @@ export default function PolicyView({ slug, defaultTitle }: PolicyViewProps) {
             </CardContent>
           </Card>
         ) : error ? (
-          <Card className="border border-destructive/20 shadow-sm text-center py-12">
+          <Card className="text-center py-12">
             <CardContent className="space-y-4">
               <AlertCircle className="h-10 w-10 text-destructive mx-auto" />
-              <h2 className="text-xl font-bold text-foreground">{defaultTitle}</h2>
+              <h2 className="font-heading font-semibold text-xl text-foreground">{defaultTitle}</h2>
               <p className="text-sm text-muted-foreground max-w-md mx-auto">{error}</p>
               <Button onClick={fetchPolicy} size="sm" className="mt-2">
                 Retry Loading
@@ -119,15 +119,15 @@ export default function PolicyView({ slug, defaultTitle }: PolicyViewProps) {
             </CardContent>
           </Card>
         ) : (
-          <Card className="border shadow-sm">
-            <CardHeader className="border-b pb-6">
-              <div className="flex items-center gap-2 text-teal-600 mb-2">
+          <Card>
+            <CardHeader className="pb-6 border-b-2 border-dashed border-gray-100 dark:border-gray-700">
+              <div className="flex items-center gap-2 text-grape-600 dark:text-grape-300 mb-2">
                 <Shield className="h-5 w-5" />
                 <span className="text-xs font-bold uppercase tracking-wider">
                   {policy?.category?.name || 'Official Store Policy'}
                 </span>
               </div>
-              <CardTitle className="text-3xl font-extrabold text-gray-900 dark:text-white">
+              <CardTitle className="text-4xl sm:text-5xl text-gray-900 dark:text-white">
                 {policy?.title || defaultTitle}
               </CardTitle>
               {policy?.updatedAt && (

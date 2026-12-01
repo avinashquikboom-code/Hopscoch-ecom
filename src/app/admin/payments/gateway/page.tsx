@@ -145,7 +145,7 @@ export default function PaymentGatewayPage() {
       id,
       name: form.name,
       icon: form.name === 'Adyen' ? '💳' : '🔌',
-      brandColor: 'from-emerald-600/10 to-teal-600/10 border-emerald-500/20',
+      brandColor: 'from-emerald-600/10 to-brand-600/10 border-emerald-500/20',
       iconBg: 'bg-emerald-500/10 text-emerald-500',
       apiKey: form.apiKey,
       secret: '••••••••••••••••••••••••••••',
