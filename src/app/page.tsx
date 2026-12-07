@@ -24,6 +24,7 @@ export default function Home() {
   const [banners, setBanners] = useState<any[]>([]);
   const [isBannersLoading, setIsBannersLoading] = useState(true);
   const [failedBannerImages, setFailedBannerImages] = useState<Record<string | number, boolean>>({});
+  const [failedCategoryImages, setFailedCategoryImages] = useState<Record<string | number, boolean>>({});
 
   // Fetch active banners from backend
   useEffect(() => {
@@ -204,11 +205,20 @@ export default function Home() {
                 >
                   <span className={`block relative w-24 h-24 sm:w-28 sm:h-28 aspect-square shrink-0 rounded-full overflow-hidden isolate ring-4 ${ringColours[i % ringColours.length]} ring-offset-4 ring-offset-background bg-gray-100 dark:bg-gray-800`}>
                     <Image
-                      src={category.image || 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=300'}
+                      src={
+                        failedCategoryImages[category.id] || !category.image
+                          ? 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=300'
+                          : category.image
+                      }
                       alt=""
                       fill
                       sizes="(min-width: 640px) 112px, 96px"
                       className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500"
+                      onError={() =>
+                        setFailedCategoryImages((prev) =>
+                          prev[category.id] ? prev : { ...prev, [category.id]: true }
+                        )
+                      }
                     />
                   </span>
                   <span className="text-sm font-extrabold text-gray-800 dark:text-gray-100 text-center leading-tight line-clamp-2 group-hover:text-brand-700">
