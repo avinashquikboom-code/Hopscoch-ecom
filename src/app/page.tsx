@@ -193,22 +193,22 @@ export default function Home() {
       {mockCategories.length > 0 && (
         <section className="container mx-auto px-4 sm:px-6 md:px-12 mt-12 sm:mt-16">
           <SectionHeading kicker="Something for everyone" title="Shop by category" href="/categories" />
-          <div className="flex gap-4 sm:gap-6 overflow-x-auto scrollbar-hide snap-x pb-2 -mx-1 px-1">
+          <div className="flex gap-5 sm:gap-6 overflow-x-auto scrollbar-hide snap-x py-3 -mx-3 px-3">
             {mockCategories.map((category, i) => {
               const ringColours = ['ring-brand-300', 'ring-sunshine-300', 'ring-mint-300', 'ring-sky-300', 'ring-grape-300'];
               return (
                 <Link
                   key={category.id}
                   href={`/products?category=${encodeURIComponent(category.name)}`}
-                  className="group snap-start shrink-0 flex flex-col items-center gap-2.5 w-24 sm:w-28"
+                  className="group snap-start shrink-0 flex flex-col items-center gap-3.5 w-24 sm:w-28"
                 >
-                  <span className={`relative w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden ring-4 ${ringColours[i % ringColours.length]} ring-offset-4 ring-offset-background bg-gray-100 dark:bg-gray-800`}>
+                  <span className={`block relative w-24 h-24 sm:w-28 sm:h-28 aspect-square shrink-0 rounded-full overflow-hidden isolate ring-4 ${ringColours[i % ringColours.length]} ring-offset-4 ring-offset-background bg-gray-100 dark:bg-gray-800`}>
                     <Image
                       src={category.image || 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=300'}
                       alt=""
                       fill
-                      sizes="112px"
-                      className="object-cover object-top group-hover:scale-110 transition-transform duration-500"
+                      sizes="(min-width: 640px) 112px, 96px"
+                      className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500"
                     />
                   </span>
                   <span className="text-sm font-extrabold text-gray-800 dark:text-gray-100 text-center leading-tight line-clamp-2 group-hover:text-brand-700">
