@@ -399,7 +399,9 @@ export const productService = {
           const rawIcon = cat.iconUrl || cat.icon || '';
           const isIconImage = typeof rawIcon === 'string' && (rawIcon.includes('/') || rawIcon.startsWith('http') || rawIcon.includes('.'));
           const resolvedIcon = isIconImage ? resolveImageUrl(rawIcon) : (rawIcon || '👗');
-          const resolvedImage = resolveImageUrl(cat.bannerUrl || cat.iconUrl || cat.image || cat.imageUrl);
+          // Admin stores multiple banners as a comma-separated list; the first one is the main banner.
+          const mainBanner = typeof cat.bannerUrl === 'string' ? cat.bannerUrl.split(',').map((u: string) => u.trim()).find(Boolean) : '';
+          const resolvedImage = resolveImageUrl(mainBanner || cat.iconUrl || cat.image || cat.imageUrl);
 
           return {
             id: String(cat.id),

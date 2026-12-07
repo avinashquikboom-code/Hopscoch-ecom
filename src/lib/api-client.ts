@@ -55,14 +55,23 @@ export function getValidRefreshToken(): string | null {
 
 /**
  * Returns standard auth headers with a valid Bearer token.
+ * Omits Content-Type for FormData so the browser sets multipart/form-data + boundary.
  */
-export function getAuthHeaders(extraHeaders: Record<string, string> = {}): Record<string, string> {
+export function getAuthHeaders(
+  extraHeaders: Record<string, string> = {},
+  isFormData: boolean = false
+): Record<string, string> {
   const token = getValidToken();
-  return {
-    'Content-Type': 'application/json',
+  const headers: Record<string, string> = {
+    ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
     ...extraHeaders,
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
   };
+  if (isFormData) {
+    delete headers['Content-Type'];
+    delete headers['content-type'];
+  }
+  return headers;
 }
 
 /**
@@ -70,7 +79,8 @@ export function getAuthHeaders(extraHeaders: Record<string, string> = {}): Recor
  * Prevents premature session expiration and keeps user sessions active.
  */
 export async function fetchWithAuth(url: string, options: RequestInit = {}): Promise<Response> {
-  const headers = getAuthHeaders(options.headers as Record<string, string> || {});
+  const isFormData = typeof FormData !== 'undefined' && options.body instanceof FormData;
+  const headers = getAuthHeaders((options.headers as Record<string, string>) || {}, isFormData);
   let response = await fetch(url, { ...options, headers });
 
   // On 401 Unauthorized, attempt silent token refresh using stored refresh_token

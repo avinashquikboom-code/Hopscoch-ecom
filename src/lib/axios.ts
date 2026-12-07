@@ -23,6 +23,9 @@ class ApiClient {
     // Request interceptor
     this.client.interceptors.request.use(
       (config) => {
+        if (config.data instanceof FormData && config.headers) {
+          delete config.headers['Content-Type'];
+        }
         const token = this.getToken();
         if (token) {
           config.headers.Authorization = `Bearer ${token}`;

@@ -1,6 +1,7 @@
 import { LoginCredentials, RegisterCredentials, AuthResponse, User } from '@/types';
 import { STORAGE_KEYS, API_BASE } from '@/constants';
 import { fetchWithAuth } from '@/lib/api-client';
+import { useAuthStore } from '@/store/auth.store';
 
 // ── Helpers ────────────────────────────────────────────────────────────────
 function delay(ms = 600) {
@@ -239,6 +240,14 @@ export const authService = {
    * Returns the updated user object with the new avatarUrl.
    */
   async uploadAvatar(file: File): Promise<User> {
+    const allowedTypes = new Set(['image/jpeg', 'image/jpg', 'image/png', 'image/webp']);
+    if (file.type && !allowedTypes.has(file.type.toLowerCase())) {
+      throw { response: { data: { message: 'Only JPG, PNG, and WebP images are supported.' } } };
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      throw { response: { data: { message: 'Profile image must be 10MB or smaller.' } } };
+    }
+
     const formData = new FormData();
     formData.append('avatar', file);
 
@@ -247,28 +256,50 @@ export const authService = {
       body: formData,
     });
 
+    const contentType = res.headers.get('content-type') || '';
     if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      throw { response: { data: { message: err?.message || 'Avatar upload failed.' } } };
+      let message = `Avatar upload failed (${res.status})`;
+      if (contentType.includes('application/json')) {
+        const err = await res.json().catch(() => ({}));
+        if (err?.message) message = err.message;
+      } else {
+        const text = await res.text().catch(() => '');
+        if (text && text.trim().length > 0 && text.trim().length < 200) {
+          message = text.trim();
+        }
+      }
+      throw { response: { data: { message } } };
+    }
+
+    if (!contentType.includes('application/json')) {
+      throw { response: { data: { message: 'Unexpected non-JSON response from upload server.' } } };
     }
 
     const json = await res.json();
-    // Backend wraps response in { data: { ... } }
     const updated = json?.data ?? json;
 
-    // Merge avatarUrl into the current locally-stored user state so it persists
-    const stored = typeof window !== 'undefined'
-      ? localStorage.getItem(STORAGE_KEYS.USER_DATA)
-      : null;
-    let user: User = buildUser('user@fciseller.com');
-    if (stored) {
-      try {
-        const parsed = JSON.parse(stored);
-        if (parsed?.state?.user) user = parsed.state.user;
-      } catch {/* ignore */}
+    const currentStoreUser = useAuthStore.getState().user;
+    let user: User = currentStoreUser ?? buildUser('');
+    if (!currentStoreUser && typeof window !== 'undefined') {
+      const stored = localStorage.getItem(STORAGE_KEYS.USER_DATA);
+      if (stored) {
+        try {
+          const parsed = JSON.parse(stored);
+          if (parsed?.state?.user) user = parsed.state.user;
+        } catch {
+          // ignore
+        }
+      }
     }
 
-    return { ...user, avatar: updated.avatarUrl ?? updated.avatar ?? user.avatar };
+    const nextAvatar = updated.avatarUrl ?? updated.avatar ?? user.avatar;
+    return {
+      ...user,
+      ...(updated.firstName ? { firstName: updated.firstName } : {}),
+      ...(updated.lastName ? { lastName: updated.lastName } : {}),
+      ...(updated.email ? { email: updated.email } : {}),
+      avatar: nextAvatar,
+    };
   },
 
   async changePassword(_currentPassword: string, _newPassword: string): Promise<void> {

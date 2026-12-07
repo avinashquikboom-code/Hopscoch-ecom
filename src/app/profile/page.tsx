@@ -62,6 +62,9 @@ export default function ProfilePage() {
   const changePasswordMutation = useChangePassword();
 
   const avatarInputRef = useRef<HTMLInputElement>(null);
+  const [pendingAvatarFile, setPendingAvatarFile] = useState<File | null>(null);
+  const [avatarPreviewUrl, setAvatarPreviewUrl] = useState<string | null>(null);
+  const [avatarUploadFailed, setAvatarUploadFailed] = useState(false);
   const [activeTab, setActiveTab] = useState('profile');
 
   // Real backend queries
@@ -164,10 +167,39 @@ export default function ProfilePage() {
   const orders = ordersData?.data || [];
   const wishlistCount = Array.isArray(wishlistData) ? wishlistData.length : (wishlistData as any)?.items?.length || 0;
 
+  useEffect(() => {
+    return () => {
+      if (avatarPreviewUrl) URL.revokeObjectURL(avatarPreviewUrl);
+    };
+  }, [avatarPreviewUrl]);
+
+  const startAvatarUpload = (file: File) => {
+    if (uploadAvatarMutation.isPending) return;
+    setAvatarUploadFailed(false);
+    setPendingAvatarFile(file);
+    const nextPreview = URL.createObjectURL(file);
+    setAvatarPreviewUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      return nextPreview;
+    });
+
+    uploadAvatarMutation.mutate(file, {
+      onSuccess: () => {
+        setPendingAvatarFile(null);
+        setAvatarPreviewUrl(null);
+        setAvatarUploadFailed(false);
+      },
+      onError: () => {
+        setAvatarPreviewUrl(null);
+        setAvatarUploadFailed(true);
+      },
+    });
+  };
+
   const handleAvatarSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      uploadAvatarMutation.mutate(file);
+      startAvatarUpload(file);
     }
     e.target.value = '';
   };
@@ -274,9 +306,9 @@ export default function ProfilePage() {
             {/* Avatar & Upload Trigger */}
             <div className="relative group">
               <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 border-white dark:border-gray-700 shadow-lg bg-grape-100 dark:bg-grape-700/30 flex items-center justify-center overflow-hidden">
-                {avatarUrl ? (
+                {(avatarPreviewUrl || avatarUrl) ? (
                   /* eslint-disable-next-line @next/next/no-img-element */
-                  <img src={avatarUrl} alt="Avatar" className="w-full h-full object-cover" />
+                  <img src={avatarPreviewUrl || avatarUrl || ''} alt="Avatar" className="w-full h-full object-cover" />
                 ) : (
                   <span className="font-heading text-4xl font-semibold text-grape-700 dark:text-grape-300">
                     {(storeUser?.firstName?.[0] || 'U').toUpperCase()}
@@ -289,9 +321,10 @@ export default function ProfilePage() {
                 )}
               </div>
               <button
+                type="button"
                 onClick={() => avatarInputRef.current?.click()}
                 disabled={uploadAvatarMutation.isPending}
-                className="absolute bottom-0 right-0 bg-brand-600 hover:bg-brand-700 text-white p-2.5 rounded-full shadow-md transition-transform hover:scale-105"
+                className="absolute bottom-0 right-0 bg-brand-600 hover:bg-brand-700 text-white p-2.5 rounded-full shadow-md transition-transform hover:scale-105 disabled:opacity-60"
                 title="Change photo"
                 aria-label="Change photo"
               >
@@ -300,10 +333,19 @@ export default function ProfilePage() {
               <input
                 ref={avatarInputRef}
                 type="file"
-                accept="image/*"
+                accept="image/jpeg,image/jpg,image/png,image/webp"
                 className="hidden"
                 onChange={handleAvatarSelect}
               />
+              {avatarUploadFailed && pendingAvatarFile && !uploadAvatarMutation.isPending && (
+                <button
+                  type="button"
+                  onClick={() => startAvatarUpload(pendingAvatarFile)}
+                  className="mt-2 w-full text-center text-xs font-semibold text-rose-600 hover:text-rose-700 underline cursor-pointer"
+                >
+                  Retry photo upload
+                </button>
+              )}
             </div>
 
             {/* Profile Info & Badges */}

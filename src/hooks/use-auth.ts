@@ -168,8 +168,9 @@ export function useUploadAvatar() {
       queryClient.invalidateQueries({ queryKey: ['user'] });
       toast.success('Profile photo updated!');
     },
-    onError: (error: any) => {
-      toast.error(error.response?.data?.message || 'Failed to upload photo');
+    onError: (error: unknown) => {
+      const errObj = error as { response?: { data?: { message?: string } }; message?: string };
+      toast.error(errObj?.response?.data?.message || errObj?.message || 'Failed to upload photo');
     },
   });
 }
