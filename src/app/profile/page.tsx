@@ -130,6 +130,14 @@ export default function ProfilePage() {
     setIsMounted(true);
   }, []);
 
+  // Revoke the local avatar preview blob when it changes or the page unmounts.
+  // Must stay above the early returns below: hooks have to run in the same order on every render.
+  useEffect(() => {
+    return () => {
+      if (avatarPreviewUrl) URL.revokeObjectURL(avatarPreviewUrl);
+    };
+  }, [avatarPreviewUrl]);
+
   if (!isMounted) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -166,12 +174,6 @@ export default function ProfilePage() {
   const addresses: Address[] = Array.isArray(rawAddr) ? rawAddr : [];
   const orders = ordersData?.data || [];
   const wishlistCount = Array.isArray(wishlistData) ? wishlistData.length : (wishlistData as any)?.items?.length || 0;
-
-  useEffect(() => {
-    return () => {
-      if (avatarPreviewUrl) URL.revokeObjectURL(avatarPreviewUrl);
-    };
-  }, [avatarPreviewUrl]);
 
   const startAvatarUpload = (file: File) => {
     if (uploadAvatarMutation.isPending) return;
