@@ -16,7 +16,7 @@ concurrency:
 #   EC2_SSH_KEY                               private key whose public half (comment: github-actions-hopscotch-deploy) is in ubuntu's authorized_keys
 # This repo used to push to the Mumbai ECR (ap-south-1, account 546941058055); that registry is no longer used.
 env:
-  AWS_REGION: ap-southeast-2
+  AWS_REGION: ap-south-1
   ECR_REPOSITORY: hopscotch-ecom
   EC2_HOST: ${{ secrets.EC2_HOST }}
   EC2_USER: ${{ secrets.EC2_USER }}
