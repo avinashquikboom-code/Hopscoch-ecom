@@ -35,7 +35,6 @@ export function useAddToCart() {
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ['cart'] });
       setCart(data);
-      toast.success('Product added to cart');
     },
   });
 }

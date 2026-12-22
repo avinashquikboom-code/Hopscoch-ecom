@@ -150,7 +150,8 @@ export const toast = Object.assign(toastFn, {
       // CART
       if (path.includes("/cart")) {
         if (m === "POST") {
-          toast.success("Added To Cart");
+          // Add-to-cart success toasts are shown by the calling UI (with product/size details)
+          // to avoid duplicate toasts for a single action.
         } else if (m === "DELETE") {
           toast.success("Removed From Cart");
         } else {
