@@ -13,6 +13,7 @@ import { Price } from '@/components/common/Price';
 import { Rating } from '@/components/common/Rating';
 import { ImageCarousel } from '@/components/common/ImageCarousel';
 import { ProductCard } from '@/components/product/ProductCard';
+import { toast } from '@/components/ui/toast';
 import { useAddToCart, useAddToWishlist } from '@/hooks';
 import { useWishlistStore } from '@/store';
 import { ShoppingCart, Heart, Truck, Shield, RotateCcw } from 'lucide-react';
@@ -50,7 +51,10 @@ export default function ProductDetailsPage() {
     : undefined;
 
   const handleAddToCart = () => {
-    addToCart.mutate({ productId: product.id, quantity });
+    addToCart.mutate(
+      { productId: product.id, quantity },
+      { onSuccess: () => toast.success(`Added ${product.name} to Cart`) }
+    );
   };
 
   const handleBuyNow = () => {
